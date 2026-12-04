@@ -3,6 +3,15 @@
 // quand il confirme son email (voir Espace client/supabase/schema-4-reservation-en-ligne.sql).
 // Client connecté : la demande part tout de suite.
 (function () {
+
+  // Téléphone français au format « 06 51 45 03 05 » ; un numéro étranger reste tel quel
+  function fmtTel(t) {
+    const brut = String(t || '').trim(); if (!brut) return '';
+    let d = brut.replace(/\D/g, '');
+    if (d.length === 11 && d.startsWith('33')) d = '0' + d.slice(2);
+    else if (d.length === 13 && d.startsWith('0033')) d = '0' + d.slice(4);
+    return d.length === 10 && d.startsWith('0') ? d.replace(/(\d{2})(?=\d)/g, '$1 ') : brut;
+  }
   'use strict';
 
   var cfg = window.ESPACE_CONFIG || {};
@@ -295,7 +304,7 @@
       email: v('email').toLowerCase(),
       password: form.elements.password.value,
       options: {
-        data: { full_name: (v('prenom') + ' ' + v('nom')).trim(), first_name: v('prenom'), last_name: v('nom'), phone: v('telephone') || null, demande: demande },
+        data: { full_name: (v('prenom') + ' ' + v('nom')).trim(), first_name: v('prenom'), last_name: v('nom'), phone: fmtTel(v('telephone')) || null, demande: demande },
         emailRedirectTo: new URL('espace/index.html', location.href).href
       }
     }).then(function (r) {

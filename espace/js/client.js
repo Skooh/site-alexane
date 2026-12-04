@@ -60,7 +60,7 @@
     // Profil
     { const pn = prenomNom(me); $('#p-first').value = pn.prenom; $('#p-last').value = pn.nom; }
     $('#p-email').value = me.email || '';
-    $('#p-phone').value = me.phone || '';
+    $('#p-phone').value = fmtTel(me.phone);
     $('#p-addr').value = me.address || '';
   }
 
@@ -154,7 +154,7 @@
   $('#profileForm').addEventListener('submit', async (e) => {
     e.preventDefault(); const f = e.target; const fd = new FormData(f);
     try { const prenom = fd.get('first_name').trim(), nom = fd.get('last_name').trim(); if (!prenom || !nom) throw new Error('Indiquez votre prénom et votre nom.');
-      me = await API.updateProfile(me.id, { first_name: prenom, last_name: nom, full_name: nomComplet(prenom, nom), phone: fd.get('phone').trim() || null, address: fd.get('address').trim() || null }); showMsg($('.msg', f), 'Coordonnées enregistrées.', 'ok'); render(); }
+      me = await API.updateProfile(me.id, { first_name: prenom, last_name: nom, full_name: nomComplet(prenom, nom), phone: fmtTel(fd.get('phone')) || null, address: fd.get('address').trim() || null }); showMsg($('.msg', f), 'Coordonnées enregistrées.', 'ok'); render(); }
     catch (err) { showMsg($('.msg', f), err.message); }
   });
   $('#pwForm').addEventListener('submit', async (e) => {

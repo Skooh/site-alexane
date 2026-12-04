@@ -214,3 +214,12 @@ function prenomNom(p = {}) {
   return i < 0 ? { prenom: t, nom: '' } : { prenom: t.slice(0, i), nom: t.slice(i + 1) };
 }
 const nomComplet = (prenom, nom) => `${(prenom || '').trim()} ${(nom || '').trim()}`.trim();
+
+// Téléphone français toujours au format « 06 51 45 03 05 » (+33 6… devient 06…) ; un numéro étranger reste tel quel
+function fmtTel(t) {
+  const brut = String(t || '').trim(); if (!brut) return '';
+  let d = brut.replace(/\D/g, '');
+  if (d.length === 11 && d.startsWith('33')) d = '0' + d.slice(2);
+  else if (d.length === 13 && d.startsWith('0033')) d = '0' + d.slice(4);
+  return d.length === 10 && d.startsWith('0') ? d.replace(/(\d{2})(?=\d)/g, '$1 ') : brut;
+}

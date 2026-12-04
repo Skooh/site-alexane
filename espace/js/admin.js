@@ -26,7 +26,7 @@
   }
 
   function line(r, actions) {
-    const tel = r.client?.phone ? ` · <a href="tel:${esc(r.client.phone.replace(/\s/g, ''))}">${esc(r.client.phone)}</a>` : '';
+    const tel = r.client?.phone ? ` · <a href="tel:${esc(r.client.phone.replace(/\s/g, ''))}">${esc(fmtTel(r.client.phone))}</a>` : '';
     return `<div class="item">${dateChip(r.starts_at)}<div class="grow">
       <b>${r.time_unknown ? '' : esc(fmtTime(r.starts_at)) + ' · '}${esc(r.animal?.name || 'Animal non précisé')} ${r.animal ? SPECIES[r.animal.species]?.[1] || '' : ''} · ${esc(clientName(r))}</b>
       <small>${esc(r.reason || '')}${r.location ? ' · 📍 ' + esc(r.location) : ''}${tel}</small>
@@ -143,7 +143,7 @@
     $('#clientRows').innerHTML = rows.length ? rows.map((c) => {
       const an = animals.filter((a) => a.owner_id === c.id);
       const nx = rdvs.find((r) => r.client_id === c.id && r.status === 'confirmed' && r.starts_at >= now());
-      return `<tr class="click" data-client="${c.id}" tabindex="0"><td><b>${esc(c.full_name || 'Sans nom')}</b><br><small style="color:var(--brown-mid)">${esc(c.email || '')}</small></td><td>${esc(c.phone || '')}</td><td>${an.map((a) => (SPECIES[a.species]?.[1] || '') + ' ' + esc(a.name)).join(', ') || 'Aucun'}</td><td>${nx ? esc(fmtFull(nx.starts_at)) : 'Aucun'}</td></tr>`;
+      return `<tr class="click" data-client="${c.id}" tabindex="0"><td><b>${esc(c.full_name || 'Sans nom')}</b><br><small style="color:var(--brown-mid)">${esc(c.email || '')}</small></td><td>${esc(fmtTel(c.phone))}</td><td>${an.map((a) => (SPECIES[a.species]?.[1] || '') + ' ' + esc(a.name)).join(', ') || 'Aucun'}</td><td>${nx ? esc(fmtFull(nx.starts_at)) : 'Aucun'}</td></tr>`;
     }).join('') : '<tr><td colspan="4" class="empty">Aucun client.</td></tr>';
   }
 
@@ -290,7 +290,7 @@
       }).filter((a) => a.nom);
       const noms = animaux.map((a) => a.nom.toLowerCase());
       if (new Set(noms).size !== noms.length) throw new Error('Deux animaux ont le même nom.');
-      const p = await API.createClient({ prenom: v('prenom'), nom: v('nom'), email: v('email'), telephone: v('telephone'), adresse: v('adresse'), code_postal: v('code_postal'), ville: v('ville'), notes: v('notes'), animaux });
+      const p = await API.createClient({ prenom: v('prenom'), nom: v('nom'), email: v('email'), telephone: fmtTel(v('telephone')), adresse: v('adresse'), code_postal: v('code_postal'), ville: v('ville'), notes: v('notes'), animaux });
       toast(!API.demo ? `${p.full_name} ajouté(e)` : p.surDisque ? `${p.full_name} ajouté(e), dossier créé dans Consultation` : `${p.full_name} ajouté(e) (serveur local éteint : dossier Consultation non créé)`);
       await load();
       cree = true;
@@ -327,12 +327,12 @@
       <div class="field"><label for="ec-n">Nom *</label><input class="inp" id="ec-n" name="last_name" required value="${esc(prenomNom(c).nom)}"></div></div>
       <div class="field"><label for="ec-e">Adresse mail</label><input class="inp" id="ec-e" type="email" name="email" value="${esc(c.email)}" ${aUnCompte ? 'disabled' : ''}>
         ${aUnCompte ? '<span class="hint">C\'est l\'identifiant de connexion du client : il ne se modifie pas ici.</span>' : '<span class="hint">Quand le client créera son compte avec cette adresse, il retrouvera ses animaux et ses fiches.</span>'}</div>
-      <div class="field"><label for="ec-t">Téléphone</label><input class="inp" id="ec-t" type="tel" name="phone" value="${esc(c.phone)}"></div>
+      <div class="field"><label for="ec-t">Téléphone</label><input class="inp" id="ec-t" type="tel" name="phone" value="${esc(fmtTel(c.phone))}"></div>
       <div class="field"><label for="ec-a">Adresse postale</label><textarea class="inp" id="ec-a" name="address" rows="2" placeholder="N° et rue, code postal, ville">${esc(c.address)}</textarea></div>`,
     async (fd) => {
       const prenom = fd.get('first_name').trim(), nom = fd.get('last_name').trim();
       if (!prenom || !nom) throw new Error('Indiquez le prénom et le nom du client.');
-      const patch = { first_name: prenom, last_name: nom, full_name: nomComplet(prenom, nom), phone: fd.get('phone').trim() || null, address: fd.get('address').trim() || null };
+      const patch = { first_name: prenom, last_name: nom, full_name: nomComplet(prenom, nom), phone: fmtTel(fd.get('phone')) || null, address: fd.get('address').trim() || null };
       if (!aUnCompte) {
         const email = (fd.get('email') || '').trim().toLowerCase();
         if (email && clients.some((x) => x.id !== c.id && (x.email || '').toLowerCase() === email)) throw new Error('Un autre client a déjà cette adresse mail.');
@@ -355,7 +355,7 @@
     const rec = await API.clientRecord(c.id);
     const ph = await API.photoUrls(an).catch(() => ({}));
     const m = openModal(c.full_name || c.email || 'Client', `
-      <p style="margin-top:0">${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br>` : ''}${c.phone ? `<a href="tel:${esc(c.phone.replace(/\s/g, ''))}">${esc(c.phone)}</a><br>` : ''}${esc(c.address || '')}
+      <p style="margin-top:0">${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br>` : ''}${c.phone ? `<a href="tel:${esc(c.phone.replace(/\s/g, ''))}">${esc(fmtTel(c.phone))}</a><br>` : ''}${esc(c.address || '')}
         ${!c.email && !c.phone ? '<span class="hint">Coordonnées à compléter.</span>' : ''}</p>
       <p style="margin-top:-6px"><button type="button" class="btn btn-secondary btn-sm" id="cEdit">Modifier les coordonnées</button></p>
       <div class="private"><label for="cn" class="private-label">🔒 Notes privées sur le client</label><textarea class="inp" id="cn" name="notes" placeholder="Visibles uniquement par vous">${esc(rec.notes)}</textarea>
