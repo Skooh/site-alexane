@@ -345,7 +345,11 @@
 
   async function clientModal(c) {
     const an = animals.filter((a) => a.owner_id === c.id);
-    const rs = rdvs.filter((r) => r.client_id === c.id).reverse();
+    // Un seul rendez-vous : le dernier passé (hors annulés), sinon le prochain ; l'historique complet est dans le dossier de chaque animal
+    const rs = rdvs.filter((r) => r.client_id === c.id && r.status !== 'cancelled');
+    const passes = rs.filter((r) => r.status === 'done' || r.starts_at < now());
+    const unRdv = passes.length ? { titre: 'Dernier rendez-vous', r: passes[passes.length - 1] }
+      : rs.length ? { titre: 'Prochain rendez-vous', r: rs[0] } : { titre: 'Dernier rendez-vous', r: null };
     const rec = await API.clientRecord(c.id);
     const m = openModal(c.full_name || c.email || 'Client', `
       <p style="margin-top:0">${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br>` : ''}${c.phone ? `<a href="tel:${esc(c.phone.replace(/\s/g, ''))}">${esc(c.phone)}</a><br>` : ''}${esc(c.address || '')}
@@ -356,8 +360,8 @@
       <h3 class="sub-title">Animaux</h3>
       ${an.length ? an.map((a) => `<div class="item"><div class="date" style="font-size:22px;padding:8px 0">${SPECIES[a.species]?.[1] || '🐾'}</div><div class="grow"><b>${esc(a.name)}</b><small>${esc([SPECIES[a.species]?.[0], a.breed, SEX[a.sex], animalAge(a)].filter(Boolean).join(' · '))}</small></div>
         <div class="actions"><button type="button" class="btn btn-primary btn-sm" data-animal-file="${a.id}">Dossier</button></div></div>`).join('') : '<p class="empty">Aucun animal.</p>'}
-      <h3 class="sub-title">Historique</h3>
-      ${rs.length ? rs.map((r) => `<div class="item">${dateChip(r.starts_at)}<div class="grow"><b>${esc(r.animal?.name || 'Animal')} · ${esc(r.reason || 'Consultation')}</b><small>${esc(rdvWhen(r))}</small>${r.admin_note ? `<small style="color:var(--brown-dark)">💬 ${esc(r.admin_note)}</small>` : ''}<div>${statusBadge(r.status)}</div></div></div>`).join('') : '<p class="empty">Aucun rendez-vous.</p>'}
+      <h3 class="sub-title">${unRdv.titre}</h3>
+      ${unRdv.r ? [unRdv.r].map((r) => `<div class="item">${dateChip(r.starts_at)}<div class="grow"><b>${esc(r.animal?.name || 'Animal')} · ${esc(r.reason || 'Consultation')}</b><small>${esc(rdvWhen(r))}</small>${r.admin_note ? `<small style="color:var(--brown-dark)">💬 ${esc(r.admin_note)}</small>` : ''}<div>${statusBadge(r.status)}</div></div></div>`).join('') : '<p class="empty">Aucun rendez-vous.</p>'}
       <p><button type="button" class="btn btn-primary btn-sm" id="cNew">Nouveau rendez-vous pour ce client</button></p>`, null);
     $('#cNew', m.form).onclick = () => { m.close(); newModal(c.id); };
     $('#cEdit', m.form).onclick = () => { m.close(); editClientModal(c); };
