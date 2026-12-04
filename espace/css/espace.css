@@ -257,3 +257,50 @@ table.tbl tr.click:hover td{background:var(--page-bg)}
 .cadrage-zoom{display:flex;align-items:center;gap:10px;width:min(260px,100%);color:var(--brown-mid);font-weight:600}
 .cadrage-zoom input{flex:1;accent-color:var(--clay)}
 .cadrage-btns{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center}
+
+/* Fiches conseils (naturopathie) */
+.fc-sub{margin:0;color:var(--brown-mid);font-size:14px;flex-basis:100%}
+.fc-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.fc-filtres{display:flex;flex-wrap:wrap;gap:8px}
+.fc-search{max-width:300px}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.fc-dossier{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;font:inherit;color:inherit;background:var(--ivory);border:1px solid var(--sand);border-top:6px solid var(--clay);border-radius:var(--radius-sm) var(--radius-sm) var(--radius-md) var(--radius-md);padding:16px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.fc-dossier:hover,.fc-dossier:focus-visible{transform:translateY(-2px);box-shadow:var(--shadow-sm);outline:0}
+.fc-dossier:focus-visible{box-shadow:0 0 0 3px rgba(169,99,59,.3)}
+.fc-dossier strong{font-size:17px;color:var(--brown-dark)}
+.fc-ico{font-size:26px;line-height:1}
+.fc-resume{font-size:13.5px;color:var(--brown-mid);line-height:1.45}
+.fc-count{margin-top:auto;padding-top:6px;font-size:12px;font-weight:600;color:var(--terracotta)}
+.fc-tag{display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:999px;background:var(--cream);color:var(--brown-mid)}
+.fc-tag.fc-visceral{background:#e6eedf;color:#4d6a3a}
+.fc-tag.fc-autre{background:#ece4f1;color:#65497a}
+.fc-nav{display:flex;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.fc-fiche{box-shadow:none;border:1px solid var(--sand)}
+.fc-head{display:flex;align-items:center;gap:14px}
+.fc-head h2{margin:4px 0 0}
+.fc-head .fc-ico{font-size:38px}
+.fc-intro{color:var(--brown-mid);margin:12px 0 4px}
+.fc-fiche h3{margin:22px 0 10px;font-size:16px;color:var(--terracotta)}
+.fc-table{border:1px solid var(--sand);border-radius:var(--radius-sm);overflow:hidden}
+.fc-row{display:grid;grid-template-columns:minmax(160px,30%) 1fr;gap:14px;padding:12px 14px;border-top:1px solid var(--sand);background:#fff}
+.fc-row:first-child{border-top:0}
+.fc-row:nth-child(even){background:var(--ivory)}
+.fc-nom{font-weight:600;color:var(--brown-dark)}
+.fc-nom small{display:block;font-weight:400;font-size:12px;color:var(--brown-mid);margin-top:2px}
+.fc-txt{font-size:14.5px;line-height:1.5}
+.fc-warn{display:block;margin-top:6px;font-size:13px;color:#8a4b1f;background:#fbefe3;border-radius:6px;padding:6px 9px}
+.fc-note{display:block;margin-top:4px;font-size:13px;color:var(--brown-mid);font-style:italic}
+.fc-alerte{margin-top:20px;background:#fdf0ee;border-left:4px solid var(--ko);border-radius:var(--radius-sm);padding:4px 16px 8px}
+.fc-alerte h3{color:var(--ko)!important;margin-top:12px!important}
+.fc-alerte ul,.fc-regles ul{margin:0;padding-left:20px;font-size:14px;line-height:1.55}
+.fc-regles{margin-top:18px;border:1px solid var(--sand);border-radius:var(--radius-sm);padding:10px 14px}
+.fc-regles summary{cursor:pointer;font-weight:600}
+.fc-regles ul{margin-top:8px}
+.fc-mention{margin:16px 0 0;font-size:12.5px;color:var(--brown-mid);font-style:italic}
+@media (max-width:600px){.fc-row{grid-template-columns:1fr;gap:4px}.fc-search{max-width:none}}
+@media print{
+  body{background:#fff}
+  .e-header,.e-tabs,.e-footer,.no-print,[data-panel]:not([data-panel="fiches"]),.card-head{display:none!important}
+  [data-panel="fiches"] > .card{box-shadow:none;border:0;padding:0}
+  .fc-row,.fc-alerte{break-inside:avoid}
+}

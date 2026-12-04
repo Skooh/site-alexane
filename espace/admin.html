@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="img/favicon.png">
-  <link rel="stylesheet" href="css/espace.css?v=202612041449">
+  <link rel="stylesheet" href="css/espace.css?v=202612041530">
 </head>
 <body>
   <header class="e-header">
@@ -22,6 +22,7 @@
       <button class="e-tab" role="tab" data-tab="agenda">Agenda</button>
       <button class="e-tab" role="tab" data-tab="demandes">Demandes <span class="count" id="reqCount" hidden></span></button>
       <button class="e-tab" role="tab" data-tab="clients">Clients</button>
+      <button class="e-tab" role="tab" data-tab="fiches">Fiches conseils</button>
     </nav>
   </header>
 
@@ -60,6 +61,12 @@
         <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Client</th><th>Téléphone</th><th>Animaux</th><th>Prochain RDV</th></tr></thead><tbody id="clientRows"></tbody></table></div>
       </div>
     </section>
+    <section data-panel="fiches" hidden>
+      <div class="card">
+        <div class="card-head"><h2>Fiches conseils</h2><p class="fc-sub">Plantes et compléments par trouble, pour conseiller en fin de séance.</p></div>
+        <div id="fichesRoot"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="e-footer">Espace réservé à Alexane Thomas.</footer>
@@ -69,5 +76,7 @@
   <script src="js/api.js?v=202612041449"></script>
   <script src="js/ui.js?v=202612041449"></script>
   <script src="js/admin.js?v=202612041449"></script>
+  <script src="js/fiches-conseils.js?v=202612041530"></script>
+  <script src="js/fiches.js?v=202612041530"></script>
 </body>
 </html>
