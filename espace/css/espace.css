@@ -74,9 +74,11 @@ main{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:28px 20px 60px}
 .st-done{background:var(--ivory);color:var(--brown-mid)}
 
 .animals{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.animal{background:#fff;border:1px solid var(--ivory);border-radius:var(--radius-md);padding:18px;display:flex;gap:14px;align-items:center}
+.animal{position:relative;background:#fff;border:1px solid var(--ivory);border-radius:var(--radius-md);padding:18px;display:flex;gap:14px;align-items:center}
 .animal .emo{width:54px;height:54px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:28px;flex:none}
-.animal h3{font-size:19px}
+.animal h3{font-size:19px;padding-right:64px}
+/* « Modifier » en lien souligné, en haut à droite de la carte */
+.animal-edit{position:absolute;top:14px;right:18px;font-size:14px;padding:6px 0}
 .animal small{color:var(--brown-mid)}
 
 /* Forms */
