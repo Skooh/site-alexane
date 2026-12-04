@@ -195,9 +195,11 @@ table.tbl tr.click:hover td{background:var(--page-bg)}
 .cal-day.today .cal-num{background:var(--clay);color:#fff}
 .cal-ev{border:0;text-align:left;font:inherit;font-size:11.5px;line-height:1.25;border-radius:6px;padding:3px 5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .cal-ev span{overflow:hidden;text-overflow:ellipsis;display:block}
-.ev-confirmed{background:var(--ok-bg);color:var(--ok)}
-.ev-requested{background:var(--warn-bg);color:var(--warn)}
-.ev-done{background:var(--ivory);color:var(--brown-mid)}
+/* Statuts de l'agenda : confirmé plein et foncé, demande vive en pointillés (à traiter), effectué discret et coché */
+.ev-confirmed{background:#3F6B3A;color:#fff}
+.ev-requested{background:#F2A33A;color:#3A2A1A;outline:1.5px dashed #9A5A0A;outline-offset:-1.5px;font-weight:600}
+.ev-done{background:#ECE8E3;color:#6F6A64}
+.cal-ev.ev-done span::before{content:"✓ ";font-weight:700}
 .cal-more{font-size:11px;color:var(--brown-mid);padding-left:4px}
 .cal-year{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
 .cal-mini{border:1px solid var(--sand);border-radius:12px;padding:10px}
