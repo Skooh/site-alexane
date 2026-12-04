@@ -54,7 +54,7 @@
     // Animaux
     $('#animalsList').innerHTML = animals.length
       ? animals.map((a) => `<div class="animal"><button type="button" class="link-btn animal-edit" data-edit-animal="${a.id}">Modifier</button>${animalThumb(a, photos[a.id])}<div style="flex:1;min-width:0"><h3>${esc(a.name)}</h3><small>${esc([SPECIES[a.species]?.[0], a.breed, SEX[a.sex], animalAge(a)].filter(Boolean).join(' · '))}</small>
-          <div class="animal-actions"><button class="btn btn-primary btn-sm" data-dossier="${a.id}">Dossier</button><button class="btn btn-secondary btn-sm" data-request="${a.id}">Rendez-vous</button></div></div></div>`).join('')
+          <div class="animal-actions"><button class="btn btn-primary btn-sm" data-dossier="${a.id}">Dossier</button><button class="btn btn-secondary btn-sm" data-request="${a.id}">Prendre rendez-vous</button></div></div></div>`).join('')
       : '<p class="empty" style="grid-column:1/-1">Vous n\'avez pas encore ajouté d\'animal.</p>';
 
     // Profil

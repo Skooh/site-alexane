@@ -73,7 +73,7 @@ main{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:28px 20px 60px}
 .st-cancelled{background:var(--ko-bg);color:var(--ko)}
 .st-done{background:var(--ivory);color:var(--brown-mid)}
 
-.animals{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.animals{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
 .animal{position:relative;background:#fff;border:1px solid var(--ivory);border-radius:var(--radius-md);padding:18px;display:flex;gap:14px;align-items:center}
 .animal .emo{width:54px;height:54px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:28px;flex:none}
 .animal h3{font-size:19px;padding-right:64px}
@@ -245,4 +245,5 @@ table.tbl tr.click:hover td{background:var(--page-bg)}
 .photo-btns{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .photo-pick{cursor:pointer}
 .dossier-head{display:flex;align-items:center;gap:14px;margin:0 0 14px}
-@media (max-width:380px){.animal-actions{flex-wrap:wrap}}
+@media (max-width:420px){.animals{grid-template-columns:1fr}.animal{padding:14px;gap:12px}.animal .emo{width:46px;height:46px;font-size:24px}}
+@media (max-width:340px){.animal-actions{flex-wrap:wrap}}
