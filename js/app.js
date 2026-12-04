@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initAccountLinks();
 });
 
-// Les boutons « Me connecter » et « Prendre rendez-vous » pointent vers espace/connexion.html (version publiée, reliée à Supabase).
+// Les boutons « Me connecter » pointent vers espace/connexion.html (« Prendre rendez-vous » mène à rendez-vous.html) (version publiée, reliée à Supabase).
 // Sur le Mac d'Alexis (serveur local ou fichier ouvert directement), ils ouvrent l'espace de travail
 // local « Espace client » (vrais dossiers Consultation/, génération des fiches).
 function initAccountLinks() {
@@ -20,10 +20,7 @@ function initAccountLinks() {
   document.querySelectorAll('a.nav-account, a.btn-account').forEach(function (a) {
     a.href = cible;
   });
-  // Boutons « Prendre rendez-vous » : même espace, ouvert sur la demande de rendez-vous
-  document.querySelectorAll('a[data-rdv]').forEach(function (a) {
-    a.href = cible + '#rdv';
-  });
+
 }
 
 function initZoneMap() {

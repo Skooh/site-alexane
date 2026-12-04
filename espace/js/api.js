@@ -190,6 +190,13 @@
         }
         return bilan;
       },
+      // Jours bloqués par Alexane (congés, cours…) : plus réservables depuis la page « Prendre rendez-vous »
+      async blockedDays() {
+        const { data, error } = await sb.from('blocked_days').select('day, note');
+        return error ? [] : data; // table absente tant que la mise à jour n°4 n'est pas lancée
+      },
+      async blockDay(day, note) { ok(await sb.from('blocked_days').upsert({ day, note: note || null })); },
+      async unblockDay(day) { ok(await sb.from('blocked_days').delete().eq('day', day)); },
       async clients() { return ok(await sb.from('profiles').select('*').eq('is_admin', false).order('full_name')); },
       async createAppointment(r) { return ok(await sb.from('appointments').insert(r).select().single()); },
       async updateAppointment(id, patch) { return ok(await sb.from('appointments').update(patch).eq('id', id).select().single()); },
@@ -479,6 +486,9 @@
       async animalRecord(aid) { needAdmin(); return wait(db.animal_records[aid] || {}); },
       async saveAnimalRecord(aid, rec) { needAdmin(); db.animal_records[aid] = { ...rec, updated_at: new Date().toISOString() }; save(); return wait(db.animal_records[aid]); },
       async clientRecord(cid) { needAdmin(); return wait(db.client_records[cid] || {}); },
+      async blockedDays() { return wait(db.blocked_days || []); },
+      async blockDay(day, note) { needAdmin(); db.blocked_days = (db.blocked_days || []).filter((b) => b.day !== day).concat({ day, note: note || null }); save(); },
+      async unblockDay(day) { needAdmin(); db.blocked_days = (db.blocked_days || []).filter((b) => b.day !== day); save(); },
       async saveClientRecord(cid, rec) { needAdmin(); db.client_records[cid] = { ...rec, updated_at: new Date().toISOString() }; save(); return wait(db.client_records[cid]); }
     };
   }

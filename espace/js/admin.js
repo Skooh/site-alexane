@@ -9,7 +9,7 @@
   $('#who').textContent = me.full_name || me.email;
   $('#logout').onclick = async () => { await API.signOut(); location.replace('connexion.html'); };
 
-  let rdvs = [], clients = [], animals = [], docs = [], afilter = 'upcoming', search = '';
+  let rdvs = [], clients = [], animals = [], docs = [], bloques = {}, afilter = 'upcoming', search = '';
   // Agenda : vue calendrier (mois ou année) ou liste. Le choix d'affichage est gardé dans ce navigateur.
   const memo = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
   let aview = memo('agenda-vue') === 'list' ? 'list' : 'cal';
@@ -19,7 +19,9 @@
   const clientName = (r) => r.client?.full_name || r.client?.email || 'Client';
 
   async function load() {
-    [rdvs, clients, animals, docs] = await Promise.all([API.appointments(), API.clients(), API.animals(), API.documents()]);
+    let jours;
+    [rdvs, clients, animals, docs, jours] = await Promise.all([API.appointments(), API.clients(), API.animals(), API.documents(), API.blockedDays()]);
+    bloques = {}; (jours || []).forEach((b) => { bloques[b.day] = b.note || 'Bloqué'; });
     render();
   }
 
@@ -74,8 +76,8 @@
     if (cmode === 'mois') {
       html += `<div class="cal-month">${JOURS.map((j) => `<div class="cal-head">${j}</div>`).join('')}` + grille(y, m).map((d) => {
         const k = ymd(d), evs = parJour[k] || [];
-        const cls = ['cal-day', d.getMonth() !== m ? 'out' : '', k === auj ? 'today' : '', evs.length ? 'has' : ''].filter(Boolean).join(' ');
-        return `<div class="${cls}" data-cday="${k}" title="Nouveau rendez-vous le ${d.toLocaleDateString('fr-FR')}"><span class="cal-num">${d.getDate()}</span>
+        const cls = ['cal-day', d.getMonth() !== m ? 'out' : '', k === auj ? 'today' : '', evs.length ? 'has' : '', bloques[k] ? 'blocked' : ''].filter(Boolean).join(' ');
+        return `<div class="${cls}" data-cday="${k}" title="${bloques[k] ? 'Jour bloqué : cliquer pour le débloquer' : 'Nouveau rendez-vous le ' + d.toLocaleDateString('fr-FR')}"><span class="cal-num">${d.getDate()}</span>${bloques[k] ? `<span class="cal-blocked">${esc(bloques[k])}</span>` : ''}
           ${evs.slice(0, 3).map((r) => `<button type="button" class="cal-ev ev-${r.status}" data-cev="${r.id}" title="${esc(`${r.time_unknown ? '' : fmtTime(r.starts_at) + ' · '}${r.animal?.name || ''} · ${clientName(r)} · ${STATUS[r.status] || ''}`)}">
             <span>${r.time_unknown ? '' : esc(fmtTime(r.starts_at)) + ' '}${esc(r.animal?.name || clientName(r))}</span></button>`).join('')}
           ${evs.length > 3 ? `<span class="cal-more">+${evs.length - 3}</span>` : ''}</div>`;
@@ -219,11 +221,18 @@
       <div class="row2"><div class="field"><label for="n-du">Durée</label><select class="inp" id="n-du" name="duration_min">${[30, 45, 60, 75, 90, 120].map((x) => `<option ${x === 60 ? 'selected' : ''} value="${x}">${x} min</option>`).join('')}</select></div>
       <div class="field"><label for="n-l">Lieu</label><input class="inp" id="n-l" name="location"></div></div>
       <div class="field"><label for="n-r">Motif</label><input class="inp" id="n-r" name="reason"></div>
-      <div class="field"><label for="n-n">Message au client</label><textarea class="inp" id="n-n" name="admin_note"></textarea></div>`,
+      <div class="field"><label for="n-n">Message au client</label><textarea class="inp" id="n-n" name="admin_note"></textarea></div>
+      ${date ? `<p class="hint" style="margin:0">Pas disponible ce jour-là ? <button type="button" class="link-btn" id="nBloquer">Bloquer cette journée</button> (congé, cours…) : elle ne sera plus réservable sur le site.</p>` : ''}`,
     async (fd) => {
       await API.createAppointment({ client_id: fd.get('client_id'), animal_id: fd.get('animal_id') || null, starts_at: toIso(fd.get('date'), fd.get('time')), duration_min: +fd.get('duration_min'), location: fd.get('location').trim() || null, reason: fd.get('reason').trim() || null, admin_note: fd.get('admin_note').trim() || null, status: 'confirmed' });
       toast('Rendez-vous ajouté'); await load();
     }, 'Ajouter');
+    const bBloquer = $('#nBloquer', m.form);
+    if (bBloquer) bBloquer.onclick = async () => {
+      const note = prompt(`Bloquer le ${new Date(date + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })} ? Motif (facultatif, visible par vous seule) :`, 'Congé');
+      if (note === null) return;
+      try { await API.blockDay(date, note.trim() || 'Bloqué'); m.close(); toast('Journée bloquée'); await load(); } catch (e) { toast(e.message); }
+    };
     const sel = $('#n-c', m.form);
     if (!clientId || !clients.some((c) => c.id === clientId)) sel.value = clients[0].id;
     let precedent = sel.value;
@@ -424,6 +433,11 @@
     else if (d.cev) {
       const r = find(d.cev);
       if (r.status === 'done') doneModal(r); else confirmModal(r);
+    }
+    else if (d.cday && bloques[d.cday]) {
+      if (confirm(`Ce jour est bloqué (${bloques[d.cday]}). Le débloquer pour qu'il redevienne réservable sur le site ?`)) {
+        API.unblockDay(d.cday).then(load).then(() => toast('Journée débloquée')).catch((err) => toast(err.message));
+      }
     }
     else if (d.cday) newModal(null, d.cday);
     else if (d.afilter) { afilter = d.afilter; render(); }

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prendre rendez-vous · Alexane Thomas, ostéopathe animalier</title>
+    <meta name="description" content="Choisissez un créneau et demandez votre rendez-vous d'ostéopathie animale avec Alexane Thomas, autour de Bayonne, Biarritz et Anglet." />
+    <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css?v=20261204c" />
+  </head>
+  <body>
+    <!-- Icon sprite -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+      <symbol id="icon-phone" viewBox="0 0 24 24" fill="none"><path d="M6.5 4h3l1.4 4.2-2 1.6a12 12 0 0 0 5.3 5.3l1.6-2 4.2 1.4v3a2 2 0 0 1-2.2 2C11 18.7 5.3 13 4.5 6.2A2 2 0 0 1 6.5 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 6.5 12 12.5l7.5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9.5 12 15l6-5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-map" viewBox="0 0 24 24" fill="none"><path d="M9 4.5 4.5 6v13.5L9 18l6 1.5 4.5-1.5V4.5L15 6 9 4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 4.5V18M15 6v13.5" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="icon-leaf" viewBox="0 0 24 24" fill="none"><path d="M5 19c-1-6 2.5-13 13.5-14 1 8-3.5 13.5-13.5 14Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 18C9 13 12 10 17 6.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    </svg>
+
+    <div class="page-shell">
+      <header class="site-header">
+       <div class="header-inner">
+        <a class="brand-logo" href="index.html">
+          <img class="logo-symbol" src="assets/img/logo.png" width="64" height="49" alt="" />
+          <h1 class="brand-name">Alexane Thomas</h1>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+          <a href="index.html#apropos">Apprendre à me connaître</a>
+          <a href="prestations.html">Mes prestations</a>
+          <a href="osteopathie.html">Qu'est-ce que l'ostéopathie</a>
+          <a>Tarifs</a>
+          <div class="nav-dropdown">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-ressources">Ressources <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron" /></svg></button>
+            <div class="nav-sub" id="nav-ressources">
+              <a href="index.html#faq">Vos questions</a>
+              <a href="photos.html">Photos</a>
+            </div>
+          </div>
+          <a class="nav-account" href="espace/connexion.html">Me connecter</a>
+          <a class="btn btn-primary nav-cta" href="rendez-vous.html" data-rdv>Prendre rendez-vous</a>
+        </nav>
+        <div class="header-actions">
+          <a class="header-login btn-account" href="espace/connexion.html">Me connecter</a>
+          <a class="btn btn-primary btn-header" href="rendez-vous.html" data-rdv>Prendre rendez-vous</a>
+        </div>
+       </div>
+      </header>
+
+      <main>
+        <section class="gallery-section rdv-page">
+          <div class="section-intro photos-intro">
+            <p class="breadcrumb"><a href="index.html">Accueil</a><span>/</span>Prendre rendez-vous</p>
+            <h2>Choisissez <em>un créneau</em></h2>
+            <p>Je me déplace à domicile, en écurie ou en élevage, jusqu'à 50 km autour de Bayonne. Choisissez un jour et un moment : je vous confirme le rendez-vous rapidement.</p>
+          </div>
+
+          <div class="rdv-layout">
+            <div class="rdv-cal-card">
+              <div class="rdv-cal-bar">
+                <button type="button" class="rdv-nav" data-rdv-nav="-1" aria-label="Mois précédent">‹</button>
+                <h3 class="rdv-cal-title" id="rdvTitre">…</h3>
+                <button type="button" class="rdv-nav" data-rdv-nav="1" aria-label="Mois suivant">›</button>
+              </div>
+              <div class="rdv-grid" id="rdvGrille" aria-live="polite"></div>
+              <p class="rdv-legend"><span class="rdv-leg"><span class="rdv-dot libre"></span>Créneaux libres</span><span class="rdv-leg"><span class="rdv-dot ferme"></span>Complet ou indisponible</span></p>
+            </div>
+
+            <div class="rdv-panel" id="rdvPanneau">
+              <p class="rdv-step">1 · Le jour</p>
+              <p class="rdv-hint" id="rdvAide">Cliquez sur un jour du calendrier.</p>
+              <div id="rdvMoments" class="rdv-moments"></div>
+              <form id="rdvForm" class="rdv-form" hidden novalidate></form>
+              <div id="rdvFin" class="rdv-fin" hidden></div>
+            </div>
+          </div>
+
+          <p class="rdv-tel">Vous préférez appeler ? <a href="tel:+33781787830">07 81 78 78 30</a> · <a href="mailto:Alexaneosteoanimalier@gmail.com">Alexaneosteoanimalier@gmail.com</a></p>
+        </section>
+      </main>
+
+      <footer class="site-footer" id="contact">
+        <div class="footer-inner">
+          <div class="footer-cta">
+            <div>
+              <h2>Prête à prendre soin de votre compagnon</h2>
+            </div>
+            <a class="btn btn-light" href="rendez-vous.html" data-rdv>Demander un rendez-vous en ligne</a>
+          </div>
+
+          <div class="footer-grid">
+            <div class="footer-brand">
+              <a class="brand-logo" href="index.html">
+                <img class="logo-symbol" src="assets/img/logo-light.png" width="64" height="49" alt="" />
+                <span class="brand-name">Alexane Thomas</span>
+              </a>
+              <p>Ostéopathe animalier diplômée. Chevaux, bovins, chiens, chats et NAC, à domicile, en écurie et en élevage autour de Bayonne, Biarritz et Anglet.</p>
+            </div>
+
+            <nav class="footer-col" aria-label="Liens de pied de page">
+              <h3>Navigation</h3>
+              <ul>
+                <li><a href="index.html#apropos">Apprendre à me connaître</a></li>
+                <li><a href="prestations.html">Mes prestations</a></li>
+                <li><a href="osteopathie.html">Qu'est-ce que l'ostéopathie</a></li>
+                <li><span>Tarifs</span></li>
+                <li><a href="index.html#faq">Vos questions</a></li>
+                <li><a href="photos.html">Photos</a></li>
+              </ul>
+            </nav>
+
+            <div class="footer-col">
+              <h3>Contact</h3>
+              <ul class="footer-contact">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24"><use href="#icon-phone" /></svg>
+                  <a href="tel:+33781787830">07 81 78 78 30</a>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24"><use href="#icon-mail" /></svg>
+                  <a href="mailto:Alexaneosteoanimalier@gmail.com">Alexaneosteoanimalier@gmail.com</a>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24"><use href="#icon-map" /></svg>
+                  <span>Bayonne, Pyrénées-Atlantiques · rayon 50 km</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <p>© 2026 Alexane Thomas, ostéopathe animalier · SIRET [à compléter]</p>
+            <p>Consultation soumise à examen vétérinaire préalable, conformément à la réglementation en vigueur.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="espace/js/config.js"></script>
+    <script src="js/rendez-vous.js?v=20261204c"></script>
+    <script src="js/app.js?v=20261204b"></script>
+  </body>
+</html>

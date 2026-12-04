@@ -2113,3 +2113,59 @@ textarea {
   font-size: 1.5rem;
   color: var(--clay);
 }
+
+/* ---------- Page « Prendre rendez-vous » ---------- */
+.rdv-page { padding-top: 40px; }
+.rdv-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.rdv-cal-card, .rdv-panel { background: var(--white); border: 1px solid var(--sand); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 28px; }
+.rdv-cal-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.rdv-cal-title { font-family: var(--font-display); font-size: 1.6rem; margin: 0; }
+.rdv-nav { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--sand); background: var(--page-bg); font-size: 1.4rem; cursor: pointer; color: var(--brown-dark); }
+.rdv-nav:disabled { opacity: 0.35; cursor: default; }
+.rdv-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.rdv-head { text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--brown-mid); padding: 4px 0; }
+.rdv-day { aspect-ratio: 1; border-radius: 12px; border: 1px solid transparent; font: inherit; font-weight: 600; cursor: pointer; }
+.rdv-day.libre { background: #E6EFE1; color: #2F5A2A; border-color: #C9DCC2; }
+.rdv-day.libre:hover { border-color: #4F7A4A; }
+.rdv-day.ferme { background: transparent; color: #B9A896; cursor: default; font-weight: 400; }
+.rdv-day.choisi { background: var(--clay); color: var(--white); border-color: var(--clay); }
+.rdv-legend { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; font-size: 0.85rem; color: var(--brown-mid); margin: 18px 0 0; }
+.rdv-leg { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.rdv-dot { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+.rdv-dot.libre { background: #E6EFE1; border: 1px solid #C9DCC2; }
+.rdv-dot.ferme { background: var(--ivory); }
+.rdv-step { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--clay); margin: 0 0 8px; }
+.rdv-hint { color: var(--brown-mid); margin: 0 0 14px; }
+.rdv-moments { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+.rdv-moment { border: 1px solid var(--sand); background: var(--page-bg); border-radius: 999px; padding: 10px 18px; font: inherit; cursor: pointer; color: var(--brown-dark); }
+.rdv-moment.choisi { background: var(--brown-dark); border-color: var(--brown-dark); color: var(--white); }
+.rdv-form { margin-top: 22px; border-top: 1px solid var(--sand); padding-top: 20px; }
+.rdv-form .rdv-step + .rdv-recap { margin-top: -2px; }
+.rdv-recap { font-family: var(--font-display); font-size: 1.25rem; margin: 0 0 14px; }
+.rdv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rdv-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.rdv-field label { font-size: 0.9rem; font-weight: 600; }
+.rdv-input { font: inherit; padding: 11px 14px; border: 1px solid var(--sand); border-radius: 12px; background: var(--page-bg); color: var(--brown-dark); width: 100%; box-sizing: border-box; }
+.rdv-input:focus { outline: 2px solid var(--terracotta); outline-offset: 1px; }
+textarea.rdv-input { min-height: 84px; resize: vertical; }
+.rdv-aide { font-size: 0.82rem; color: var(--brown-mid); }
+.rdv-consent { display: flex; gap: 8px; align-items: flex-start; font-size: 0.88rem; color: var(--brown-mid); margin: 6px 0 16px; }
+.rdv-consent input { margin-top: 4px; }
+.rdv-lien { background: none; border: 0; padding: 0; font: inherit; font-size: 0.9rem; color: var(--clay); text-decoration: underline; cursor: pointer; margin: 0 0 14px; }
+.rdv-submit { width: 100%; }
+.rdv-msg { border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; background: #F7E0DA; color: #A23B2C; font-size: 0.92rem; }
+.rdv-msg.ok { background: #E6EFE1; color: #2F5A2A; }
+.rdv-msg[hidden] { display: none; }
+.rdv-fin h3 { font-family: var(--font-display); font-size: 1.6rem; margin: 0 0 10px; }
+.rdv-fin p { color: var(--brown-mid); }
+.rdv-tel { text-align: center; color: var(--brown-mid); margin: 28px 0 0; }
+.rdv-tel a { color: var(--clay); }
+@media (max-width: 960px) {
+  .rdv-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .rdv-cal-card, .rdv-panel { padding: 18px; }
+  .rdv-row { grid-template-columns: 1fr; gap: 0; }
+  .rdv-grid { gap: 4px; }
+  .rdv-day { border-radius: 9px; font-size: 0.9rem; }
+}
