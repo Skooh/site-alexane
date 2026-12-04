@@ -141,3 +141,68 @@ async function reduireImage(file, max = 800) {
 function animalThumb(a, url, cls = 'emo') {
   return url ? `<div class="${cls} has-photo"><img src="${esc(url)}" alt="Photo de ${esc(a.name)}"></div>` : `<div class="${cls}">${SPECIES[a.species]?.[1] || '🐾'}</div>`;
 }
+
+// Cadrage d'une photo dans un cercle : on la fait glisser et on zoome, puis on obtient un carré JPEG.
+// conteneur : l'élément où afficher l'outil ; autre() : appelé (pendant le clic) pour choisir une autre photo.
+// Renvoie une promesse : le Blob cadré, ou null si on abandonne.
+function cadrerPhoto(file, conteneur, autre, sortie = 600) {
+  return new Promise((resolve, reject) => {
+    if (!file || !/^image\//.test(file.type || 'image/')) return reject(new Error('Choisissez une image (JPEG, PNG…).'));
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Format de photo non reconnu : choisissez une photo JPEG ou PNG.')); };
+    img.onload = () => {
+      const S = Math.min(260, Math.max(180, conteneur.clientWidth - 8));
+      const W = img.naturalWidth, H = img.naturalHeight;
+      const base = S / Math.min(W, H);
+      let zoom = 1, x = 0, y = 0;
+      conteneur.innerHTML = `<div class="cadrage">
+        <div class="cadrage-cercle" tabindex="0" role="img" aria-label="Photo à cadrer : faites-la glisser pour la placer" style="width:${S}px;height:${S}px"><img alt="" draggable="false"></div>
+        <div class="cadrage-zoom"><span aria-hidden="true">−</span><input type="range" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><span aria-hidden="true">+</span></div>
+        <p class="hint" style="margin:0">Faites glisser la photo pour la placer dans le cercle.</p>
+        <div class="cadrage-btns"><button type="button" class="btn btn-primary btn-sm" data-cadre-ok>Valider le cadrage</button><button type="button" class="link-btn" data-cadre-autre>Choisir une autre photo</button></div>
+      </div>`;
+      const cercle = conteneur.querySelector('.cadrage-cercle'), im = cercle.querySelector('img'), range = conteneur.querySelector('input[type=range]');
+      im.src = url;
+      const ech = () => base * zoom;
+      const borner = () => {
+        x = Math.min(0, Math.max(S - W * ech(), x));
+        y = Math.min(0, Math.max(S - H * ech(), y));
+      };
+      const dessiner = () => { borner(); im.style.width = `${W * ech()}px`; im.style.height = `${H * ech()}px`; im.style.transform = `translate(${x}px, ${y}px)`; };
+      x = (S - W * base) / 2; y = (S - H * base) / 2; dessiner();
+      // Zoom autour du centre du cercle
+      const zoomer = (z) => {
+        const cx = (S / 2 - x) / ech(), cy = (S / 2 - y) / ech();
+        zoom = Math.min(4, Math.max(1, z));
+        x = S / 2 - cx * ech(); y = S / 2 - cy * ech();
+        range.value = zoom; dessiner();
+      };
+      range.addEventListener('input', () => zoomer(+range.value));
+      cercle.addEventListener('wheel', (e) => { e.preventDefault(); zoomer(zoom * (e.deltaY < 0 ? 1.08 : 1 / 1.08)); }, { passive: false });
+      // Glisser à la souris ou au doigt
+      let depart = null;
+      cercle.addEventListener('pointerdown', (e) => { depart = { px: e.clientX, py: e.clientY, x, y }; cercle.setPointerCapture(e.pointerId); cercle.classList.add('saisi'); });
+      cercle.addEventListener('pointermove', (e) => { if (!depart) return; x = depart.x + e.clientX - depart.px; y = depart.y + e.clientY - depart.py; dessiner(); });
+      const lacher = () => { depart = null; cercle.classList.remove('saisi'); };
+      cercle.addEventListener('pointerup', lacher); cercle.addEventListener('pointercancel', lacher);
+      // Clavier : flèches pour déplacer, + et − pour zoomer
+      cercle.addEventListener('keydown', (e) => {
+        const pas = e.shiftKey ? 30 : 8;
+        const k = { ArrowLeft: [pas, 0], ArrowRight: [-pas, 0], ArrowUp: [0, pas], ArrowDown: [0, -pas] }[e.key];
+        if (k) { e.preventDefault(); x += k[0]; y += k[1]; dessiner(); }
+        else if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomer(zoom + 0.1); }
+        else if (e.key === '-') { e.preventDefault(); zoomer(zoom - 0.1); }
+      });
+      conteneur.querySelector('[data-cadre-autre]').onclick = () => { URL.revokeObjectURL(url); conteneur.innerHTML = ''; autre(); resolve(null); };
+      conteneur.querySelector('[data-cadre-ok]').onclick = () => {
+        const c = document.createElement('canvas'); c.width = c.height = sortie;
+        const cote = S / ech();
+        c.getContext('2d').drawImage(img, -x / ech(), -y / ech(), cote, cote, 0, 0, sortie, sortie);
+        c.toBlob((b) => { URL.revokeObjectURL(url); conteneur.innerHTML = ''; b ? resolve(b) : reject(new Error('Impossible de préparer la photo.')); }, 'image/jpeg', 0.88);
+      };
+      cercle.focus();
+    };
+    img.src = url;
+  });
+}

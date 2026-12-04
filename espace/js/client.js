@@ -41,7 +41,7 @@
       : '<p class="empty">Aucune demande en attente.</p>';
 
     $('#animalsMini').innerHTML = animals.length
-      ? animals.slice(0, 4).map((a) => `<div class="item"><div class="date" style="font-size:24px;padding:10px 0">${SPECIES[a.species]?.[1] || '🐾'}</div><div class="grow"><b>${esc(a.name)}</b><small>${esc([a.breed, animalAge(a)].filter(Boolean).join(' · ') || SPECIES[a.species]?.[0])}</small></div></div>`).join('')
+      ? animals.slice(0, 4).map((a) => `<div class="item">${animalThumb(a, photos[a.id], 'emo emo-item')}<div class="grow"><b>${esc(a.name)}</b><small>${esc([a.breed, animalAge(a)].filter(Boolean).join(' · ') || SPECIES[a.species]?.[0])}</small></div></div>`).join('')
       : '<p class="empty">Ajoutez votre premier animal pour pouvoir demander un rendez-vous.</p><p style="text-align:center"><button class="btn btn-primary btn-sm" data-add-animal>Ajouter un animal</button></p>';
 
     // Rendez-vous
@@ -97,7 +97,8 @@
     const champPhoto = `<div class="field photo-field"><span class="photo-label">Photo de votre animal</span>
       <div class="photo-row"><span id="anPhotoApercu">${animalThumb(a || {}, a && photos[a.id], 'emo photo-big')}</span>
         <div class="photo-btns"><label class="btn btn-secondary btn-sm photo-pick">${a && photos[a.id] ? 'Changer la photo' : 'Choisir une photo'}<input type="file" id="anPhoto" accept="image/*" hidden></label>
-        <button type="button" class="link-btn" id="anPhotoDel"${a && photos[a.id] ? '' : ' hidden'}>Retirer la photo</button></div></div></div>`;
+        <button type="button" class="link-btn" id="anPhotoDel"${a && photos[a.id] ? '' : ' hidden'}>Retirer la photo</button></div></div>
+      <div id="anCadrage"></div></div>`;
     const m = openModal(a ? 'Modifier ' + a.name : 'Ajouter un animal', champPhoto + animalFields(a) + (a ? '<p style="margin:0"><button type="button" class="link-btn" id="delAnimal" style="color:var(--ko)">Supprimer cette fiche</button></p>' : ''),
       async (fd) => {
         const fiche = await API.saveAnimal({ ...(a ? { id: a.id } : {}), ...readAnimal(fd) });
@@ -108,14 +109,20 @@
         toast(a ? 'Fiche mise à jour' : 'Animal ajouté'); await load(); if (apres) setTimeout(apres, 0);
       });
     const inp = $('#anPhoto', m.form), bDel = $('#anPhotoDel', m.form);
+    // Une photo choisie s'ouvre d'abord dans l'outil de cadrage (déplacer, zoomer), puis « Valider le cadrage »
+    const ligne = $('.photo-row', m.form), zone = $('#anCadrage', m.form), bOk = $('button.btn-primary', m.form);
     inp.onchange = async () => {
-      const f = inp.files[0]; if (!f) return;
+      const f = inp.files[0]; inp.value = ''; if (!f) return;
+      ligne.hidden = true; bOk.disabled = true;
       try {
-        nouvellePhoto = await reduireImage(f); retirer = false;
-        $('#anPhotoApercu', m.form).innerHTML = animalThumb(a || { name: 'votre animal' }, URL.createObjectURL(nouvellePhoto), 'emo photo-big');
-        bDel.hidden = false; inp.parentNode.firstChild.textContent = 'Changer la photo';
-      } catch (err) { toast(err.message); }
-      inp.value = '';
+        const cadree = await cadrerPhoto(f, zone, () => inp.click());
+        if (cadree) {
+          nouvellePhoto = cadree; retirer = false;
+          $('#anPhotoApercu', m.form).innerHTML = animalThumb(a || { name: 'votre animal' }, URL.createObjectURL(cadree), 'emo photo-big');
+          bDel.hidden = false; inp.parentNode.firstChild.textContent = 'Changer la photo';
+        }
+      } catch (err) { zone.innerHTML = ''; toast(err.message); }
+      ligne.hidden = false; bOk.disabled = false;
     };
     bDel.onclick = () => {
       nouvellePhoto = null; retirer = true; bDel.hidden = true;
@@ -131,7 +138,7 @@
     if (!t) return;
     const d = t.dataset;
     if (d.openDoc) openDocument(docs.find((x) => x.id === d.openDoc));
-    else if (d.dossier) { const a = animals.find((x) => x.id === d.dossier); openModal('Dossier de ' + a.name, dossierHtml(a, rdvs, docs), null); }
+    else if (d.dossier) { const a = animals.find((x) => x.id === d.dossier); openModal('Dossier de ' + a.name, (photos[a.id] ? `<div class="dossier-head">${animalThumb(a, photos[a.id], 'emo photo-big')}</div>` : '') + dossierHtml(a, rdvs, docs), null); }
     else if (d.request !== undefined) requestModal(d.request || undefined);
     else if (d.addAnimal !== undefined) animalModal();
     else if (d.editAnimal) animalModal(animals.find((a) => a.id === d.editAnimal));
