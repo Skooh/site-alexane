@@ -27,8 +27,8 @@
       demo: false,
       async session() { const { data } = await sb.auth.getSession(); return data.session; },
       onRecovery(cb) { sb.auth.onAuthStateChange((ev) => { if (ev === 'PASSWORD_RECOVERY') cb(); }); },
-      async signUp({ email, password, full_name, phone }) {
-        const data = ok(await sb.auth.signUp({ email, password, options: { data: { full_name, phone }, emailRedirectTo: baseUrl + 'index.html' } }));
+      async signUp({ email, password, full_name, phone, redirect }) {
+        const data = ok(await sb.auth.signUp({ email, password, options: { data: { full_name, phone }, emailRedirectTo: baseUrl + (redirect || 'index.html') } }));
         return { needsConfirmation: !data.session };
       },
       async signIn(email, password) { ok(await sb.auth.signInWithPassword({ email, password })); },

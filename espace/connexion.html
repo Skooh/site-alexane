@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="img/favicon.png">
-  <link rel="stylesheet" href="css/espace.css?v=202611281739">
+  <link rel="stylesheet" href="css/espace.css?v=202612041138">
 </head>
 <body>
   <header class="e-header">
@@ -71,9 +71,9 @@
   <footer class="e-footer">Besoin d'aide ? <span id="contactLine"></span></footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-  <script src="js/config.js?v=202611281739"></script>
-  <script src="js/api.js?v=202611281739"></script>
-  <script src="js/ui.js?v=202611281739"></script>
+  <script src="js/config.js?v=202612041138"></script>
+  <script src="js/api.js?v=202612041138"></script>
+  <script src="js/ui.js?v=202612041138"></script>
   <script>
   (async function () {
     const C = window.ESPACE_CONFIG;
@@ -107,9 +107,20 @@
     if (location.hash === '#inscription') mode('signup');
     if (fermees) $('#seg').hidden = true;
 
+    // Arrivée par un bouton « Prendre rendez-vous » du site : on retient l'intention ; après la connexion
+    // (ou la confirmation de l'email), l'espace client ouvre directement le formulaire de demande.
+    const pourRdv = location.hash === '#rdv';
+    if (pourRdv) {
+      try { sessionStorage.setItem('espace-apres', 'rdv'); } catch (e) { /* navigation privée : tant pis */ }
+      if (!fermees) mode('signup');
+      showMsg(msg, fermees
+        ? 'Connectez-vous pour demander un rendez-vous.'
+        : 'Créez votre compte pour demander un rendez-vous. Vous avez déjà un compte ? Onglet « Se connecter ».', 'info');
+    }
+
     async function go() {
       const me = await API.me();
-      if (me) location.replace(me.is_admin ? 'admin.html' : 'index.html');
+      if (me) location.replace(me.is_admin ? 'admin.html' : (pourRdv ? 'index.html?rdv=1' : 'index.html'));
     }
 
     // Lien "mot de passe oublié" reçu par email
@@ -133,7 +144,7 @@
 
     forms.login.addEventListener('submit', (e) => { e.preventDefault(); run(forms.login, async (fd) => { await API.signIn(fd.get('email').trim(), fd.get('password')); await go(); }); });
     forms.signup.addEventListener('submit', (e) => { e.preventDefault(); run(forms.signup, async (fd) => {
-      const r = await API.signUp({ email: fd.get('email').trim().toLowerCase(), password: fd.get('password'), full_name: fd.get('full_name').trim(), phone: fd.get('phone').trim() });
+      const r = await API.signUp({ email: fd.get('email').trim().toLowerCase(), password: fd.get('password'), full_name: fd.get('full_name').trim(), phone: fd.get('phone').trim(), redirect: pourRdv ? 'index.html?rdv=1' : 'index.html' });
       if (r.needsConfirmation) { mode('login'); showMsg(msg, 'Compte créé ! Cliquez sur le lien reçu par email pour l\'activer, puis connectez-vous.', 'ok'); }
       else await go();
     }); });

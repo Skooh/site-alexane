@@ -74,7 +74,7 @@
   }
 
   function requestModal(animalId) {
-    if (!animals.length) { toast('Ajoutez d\'abord votre animal.'); return animalModal(); }
+    if (!animals.length) { toast('Ajoutez d\'abord votre animal.'); return animalModal(null, () => requestModal()); }
     const tomorrow = new Date(Date.now() + 864e5); const min = localDate(tomorrow.toISOString());
     openModal('Demander un rendez-vous', `
       <p style="margin-top:0;color:var(--brown-mid);font-size:14px">Alexane vous confirmera le créneau exact (ou vous en proposera un autre) dans votre espace.</p>
@@ -90,9 +90,10 @@
     }, 'Envoyer la demande');
   }
 
-  function animalModal(a) {
+  // apres : ce qu'on fait une fois l'animal enregistré (ex. reprendre la demande de rendez-vous)
+  function animalModal(a, apres) {
     const m = openModal(a ? 'Modifier ' + a.name : 'Ajouter un animal', animalFields(a) + (a ? '<p style="margin:0"><button type="button" class="link-btn" id="delAnimal" style="color:var(--ko)">Supprimer cette fiche</button></p>' : ''),
-      async (fd) => { await API.saveAnimal({ ...(a ? { id: a.id } : {}), ...readAnimal(fd) }); toast(a ? 'Fiche mise à jour' : 'Animal ajouté'); await load(); });
+      async (fd) => { await API.saveAnimal({ ...(a ? { id: a.id } : {}), ...readAnimal(fd) }); toast(a ? 'Fiche mise à jour' : 'Animal ajouté'); await load(); if (apres) setTimeout(apres, 0); });
     const del = $('#delAnimal', m.form);
     if (del) del.onclick = async () => { if (confirm(`Supprimer la fiche de ${a.name} ? Ses rendez-vous passés sont conservés.`)) { await API.deleteAnimal(a.id); m.close(); toast('Fiche supprimée'); await load(); } };
   }
@@ -129,4 +130,13 @@
 
   const selectTab = initTabs();
   await load();
+
+  // Arrivée par « Prendre rendez-vous » (site → connexion → ici) : on ouvre directement la demande
+  let intention = new URLSearchParams(location.search).has('rdv');
+  try { intention = intention || sessionStorage.getItem('espace-apres') === 'rdv'; sessionStorage.removeItem('espace-apres'); } catch (e) { /* rien */ }
+  if (intention) {
+    history.replaceState(null, '', location.pathname + '#rdv');
+    if (typeof selectTab === 'function') selectTab('rdv');
+    requestModal();
+  }
 })();
