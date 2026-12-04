@@ -351,6 +351,7 @@
     const unRdv = passes.length ? { titre: 'Dernier rendez-vous', r: passes[passes.length - 1] }
       : rs.length ? { titre: 'Prochain rendez-vous', r: rs[0] } : { titre: 'Dernier rendez-vous', r: null };
     const rec = await API.clientRecord(c.id);
+    const ph = await API.photoUrls(an).catch(() => ({}));
     const m = openModal(c.full_name || c.email || 'Client', `
       <p style="margin-top:0">${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br>` : ''}${c.phone ? `<a href="tel:${esc(c.phone.replace(/\s/g, ''))}">${esc(c.phone)}</a><br>` : ''}${esc(c.address || '')}
         ${!c.email && !c.phone ? '<span class="hint">Coordonnées à compléter.</span>' : ''}</p>
@@ -358,11 +359,12 @@
       <div class="private"><label for="cn" class="private-label">🔒 Notes privées sur le client</label><textarea class="inp" id="cn" name="notes" placeholder="Visibles uniquement par vous">${esc(rec.notes)}</textarea>
         <div class="form-actions" style="margin-top:6px"><button type="button" class="btn btn-secondary btn-sm" id="cnSave">Enregistrer la note</button></div></div>
       <h3 class="sub-title">Animaux</h3>
-      ${an.length ? an.map((a) => `<div class="item"><div class="date" style="font-size:22px;padding:8px 0">${SPECIES[a.species]?.[1] || '🐾'}</div><div class="grow"><b>${esc(a.name)}</b><small>${esc([SPECIES[a.species]?.[0], a.breed, SEX[a.sex], animalAge(a)].filter(Boolean).join(' · '))}</small></div>
+      ${an.length ? an.map((a) => `<div class="item">${animalThumb(a, ph[a.id], 'emo emo-item')}<div class="grow"><b>${esc(a.name)}</b><small>${esc([SPECIES[a.species]?.[0], a.breed, SEX[a.sex], animalAge(a)].filter(Boolean).join(' · '))}</small></div>
         <div class="actions"><button type="button" class="btn btn-primary btn-sm" data-animal-file="${a.id}">Dossier</button></div></div>`).join('') : '<p class="empty">Aucun animal.</p>'}
       <h3 class="sub-title">${unRdv.titre}</h3>
       ${unRdv.r ? [unRdv.r].map((r) => `<div class="item">${dateChip(r.starts_at)}<div class="grow"><b>${esc(r.animal?.name || 'Animal')} · ${esc(r.reason || 'Consultation')}</b><small>${esc(rdvWhen(r))}</small>${r.admin_note ? `<small style="color:var(--brown-dark)">💬 ${esc(r.admin_note)}</small>` : ''}<div>${statusBadge(r.status)}</div></div></div>`).join('') : '<p class="empty">Aucun rendez-vous.</p>'}
       <p><button type="button" class="btn btn-primary btn-sm" id="cNew">Nouveau rendez-vous pour ce client</button></p>`, null);
+    m.form.classList.add('modal-client');
     $('#cNew', m.form).onclick = () => { m.close(); newModal(c.id); };
     $('#cEdit', m.form).onclick = () => { m.close(); editClientModal(c); };
     $('#cnSave', m.form).onclick = async () => { await API.saveClientRecord(c.id, { notes: $('#cn', m.form).value.trim() || null }); toast('Note enregistrée'); };
@@ -373,9 +375,10 @@
     $$('.modal-bg').forEach((x) => x.parentNode.removeChild(x));
     const rec = await API.animalRecord(a.id);
     const owner = clients.find((c) => c.id === a.owner_id);
+    const photo = (await API.photoUrls([a]).catch(() => ({})))[a.id];
     const area = (k, label, ph) => `<div class="field"><label for="ar-${k}">${label}</label><textarea class="inp" id="ar-${k}" name="${k}" rows="${Math.max(2, String(rec[k] || '').split('\n').length + 1)}" placeholder="${ph}">${esc(rec[k])}</textarea></div>`;
     const m = openModal(`${SPECIES[a.species]?.[1] || ''} ${a.name} · ${owner?.full_name || ''}`, `
-      <p style="margin-top:0;color:var(--brown-mid)">${esc([SPECIES[a.species]?.[0], a.breed, SEX[a.sex], animalAge(a)].filter(Boolean).join(' · '))}</p>
+      <div class="dossier-head">${photo ? animalThumb(a, photo, 'emo photo-big') : ''}<p style="margin:0;color:var(--brown-mid)">${esc([SPECIES[a.species]?.[0], a.breed, SEX[a.sex], animalAge(a)].filter(Boolean).join(' · '))}</p></div>
       <div class="private"><p class="private-label">🔒 Dossier praticienne, visible uniquement par vous</p>
         ${area('antecedents', 'Antécédents', 'Une ligne par antécédent')}
         ${area('vecu', 'Vécu avant la prise en charge', 'Histoire, mode de vie, activité, alimentation…')}

@@ -9,13 +9,14 @@
   if (!me) return location.replace('connexion.html');
   if (me.is_admin) return location.replace('admin.html');
 
-  let animals = [], rdvs = [], docs = [], filter = 'upcoming';
+  let animals = [], rdvs = [], docs = [], photos = {}, filter = 'upcoming';
   const now = () => new Date().toISOString();
 
   $('#logout').onclick = async () => { await API.signOut(); location.replace('connexion.html'); };
 
   async function load() {
     [animals, rdvs, docs] = await Promise.all([API.animals(), API.appointments(), API.documents()]);
+    photos = await API.photoUrls(animals).catch(() => ({}));
     render();
   }
 
@@ -52,8 +53,8 @@
 
     // Animaux
     $('#animalsList').innerHTML = animals.length
-      ? animals.map((a) => `<div class="animal"><button type="button" class="link-btn animal-edit" data-edit-animal="${a.id}">Modifier</button><div class="emo">${SPECIES[a.species]?.[1] || '🐾'}</div><div style="flex:1;min-width:0"><h3>${esc(a.name)}</h3><small>${esc([SPECIES[a.species]?.[0], a.breed, SEX[a.sex], animalAge(a)].filter(Boolean).join(' · '))}</small>
-          <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" data-dossier="${a.id}">Dossier</button><button class="btn btn-secondary btn-sm" data-request="${a.id}">Rendez-vous</button></div></div></div>`).join('')
+      ? animals.map((a) => `<div class="animal"><button type="button" class="link-btn animal-edit" data-edit-animal="${a.id}">Modifier</button>${animalThumb(a, photos[a.id])}<div style="flex:1;min-width:0"><h3>${esc(a.name)}</h3><small>${esc([SPECIES[a.species]?.[0], a.breed, SEX[a.sex], animalAge(a)].filter(Boolean).join(' · '))}</small>
+          <div class="animal-actions"><button class="btn btn-primary btn-sm" data-dossier="${a.id}">Dossier</button><button class="btn btn-secondary btn-sm" data-request="${a.id}">Rendez-vous</button></div></div></div>`).join('')
       : '<p class="empty" style="grid-column:1/-1">Vous n\'avez pas encore ajouté d\'animal.</p>';
 
     // Profil
@@ -92,10 +93,37 @@
 
   // apres : ce qu'on fait une fois l'animal enregistré (ex. reprendre la demande de rendez-vous)
   function animalModal(a, apres) {
-    const m = openModal(a ? 'Modifier ' + a.name : 'Ajouter un animal', animalFields(a) + (a ? '<p style="margin:0"><button type="button" class="link-btn" id="delAnimal" style="color:var(--ko)">Supprimer cette fiche</button></p>' : ''),
-      async (fd) => { await API.saveAnimal({ ...(a ? { id: a.id } : {}), ...readAnimal(fd) }); toast(a ? 'Fiche mise à jour' : 'Animal ajouté'); await load(); if (apres) setTimeout(apres, 0); });
+    let nouvellePhoto = null, retirer = false;
+    const champPhoto = `<div class="field photo-field"><span class="photo-label">Photo de votre animal</span>
+      <div class="photo-row"><span id="anPhotoApercu">${animalThumb(a || {}, a && photos[a.id], 'emo photo-big')}</span>
+        <div class="photo-btns"><label class="btn btn-secondary btn-sm photo-pick">${a && photos[a.id] ? 'Changer la photo' : 'Choisir une photo'}<input type="file" id="anPhoto" accept="image/*" hidden></label>
+        <button type="button" class="link-btn" id="anPhotoDel"${a && photos[a.id] ? '' : ' hidden'}>Retirer la photo</button></div></div></div>`;
+    const m = openModal(a ? 'Modifier ' + a.name : 'Ajouter un animal', champPhoto + animalFields(a) + (a ? '<p style="margin:0"><button type="button" class="link-btn" id="delAnimal" style="color:var(--ko)">Supprimer cette fiche</button></p>' : ''),
+      async (fd) => {
+        const fiche = await API.saveAnimal({ ...(a ? { id: a.id } : {}), ...readAnimal(fd) });
+        try {
+          if (nouvellePhoto) await API.setAnimalPhoto({ ...(a || {}), ...fiche }, nouvellePhoto);
+          else if (retirer && a && a.photo_path) await API.removeAnimalPhoto(a);
+        } catch (err) { toast('Fiche enregistrée, mais la photo n\'a pas pu être envoyée : ' + err.message); await load(); return; }
+        toast(a ? 'Fiche mise à jour' : 'Animal ajouté'); await load(); if (apres) setTimeout(apres, 0);
+      });
+    const inp = $('#anPhoto', m.form), bDel = $('#anPhotoDel', m.form);
+    inp.onchange = async () => {
+      const f = inp.files[0]; if (!f) return;
+      try {
+        nouvellePhoto = await reduireImage(f); retirer = false;
+        $('#anPhotoApercu', m.form).innerHTML = animalThumb(a || { name: 'votre animal' }, URL.createObjectURL(nouvellePhoto), 'emo photo-big');
+        bDel.hidden = false; inp.parentNode.firstChild.textContent = 'Changer la photo';
+      } catch (err) { toast(err.message); }
+      inp.value = '';
+    };
+    bDel.onclick = () => {
+      nouvellePhoto = null; retirer = true; bDel.hidden = true;
+      inp.parentNode.firstChild.textContent = 'Choisir une photo';
+      $('#anPhotoApercu', m.form).innerHTML = animalThumb({ species: $('#an-sp', m.form).value }, null, 'emo photo-big');
+    };
     const del = $('#delAnimal', m.form);
-    if (del) del.onclick = async () => { if (confirm(`Supprimer la fiche de ${a.name} ? Ses rendez-vous passés sont conservés.`)) { await API.deleteAnimal(a.id); m.close(); toast('Fiche supprimée'); await load(); } };
+    if (del) del.onclick = async () => { if (confirm(`Supprimer la fiche de ${a.name} ? Ses rendez-vous passés sont conservés.`)) { if (a.photo_path) await API.removeAnimalPhoto(a).catch(() => {}); await API.deleteAnimal(a.id); m.close(); toast('Fiche supprimée'); await load(); } };
   }
 
   document.addEventListener('click', async (e) => {

@@ -122,3 +122,22 @@ function initTabs(onChange) {
   window.addEventListener('hashchange', () => select(location.hash.slice(1), false));
   return select;
 }
+
+// Photo d'animal : réduite dans le navigateur avant l'envoi (800 px de côté au plus, JPEG)
+async function reduireImage(file, max = 800) {
+  if (!file || !/^image\//.test(file.type || 'image/')) throw new Error('Choisissez une image (JPEG, PNG…).');
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('Format de photo non reconnu : choisissez une photo JPEG ou PNG.')); i.src = url; });
+    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('Impossible de préparer la photo.'))), 'image/jpeg', 0.85));
+  } finally { URL.revokeObjectURL(url); }
+}
+
+// Vignette ronde : la photo si elle existe, sinon l'emoji de l'espèce
+function animalThumb(a, url, cls = 'emo') {
+  return url ? `<div class="${cls} has-photo"><img src="${esc(url)}" alt="Photo de ${esc(a.name)}"></div>` : `<div class="${cls}">${SPECIES[a.species]?.[1] || '🐾'}</div>`;
+}

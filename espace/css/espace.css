@@ -73,7 +73,7 @@ main{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:28px 20px 60px}
 .st-cancelled{background:var(--ko-bg);color:var(--ko)}
 .st-done{background:var(--ivory);color:var(--brown-mid)}
 
-.animals{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.animals{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .animal{position:relative;background:#fff;border:1px solid var(--ivory);border-radius:var(--radius-md);padding:18px;display:flex;gap:14px;align-items:center}
 .animal .emo{width:54px;height:54px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:28px;flex:none}
 .animal h3{font-size:19px;padding-right:64px}
@@ -228,3 +228,21 @@ table.tbl tr.click:hover td{background:var(--page-bg)}
 /* Agenda : jour bloqué (congé, cours…) */
 .cal-day.blocked{background:repeating-linear-gradient(135deg,#F3E8DA 0,#F3E8DA 8px,#EADBC8 8px,#EADBC8 16px)}
 .cal-blocked{font-size:11px;font-weight:600;color:var(--brown-mid);background:var(--page-bg);border-radius:6px;padding:2px 5px;align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Fiche client (admin) : 60 % de la largeur de l'écran */
+.modal.modal-client{max-width:none;width:60vw;min-width:min(620px,100%)}
+@media (max-width:1040px){.modal.modal-client{width:100%;max-width:620px;min-width:0}}
+
+/* Cartes animal : boutons côte à côte, photo ronde à la place de l'emoji */
+.animal-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:nowrap}
+.animal-actions .btn{white-space:nowrap}
+.emo.has-photo{padding:0;overflow:hidden;background:var(--cream)}
+.emo.has-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.emo.photo-big{width:84px;height:84px;font-size:38px;border-radius:50%;display:grid;place-items:center;background:var(--cream);flex:none}
+.emo.emo-item{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--cream);font-size:24px;flex:none}
+.photo-field .photo-label{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+.photo-row{display:flex;align-items:center;gap:16px}
+.photo-btns{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.photo-pick{cursor:pointer}
+.dossier-head{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+@media (max-width:380px){.animal-actions{flex-wrap:wrap}}

@@ -54,6 +54,28 @@
       },
       async deleteAnimal(id) { ok(await sb.from('animals').delete().eq('id', id)); },
 
+      // Photos des animaux (stockage privé « photos-animaux », dossier <owner_id>/)
+      async photoUrls(list) {
+        const avec = (list || []).filter((a) => a.photo_path);
+        if (!avec.length) return {};
+        const { data } = await sb.storage.from('photos-animaux').createSignedUrls(avec.map((a) => a.photo_path), 3600);
+        const urls = {};
+        (data || []).forEach((d, i) => { if (d.signedUrl) urls[avec[i].id] = d.signedUrl; });
+        return urls;
+      },
+      async setAnimalPhoto(a, blob) {
+        const path = `${a.owner_id}/${a.id}-${Date.now()}.jpg`;
+        ok(await sb.storage.from('photos-animaux').upload(path, blob, { contentType: 'image/jpeg' }));
+        const row = ok(await sb.from('animals').update({ photo_path: path }).eq('id', a.id).select().single());
+        if (a.photo_path) await sb.storage.from('photos-animaux').remove([a.photo_path]);
+        return row;
+      },
+      async removeAnimalPhoto(a) {
+        const row = ok(await sb.from('animals').update({ photo_path: null }).eq('id', a.id).select().single());
+        if (a.photo_path) await sb.storage.from('photos-animaux').remove([a.photo_path]);
+        return row;
+      },
+
       async appointments(clientId) {
         let q = sb.from('appointments').select(RDV_SELECT).order('starts_at');
         if (clientId) q = q.eq('client_id', clientId);
@@ -412,6 +434,24 @@
         delete db.animal_records[aid];
         db.appointments.forEach((r) => { if (r.animal_id === aid) r.animal_id = null; });
         save();
+      },
+      async photoUrls(list) {
+        const urls = {};
+        for (const a of (list || []).filter((x) => x.photo_path)) {
+          const blob = await idbDo('readonly', (st) => st.get('photo:' + a.id));
+          if (blob) urls[a.id] = URL.createObjectURL(blob);
+        }
+        return urls;
+      },
+      async setAnimalPhoto(a, blob) {
+        need();
+        await idbDo('readwrite', (st) => st.put(blob, 'photo:' + a.id));
+        const x = db.animals.find((y) => y.id === a.id); x.photo_path = 'local'; save(); return wait(x);
+      },
+      async removeAnimalPhoto(a) {
+        need();
+        await idbDo('readwrite', (st) => st.delete('photo:' + a.id));
+        const x = db.animals.find((y) => y.id === a.id); x.photo_path = null; save(); return wait(x);
       },
       async appointments(clientId) {
         need();
