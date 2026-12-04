@@ -206,3 +206,11 @@ function cadrerPhoto(file, conteneur, autre, sortie = 600) {
     img.src = url;
   });
 }
+
+// Prénom et nom d'un profil : les colonnes si elles sont remplies, sinon le nom complet coupé au premier espace
+function prenomNom(p = {}) {
+  if (p.first_name || p.last_name) return { prenom: p.first_name || '', nom: p.last_name || '' };
+  const t = String(p.full_name || '').trim(); const i = t.indexOf(' ');
+  return i < 0 ? { prenom: t, nom: '' } : { prenom: t.slice(0, i), nom: t.slice(i + 1) };
+}
+const nomComplet = (prenom, nom) => `${(prenom || '').trim()} ${(nom || '').trim()}`.trim();

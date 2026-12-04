@@ -21,7 +21,7 @@
   }
 
   function render() {
-    const first = (me.full_name || '').split(' ')[0];
+    const first = prenomNom(me).prenom;
     $('#who').textContent = me.full_name || me.email;
     $('#hello').innerHTML = first ? `Bonjour <em>${esc(first)}</em>` : 'Bonjour';
 
@@ -58,7 +58,7 @@
       : '<p class="empty" style="grid-column:1/-1">Vous n\'avez pas encore ajouté d\'animal.</p>';
 
     // Profil
-    $('#p-name').value = me.full_name || '';
+    { const pn = prenomNom(me); $('#p-first').value = pn.prenom; $('#p-last').value = pn.nom; }
     $('#p-email').value = me.email || '';
     $('#p-phone').value = me.phone || '';
     $('#p-addr').value = me.address || '';
@@ -153,7 +153,8 @@
 
   $('#profileForm').addEventListener('submit', async (e) => {
     e.preventDefault(); const f = e.target; const fd = new FormData(f);
-    try { me = await API.updateProfile(me.id, { full_name: fd.get('full_name').trim(), phone: fd.get('phone').trim() || null, address: fd.get('address').trim() || null }); showMsg($('.msg', f), 'Coordonnées enregistrées.', 'ok'); render(); }
+    try { const prenom = fd.get('first_name').trim(), nom = fd.get('last_name').trim(); if (!prenom || !nom) throw new Error('Indiquez votre prénom et votre nom.');
+      me = await API.updateProfile(me.id, { first_name: prenom, last_name: nom, full_name: nomComplet(prenom, nom), phone: fd.get('phone').trim() || null, address: fd.get('address').trim() || null }); showMsg($('.msg', f), 'Coordonnées enregistrées.', 'ok'); render(); }
     catch (err) { showMsg($('.msg', f), err.message); }
   });
   $('#pwForm').addEventListener('submit', async (e) => {

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="img/favicon.png">
-  <link rel="stylesheet" href="css/espace.css?v=202612041441">
+  <link rel="stylesheet" href="css/espace.css?v=202612041449">
 </head>
 <body>
   <header class="e-header">
@@ -40,7 +40,8 @@
         </form>
 
         <form id="signupForm" hidden novalidate>
-          <div class="field"><label for="s-name">Nom et prénom *</label><input class="inp" id="s-name" name="full_name" autocomplete="name" required></div>
+          <div class="row2"><div class="field"><label for="s-first">Prénom *</label><input class="inp" id="s-first" name="first_name" autocomplete="given-name" required></div>
+          <div class="field"><label for="s-last">Nom *</label><input class="inp" id="s-last" name="last_name" autocomplete="family-name" required></div></div>
           <div class="field"><label for="s-email">Email *</label><input class="inp" id="s-email" name="email" type="email" autocomplete="email" required></div>
           <div class="field"><label for="s-phone">Téléphone</label><input class="inp" id="s-phone" name="phone" type="tel" autocomplete="tel"><span class="hint">Pour vous joindre la veille du rendez-vous.</span></div>
           <div class="field"><label for="s-pw">Mot de passe *</label><input class="inp" id="s-pw" name="password" type="password" autocomplete="new-password" minlength="8" required><span class="hint">8 caractères minimum.</span></div>
@@ -71,9 +72,9 @@
   <footer class="e-footer">Besoin d'aide ? <span id="contactLine"></span></footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-  <script src="js/config.js?v=202612041441"></script>
-  <script src="js/api.js?v=202612041441"></script>
-  <script src="js/ui.js?v=202612041441"></script>
+  <script src="js/config.js?v=202612041449"></script>
+  <script src="js/api.js?v=202612041449"></script>
+  <script src="js/ui.js?v=202612041449"></script>
   <script>
   (async function () {
     const C = window.ESPACE_CONFIG;
@@ -144,7 +145,7 @@
 
     forms.login.addEventListener('submit', (e) => { e.preventDefault(); run(forms.login, async (fd) => { await API.signIn(fd.get('email').trim(), fd.get('password')); await go(); }); });
     forms.signup.addEventListener('submit', (e) => { e.preventDefault(); run(forms.signup, async (fd) => {
-      const r = await API.signUp({ email: fd.get('email').trim().toLowerCase(), password: fd.get('password'), full_name: fd.get('full_name').trim(), phone: fd.get('phone').trim(), redirect: pourRdv ? 'index.html?rdv=1' : 'index.html' });
+      const r = await API.signUp({ email: fd.get('email').trim().toLowerCase(), password: fd.get('password'), first_name: fd.get('first_name').trim(), last_name: fd.get('last_name').trim(), full_name: nomComplet(fd.get('first_name'), fd.get('last_name')), phone: fd.get('phone').trim(), redirect: pourRdv ? 'index.html?rdv=1' : 'index.html' });
       if (r.needsConfirmation) { mode('login'); showMsg(msg, 'Compte créé ! Cliquez sur le lien reçu par email pour l\'activer, puis connectez-vous.', 'ok'); }
       else await go();
     }); });

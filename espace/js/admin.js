@@ -323,14 +323,16 @@
   function editClientModal(c) {
     const aUnCompte = API.demo ? !!c.pw_sha256 : c.has_account !== false;
     openModal('Coordonnées de ' + (c.full_name || c.email || 'ce client'), `
-      <div class="field"><label for="ec-n">Nom et prénom *</label><input class="inp" id="ec-n" name="full_name" required value="${esc(c.full_name)}"></div>
+      <div class="row2"><div class="field"><label for="ec-p">Prénom *</label><input class="inp" id="ec-p" name="first_name" required value="${esc(prenomNom(c).prenom)}"></div>
+      <div class="field"><label for="ec-n">Nom *</label><input class="inp" id="ec-n" name="last_name" required value="${esc(prenomNom(c).nom)}"></div></div>
       <div class="field"><label for="ec-e">Adresse mail</label><input class="inp" id="ec-e" type="email" name="email" value="${esc(c.email)}" ${aUnCompte ? 'disabled' : ''}>
         ${aUnCompte ? '<span class="hint">C\'est l\'identifiant de connexion du client : il ne se modifie pas ici.</span>' : '<span class="hint">Quand le client créera son compte avec cette adresse, il retrouvera ses animaux et ses fiches.</span>'}</div>
       <div class="field"><label for="ec-t">Téléphone</label><input class="inp" id="ec-t" type="tel" name="phone" value="${esc(c.phone)}"></div>
       <div class="field"><label for="ec-a">Adresse postale</label><textarea class="inp" id="ec-a" name="address" rows="2" placeholder="N° et rue, code postal, ville">${esc(c.address)}</textarea></div>`,
     async (fd) => {
-      const patch = { full_name: fd.get('full_name').trim(), phone: fd.get('phone').trim() || null, address: fd.get('address').trim() || null };
-      if (!patch.full_name) throw new Error('Indiquez le nom du client.');
+      const prenom = fd.get('first_name').trim(), nom = fd.get('last_name').trim();
+      if (!prenom || !nom) throw new Error('Indiquez le prénom et le nom du client.');
+      const patch = { first_name: prenom, last_name: nom, full_name: nomComplet(prenom, nom), phone: fd.get('phone').trim() || null, address: fd.get('address').trim() || null };
       if (!aUnCompte) {
         const email = (fd.get('email') || '').trim().toLowerCase();
         if (email && clients.some((x) => x.id !== c.id && (x.email || '').toLowerCase() === email)) throw new Error('Un autre client a déjà cette adresse mail.');

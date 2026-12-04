@@ -295,7 +295,7 @@
       email: v('email').toLowerCase(),
       password: form.elements.password.value,
       options: {
-        data: { full_name: (v('prenom') + ' ' + v('nom')).trim(), phone: v('telephone') || null, demande: demande },
+        data: { full_name: (v('prenom') + ' ' + v('nom')).trim(), first_name: v('prenom'), last_name: v('nom'), phone: v('telephone') || null, demande: demande },
         emailRedirectTo: new URL('espace/index.html', location.href).href
       }
     }).then(function (r) {

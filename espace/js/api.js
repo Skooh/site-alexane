@@ -27,8 +27,8 @@
       demo: false,
       async session() { const { data } = await sb.auth.getSession(); return data.session; },
       onRecovery(cb) { sb.auth.onAuthStateChange((ev) => { if (ev === 'PASSWORD_RECOVERY') cb(); }); },
-      async signUp({ email, password, full_name, phone, redirect }) {
-        const data = ok(await sb.auth.signUp({ email, password, options: { data: { full_name, phone }, emailRedirectTo: baseUrl + (redirect || 'index.html') } }));
+      async signUp({ email, password, full_name, first_name, last_name, phone, redirect }) {
+        const data = ok(await sb.auth.signUp({ email, password, options: { data: { full_name, first_name, last_name, phone }, emailRedirectTo: baseUrl + (redirect || 'index.html') } }));
         return { needsConfirmation: !data.session };
       },
       async signIn(email, password) { ok(await sb.auth.signInWithPassword({ email, password })); },
@@ -111,7 +111,7 @@
         const full_name = `${c.prenom} ${c.nom}`.trim();
         const address = [c.adresse, [c.code_postal, c.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ');
         const { data: p, error } = await sb.from('profiles').insert({
-          email: (c.email || '').trim().toLowerCase() || null, full_name, phone: c.telephone || null,
+          email: (c.email || '').trim().toLowerCase() || null, full_name, first_name: c.prenom || null, last_name: c.nom || null, phone: c.telephone || null,
           address: address || null, postal_code: c.code_postal || null, city: c.ville || null, has_account: false
         }).select().single();
         if (error) throw new Error(error.code === '23505' ? 'Un client existe déjà avec cet email.' : error.message);
@@ -388,9 +388,9 @@
       reset() { db = seed(); applyAccounts(); syncFromImport(); save(); },
       async session() { return wait(meRow() ? { user: { id: db.session } } : null); },
       onRecovery() {},
-      async signUp({ email, password, full_name, phone }) {
+      async signUp({ email, password, full_name, first_name, last_name, phone }) {
         if (db.profiles.some((p) => p.email && p.email.toLowerCase() === email.toLowerCase())) throw new Error('Un compte existe déjà avec cet email.');
-        const p = { id: id(), email, full_name, phone, address: '', is_admin: false, pw_sha256: await hashFor(email, password) };
+        const p = { id: id(), email, full_name, first_name: first_name || null, last_name: last_name || null, phone, address: '', is_admin: false, pw_sha256: await hashFor(email, password) };
         db.profiles.push(p); db.session = p.id; save(); return wait({ needsConfirmation: false });
       },
       async signIn(emailOrId, password) {
