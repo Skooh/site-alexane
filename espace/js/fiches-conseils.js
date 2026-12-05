@@ -47,7 +47,22 @@ window.FICHES_CONSEILS = {
         { nom: 'ESC Laboratoire – Chondro+ (cheval)', interet: 'Glucosamine, chondroïtine et MSM, avec boswellia, ortie, curcuma, lithothamne et vitamine C.', note: "Fabricant : 25 g/j pendant 7 à 10 jours puis 12,5 g/j au moins 6 semaines (cheval de 550 kg)." },
         { nom: 'ESC Laboratoire – Arthropulse (cheval de sport)', interet: 'Granulés au curcuma, boswellia, ortie, algue et oméga-3 (lin).', note: 'Pour le cheval qui travaille.' },
         { nom: 'ESC Laboratoire – Harpago Protect (liquide)', interet: "Harpagophytum en teinture mère, avec jus d'aloe vera pour protéger l'estomac.", note: 'Seringue buccale. Mêmes précautions que l\'harpagophytum (antidopage).' },
-        { nom: 'ESC Laboratoire – Arthromix / Harpagophytum en plante', interet: "Mélange de plantes articulaires, ou harpagophytum seul.", note: '' }
+        { nom: 'ESC Laboratoire – Arthromix / Harpagophytum en plante', interet: "Mélange de plantes articulaires, ou harpagophytum seul.", note: '' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Glucosamine pure", interet: "Glucosamine seule, pour le cartilage.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Chondroïtine pure", interet: "Chondroïtine seule, pour l'articulation et la locomotion.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Acide hyaluronique +", interet: "Acide hyaluronique pour la lubrification de l'articulation.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Hippo Articulations", interet: "Mélange pour le confort articulaire.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Arthroconfort", interet: "Mélange pour le confort articulaire.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Curcuma Flex (liquide)", interet: "Curcuma associé au MSM, pour la souplesse articulaire.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Curcuma", interet: "Curcuma seul, anti-inflammatoire.", note: "Plante seule séchée. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Boswellia serrata pure", interet: "Résine de boswellia, articulations (et respiration).", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Reine des prés", interet: "Plante seule pour les raideurs articulaires.", note: "Positive au contrôle antidopage. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Saule blanc", interet: "Plante seule pour la souplesse articulaire.", note: "Positif au contrôle antidopage. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Cassis", interet: "Feuilles de cassis, articulations.", note: "Plante seule séchée. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Prêle des champs", interet: "Plante seule (silice) pour les articulations et les raideurs.", note: "Plante seule séchée. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Bambou", interet: "Silice de bambou, pour les raideurs.", note: "Plante seule séchée. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Macérat de bourgeon de cassis", interet: "Gemmothérapie, articulations.", note: "Composition et dose : voir l'étiquette." }
       ],
       vigilance: ["Boiterie brutale, articulation chaude et gonflée, refus d'appui : vétérinaire d'abord.", 'Surpoids : la perte de poids est le premier « complément » de l\'arthrose.']
     },
@@ -70,7 +85,12 @@ window.FICHES_CONSEILS = {
         { nom: 'Vitamine C, cuivre, zinc', interet: 'Indispensables à la fabrication du collagène.', note: 'Le cheval fabrique sa vitamine C ; utile surtout en période de stress ou de convalescence.' },
         { nom: 'MSM', interet: 'Soufre organique pour les tissus conjonctifs.', note: '' },
         { nom: 'ESC Laboratoire – Collagène marin pur', interet: 'Soutien des tendons.', note: '' },
-        { nom: 'ESC Laboratoire – Centella asiatica', interet: 'Tendons et ligaments, en plante seule.', note: '' }
+        { nom: 'ESC Laboratoire – Centella asiatica', interet: 'Tendons et ligaments, en plante seule.', note: '' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Tendomix", interet: "Mélange de plantes pour soutenir tendons et ligaments.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Traumaphyt (gel)", interet: "Soin externe pour la récupération des tendons.", note: "Usage externe. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Teinture d'arnica", interet: "Coups et contusions, en application externe.", note: "Usage externe, jamais sur une plaie ouverte. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Macérat huileux d'arnica", interet: "Massage et récupération.", note: "Usage externe, jamais sur une plaie ouverte." }
       ],
       vigilance: ['Tendon chaud, gonflé, douloureux à la palpation : échographie vétérinaire avant toute reprise.', 'Rééducation progressive, au pas, sur sol régulier.']
     },
@@ -93,7 +113,15 @@ window.FICHES_CONSEILS = {
         { especes: 'cheval', nom: 'Sel d\'Epsom (sulfate de magnésium) / chlorure de magnésium', interet: 'Décontraction et récupération musculaire.', note: 'ESC Laboratoire en propose en plante seule / minéral seul. Le sel d\'Epsom est laxatif à forte dose.' },
         { nom: 'ESC Laboratoire – Récupération & fatigue (liquide)', interet: 'Après un effort intense ou une compétition.', note: '' },
         { nom: 'ESC Laboratoire – Zenpulse', interet: 'Décontraction et concentration du cheval de sport (liquide).', note: 'Voir aussi la fiche Stress.' },
-        { nom: 'ESC Laboratoire – Hippotrolyte (électrolytes)', interet: 'Réhydratation après transpiration.', note: 'Eau à volonté.' }
+        { nom: 'ESC Laboratoire – Hippotrolyte (électrolytes)', interet: 'Réhydratation après transpiration.', note: 'Eau à volonté.' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Mag Max", interet: "Défatigant musculaire (magnésium).", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Chlorure de magnésium", interet: "Récupération musculaire, aide aussi contre le stress.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Equiprotemix", interet: "Mélange pour la masse musculaire.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Muscle +", interet: "Soutien de la musculation.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Lysine +", interet: "Acide aminé pour l'effort et le développement musculaire.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Ice Relax (gel rafraîchissant)", interet: "Gel froid après l'effort.", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Huile essentielle de gaulthérie", interet: "Massage des muscles et articulations après l'effort.", note: "Huile essentielle : usage externe, toujours diluée, jamais près des yeux. Jamais chez le chat. Positive au contrôle antidopage (salicylés)." }
       ],
       vigilance: ['Cheval raide, qui transpire et refuse d\'avancer après l\'effort (myosite, « coup de sang ») : arrêt immédiat et vétérinaire.', 'Échauffement long au pas et étirements après la séance.']
     },
@@ -123,7 +151,17 @@ window.FICHES_CONSEILS = {
         { nom: 'ESC Laboratoire – Hippobiotine', interet: 'Biotine, vitamines, minéraux et oligo-éléments pour la corne (liquide, dans l\'eau de boisson).', note: 'Fabricant : 15 ml/j pour un cheval de 550 kg. Cure de plusieurs mois.' },
         { nom: 'ESC Laboratoire – Hyper Sport Biotine 3000', interet: 'Biotine pour le cheval de sport.', note: 'Lire la dose sur l\'étiquette.' },
         { nom: 'ESC Laboratoire – Equicomplément (CMV)', interet: 'Minéraux et vitamines pour équilibrer une ration au foin seul.', note: 'Ne pas cumuler avec un autre CMV.' },
-        { nom: 'ESC Laboratoire – Huile de ricin « Sabots & peau »', interet: 'Soin externe de la corne sèche.', note: 'Usage externe.' }
+        { nom: 'ESC Laboratoire – Huile de ricin « Sabots & peau »', interet: 'Soin externe de la corne sèche.', note: 'Usage externe.' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Hippercorne", interet: "Soin régénérant de la corne.", note: "Usage externe. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Onguent au laurier (blond ou noir)", interet: "Entretien courant du sabot.", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Onguent Nutrition", interet: "Soin nourrissant pour la corne sèche.", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Onguent protection intersaison", interet: "Protège le sabot lors des changements de saison.", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Huile de laurier", interet: "Corne, soles et fourchettes.", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Hoof Clean Lotion", interet: "Lotion pour les fourchettes abîmées.", note: "Usage externe. Fourchette qui sent mauvais ou suinte : maréchal ou vétérinaire." },
+        { nom: "ESC Laboratoire – Goudron végétal", interet: "Protection et assainissement de la sole et de la fourchette.", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Pedimix", interet: "Mélange pour le sabot, par voie orale.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Pediclay", interet: "Argile pour le soin du pied.", note: "Usage externe. Composition et dose : voir l'étiquette." }
       ],
       vigilance: [
         "Chaleur dans le pied, pouls digité marqué, cheval qui se campe ou refuse d'avancer sur sol dur : suspicion de FOURBURE, urgence vétérinaire.",
@@ -147,7 +185,14 @@ window.FICHES_CONSEILS = {
         { nom: 'Hamamélis (usage externe)', interet: 'Astringent veineux, en gel ou lotion sur les membres.', especes: 'cheval', precautions: 'Usage externe.' }
       ],
       complements: [
-        { especes: 'cheval', nom: 'ESC Laboratoire – Lymphanmix', interet: "8 plantes drainantes (artichaut, pissenlit, chrysantellum, aubépine, gaillet, ginkgo, marron d'Inde, mélilot).", note: 'Fabricant : déconseillé à la jument gestante ou allaitante et au poulain.' }
+        { especes: 'cheval', nom: 'ESC Laboratoire – Lymphanmix', interet: "8 plantes drainantes (artichaut, pissenlit, chrysantellum, aubépine, gaillet, ginkgo, marron d'Inde, mélilot).", note: 'Fabricant : déconseillé à la jument gestante ou allaitante et au poulain.' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Mélilot", interet: "Plante seule contre l'engorgement des membres.", note: "Mélilot moisi : toxique (coumarines). Pas avec un anticoagulant. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Chrysantellum americanum", interet: "Plante seule contre les engorgements.", note: "Plante seule séchée. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Marron d'Inde", interet: "Circulation et engorgement.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Macérat de bourgeon de vigne rouge", interet: "Gemmothérapie, engorgement et circulation.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Astrinjambes (argile verte)", interet: "Cataplasme d'argile pour les jambes fatiguées.", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Hippo Tares (argile détoxifiante)", interet: "Argile pour les tares molles et les molettes.", note: "Usage externe." }
       ],
       vigilance: [
         "Un seul membre très gonflé, chaud, douloureux, avec fièvre ou boiterie (lymphangite, infection) : URGENCE vétérinaire.",
@@ -171,7 +216,11 @@ window.FICHES_CONSEILS = {
         { nom: 'Acides aminés essentiels (lysine, méthionine, thréonine)', interet: 'Les « briques » du muscle, souvent ce qui manque dans une ration de foin seul.', note: 'Le plus souvent apportés par un complément protéique ou un aliment adapté.' },
         { especes: 'chien, chat, cheval, bovin', nom: 'Vitamine E + sélénium', interet: "Protègent le muscle pendant l'effort.", note: "Sélénium : ne pas cumuler plusieurs produits (toxique à forte dose)." },
         { nom: 'Magnésium', interet: 'Contraction et détente musculaire.', note: '' },
-        { nom: 'Oméga-3', interet: 'Récupération et inflammation après le travail.', note: '' }
+        { nom: 'Oméga-3', interet: 'Récupération et inflammation après le travail.', note: '' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Chili Warm Gel", interet: "Gel chauffant de préparation musculaire avant le travail.", note: "Usage externe, ne pas couvrir d'une couverture ni appliquer sur peau irritée." },
+        { nom: "ESC Laboratoire – Huile de cèdre", interet: "Huile de massage pour la préparation musculaire.", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Fenugrec", interet: "Graines pour l'état et la masse musculaire.", note: "Plante seule séchée. Composition et dose : voir l'étiquette." }
       ],
       vigilance: [
         "Cheval raide, qui transpire et refuse d'avancer pendant ou après l'effort (myosite) : arrêt immédiat et vétérinaire.",
@@ -204,7 +253,16 @@ window.FICHES_CONSEILS = {
         { nom: 'ESC Laboratoire – Levure active', interet: 'Levure vivante Saccharomyces cerevisiae CNCM I-4407 pour la digestion des fibres.', note: 'Fabricant : environ 25 g/j dans la ration du soir (cheval de 500 kg).' },
         { nom: 'ESC Laboratoire – Florepulse', interet: 'Probiotiques (levures), prébiotiques (chicorée) et plantes (fenugrec, guimauve, lin) pour la flore du cheval de sport.', note: '' },
         { nom: 'ESC Laboratoire – Gastromix', interet: 'Argile, camomille, chicorée, fenugrec : transit régulier, ballonnements, petits inconforts digestifs.', note: '' },
-        { nom: 'Levure de bière', interet: 'Vitamines B, soutien de la flore et du pelage.', note: '' }
+        { nom: 'Levure de bière', interet: 'Vitamines B, soutien de la flore et du pelage.', note: '' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Equidigest", interet: "Flore et transit.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Anis vert", interet: "Confort digestif (ballonnements).", note: "Plante seule séchée. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Chicorée", interet: "Plante seule pour la digestion.", note: "Plante seule séchée. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Curcuma Digest", interet: "Curcuma pour la digestion.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Romarin", interet: "Digestion et drainage.", note: "Plante seule séchée. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Camomille matricaire", interet: "Digestion et stress.", note: "Plante seule séchée. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Verveine", interet: "Digestion et stress.", note: "Plante seule séchée. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Graines de lin non cuites", interet: "Digestion et transit.", note: "Graines crues : quantité limitée, se renseigner sur la préparation conseillée." }
       ],
       vigilance: ["Cheval : toute colique (se roule, regarde ses flancs, ne mange plus) est une URGENCE vétérinaire, pas un trouble à traiter par les plantes.", 'Diarrhée avec sang, vomissements répétés, animal abattu ou qui ne boit plus : vétérinaire le jour même.', 'Vache : flanc gauche gonflé (météorisation), vache qui ne rumine plus, veau qui a la diarrhée et ne tète plus : vétérinaire rapidement.', 'Changements d\'alimentation toujours progressifs (1 à 2 semaines).']
     },
@@ -226,7 +284,10 @@ window.FICHES_CONSEILS = {
         { especes: 'cheval, chien', nom: 'Pansements gastriques (pectine, lécithine, carbonate de calcium)', interet: 'Tamponnent l\'acidité.', note: 'Donnés avant le travail chez le cheval.' },
         { nom: 'Glutamine', interet: 'Carburant des cellules de la muqueuse digestive.', note: '' },
         { nom: 'ESC Laboratoire – Gastro Protect', interet: "Extraits de plantes, pectine et prébiotiques pour l'estomac du cheval sensible.", note: '' },
-        { nom: 'ESC Laboratoire – Mélisse / Guimauve en plante seule', interet: '« Estomac sensible & acidité » (mélisse), « Respiration et estomac sensible » (guimauve).', note: '' }
+        { nom: 'ESC Laboratoire – Mélisse / Guimauve en plante seule', interet: '« Estomac sensible & acidité » (mélisse), « Respiration et estomac sensible » (guimauve).', note: '' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Gastropulse", interet: "Soutien de l'estomac du cheval de sport (gamme Propulse).", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Menthe poivrée", interet: "Plante seule pour l'estomac sensible.", note: "Plante seule séchée. Composition et dose : voir l'étiquette." }
       ],
       vigilance: ['Ulcères du cheval : diagnostic par gastroscopie chez le vétérinaire. Les plantes accompagnent, elles ne remplacent pas le traitement.', 'Cheval : foin à volonté et peu de céréales, c\'est la base de la prévention.', "Harpagophytum, reine des prés et AINS sont à éviter sur un estomac fragile."]
     },
@@ -249,7 +310,15 @@ window.FICHES_CONSEILS = {
         { nom: 'Cures de drainage (printemps, automne)', interet: '2 à 3 semaines au changement de saison.', note: '' },
         { nom: 'ESC Laboratoire – Detoxmix', interet: 'Artichaut, pissenlit, chardon-marie, chicorée, chrysantellum, gaillet gratteron, ortie, verge d\'or.', note: 'Existe aussi en liquide (Detoxpulse).' },
         { nom: 'ESC Laboratoire – Chardon-marie, Desmodium (« foie et respiration »)', interet: 'Plantes seules pour le foie.', note: '' },
-        { nom: 'ESC Laboratoire – Glucomix', interet: 'Algue, chardon-marie, cynorrhodon, fenugrec, pissenlit, bardane, feuille de myrtille, spiruline : cheval en surpoids ou à métabolisme difficile.', note: 'Cheval à risque de fourbure ou syndrome métabolique : suivi vétérinaire.' }
+        { nom: 'ESC Laboratoire – Glucomix', interet: 'Algue, chardon-marie, cynorrhodon, fenugrec, pissenlit, bardane, feuille de myrtille, spiruline : cheval en surpoids ou à métabolisme difficile.', note: 'Cheval à risque de fourbure ou syndrome métabolique : suivi vétérinaire.' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Artichaut", interet: "Drainage du foie.", note: "Plante seule séchée. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Pissenlit", interet: "Reins et drainage.", note: "Plante seule séchée. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Elitoxine", interet: "Mélange de drainage.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Detoxpulse (liquide)", interet: "Drainage et récupération après l'effort (gamme Propulse).", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Fourbure Detox", interet: "Drainage, pour le cheval sujet à la fourbure.", note: "Fourbure aiguë (chaleur au pied, refus d'avancer) : urgence vétérinaire. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Chlorelle", interet: "Algue pour le drainage et l'immunité.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Macérat de bourgeon de romarin", interet: "Gemmothérapie, drainage du foie.", note: "Composition et dose : voir l'étiquette." }
       ],
       vigilance: ['Animal jaune (muqueuses, yeux), abattu, qui ne mange plus : vétérinaire, pas de drainage « à l\'aveugle ».']
     },
@@ -266,7 +335,9 @@ window.FICHES_CONSEILS = {
       ],
       complements: [
         { especes: 'chien, chat', nom: 'D-mannose', interet: 'Même principe que la canneberge.', note: '' },
-        { especes: 'chien, chat', nom: 'Glucosamine (forme vessie)', interet: 'Protège la paroi de la vessie (cystite idiopathique du chat).', note: '' }
+        { especes: 'chien, chat', nom: 'Glucosamine (forme vessie)', interet: 'Protège la paroi de la vessie (cystite idiopathique du chat).', note: '' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Pissenlit", interet: "Plante seule pour les reins et le drainage.", note: "Plante seule séchée. Composition et dose : voir l'étiquette." }
       ],
       vigilance: ["Chat (surtout mâle) qui pousse sans uriner : URGENCE (vessie bouchée).", 'Sang dans les urines, animal qui urine partout : vétérinaire.', "Le chat boit peu : favoriser l'alimentation humide et les fontaines."]
     },
@@ -289,7 +360,15 @@ window.FICHES_CONSEILS = {
         { nom: 'Propolis', interet: 'Antiseptique naturel, souvent associée aux plantes respiratoires.', note: 'Allergie possible aux produits de la ruche.' },
         { nom: 'ESC Laboratoire – Equipulm sirop', interet: 'Thym, tussilage, guimauve, réglisse et propolis : toux, cheval en milieu poussiéreux.', note: 'Fabricant : 50 ml/j pendant 5 jours (cheval de 550 kg).' },
         { nom: 'ESC Laboratoire – Bronchomix', interet: 'Mélange de plantes pour apaiser les voies respiratoires.', note: 'Composition à lire sur l\'étiquette.' },
-        { nom: 'ESC Laboratoire – Thym, Eucalyptus, Plantain, Guimauve, Desmodium en plante seule', interet: 'Coup de froid, environnement poussiéreux.', note: '' }
+        { nom: 'ESC Laboratoire – Thym, Eucalyptus, Plantain, Guimauve, Desmodium en plante seule', interet: 'Coup de froid, environnement poussiéreux.', note: '' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Broncho Pulm (sirop ou poudre)", interet: "Respiration, toux.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Bouillon blanc", interet: "Plante seule pour la respiration.", note: "Plante seule séchée. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Trèfle rouge", interet: "Respiration (et régulation hormonale).", note: "Plante seule séchée. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Boswellia serrata pure", interet: "Respiration (et articulations).", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Equinasal (pommade naseaux)", interet: "Pommade pour les naseaux.", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Huile essentielle de pin sylvestre", interet: "Dégagement des voies respiratoires.", note: "Huile essentielle : usage externe, toujours diluée, jamais près des yeux. Jamais chez le chat. Jamais par voie orale." },
+        { nom: "ESC Laboratoire – Air+ (modificateur d'ambiance)", interet: "Assainit l'air du box.", note: "Ne pas pulvériser sur l'animal." }
       ],
       vigilance: ['Fièvre, jetage épais, respiration rapide au repos : vétérinaire.', 'Cheval : foin trempé ou dépoussiéré, litière sans poussière, vie au pré.']
     },
@@ -361,7 +440,10 @@ window.FICHES_CONSEILS = {
         { especes: 'chien, chat, cheval, bovin', nom: 'Probiotiques (ferments lactiques, levures)', interet: 'Reconstruisent la flore.', note: 'Choisir une formule prévue pour l\'espèce.' },
         { especes: 'chien, chat', nom: 'Saccharomyces boulardii', interet: 'Levure probiotique bien étudiée dans les diarrhées du chien.', note: '' },
         { especes: 'cheval, chien, bovin', nom: 'Levure vivante (Saccharomyces cerevisiae)', interet: 'Stabilise la flore du gros intestin.', note: '' },
-        { especes: 'chien, chat, cheval, bovin', nom: 'Électrolytes (sels de réhydratation)', interet: "Compensent l'eau et les sels perdus.", note: 'Eau propre à volonté à côté.' }
+        { especes: 'chien, chat, cheval, bovin', nom: 'Électrolytes (sels de réhydratation)', interet: "Compensent l'eau et les sels perdus.", note: 'Eau propre à volonté à côté.' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Equicarbocel", interet: "Charbon végétal contre la diarrhée.", note: "Le charbon fixe aussi les médicaments : les donner à 2 heures d'écart. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Argile alimentaire", interet: "Argile pansement digestif.", note: "À 2 heures d'écart des médicaments. Composition et dose : voir l'étiquette." }
       ],
       vigilance: [
         'Sang dans les selles, vomissements, animal abattu, fièvre, ou qui ne boit plus : vétérinaire le jour même.',
@@ -385,7 +467,10 @@ window.FICHES_CONSEILS = {
       complements: [
         { especes: 'chat', nom: 'Pâte au malt', interet: 'Aide à évacuer les boules de poils (constipation du chat qui se lèche beaucoup).', note: 'Brosser pendant la mue.' },
         { especes: 'chien, chat, cheval, bovin', nom: 'Probiotiques et prébiotiques', interet: 'Rééquilibrent la flore et le transit.', note: '' },
-        { nom: 'Eau, eau, eau', interet: 'Le premier « complément » : alimentation humide (chat), seau propre et non gelé, eau tiède en hiver (cheval).', note: '' }
+        { nom: 'Eau, eau, eau', interet: 'Le premier « complément » : alimentation humide (chat), seau propre et non gelé, eau tiède en hiver (cheval).', note: '' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Psyllium blond", interet: "Aide à évacuer le sable (coliques de sable).", note: "Colique (grattage, roule, ne mange plus) : urgence vétérinaire d'abord." },
+        { nom: "ESC Laboratoire – Sel d'Epsom", interet: "Trouble du transit et décontraction musculaire.", note: "Composition et dose : voir l'étiquette." }
       ],
       vigilance: [
         "Cheval qui ne fait plus de crottins, gratte, se roule : COLIQUE, URGENCE vétérinaire. Ne rien donner par la bouche avant le vétérinaire.",
@@ -411,7 +496,10 @@ window.FICHES_CONSEILS = {
       complements: [
         { especes: 'cheval', nom: 'Oméga-3 (DHA, huile de poisson ou algues)', interet: "Dans une étude (Nogradi, 2015), 1,5 à 3 g de DHA par jour pendant 2 mois ont amélioré les chevaux asthmatiques, en plus d'un environnement sans poussière.", note: "L'huile de lin n'apporte pas de DHA." },
         { especes: 'cheval', nom: 'ESC Laboratoire – Bronchomix', interet: 'Mélange de plantes pour les voies respiratoires.', note: "Lire la composition sur l'étiquette." },
-        { especes: 'cheval', nom: 'ESC Laboratoire – Equipulm sirop', interet: 'Thym, tussilage, guimauve, réglisse, propolis : toux, milieu poussiéreux.', note: 'Fabricant : 50 ml/j pendant 5 jours (550 kg).' }
+        { especes: 'cheval', nom: 'ESC Laboratoire – Equipulm sirop', interet: 'Thym, tussilage, guimauve, réglisse, propolis : toux, milieu poussiéreux.', note: 'Fabricant : 50 ml/j pendant 5 jours (550 kg).' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Equipulm Renfort", interet: "Mélange pour le cheval emphysémateux.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Tussilage", interet: "Plante seule pour l'emphysème.", note: "Contient des alcaloïdes toxiques pour le foie : cures courtes, jamais en continu. Composition et dose : voir l'étiquette." }
       ],
       vigilance: [
         "Respiration difficile au repos, narines dilatées, « ligne de pousse » (sillon sur le flanc) : vétérinaire (corticoïdes, bronchodilatateurs).",
@@ -434,7 +522,10 @@ window.FICHES_CONSEILS = {
       ],
       complements: [
         { nom: 'Probiotiques', interet: 'Reconstruire la flore après le vermifuge.', note: '' },
-        { especes: 'cheval', nom: 'ESC Laboratoire – Vermix', interet: 'Plantes déshydratées présentées pour la « protection contre les parasites ».', note: "C'est un complément, pas un vermifuge : à associer aux coproscopies." }
+        { especes: 'cheval', nom: 'ESC Laboratoire – Vermix', interet: 'Plantes déshydratées présentées pour la « protection contre les parasites ».', note: "C'est un complément, pas un vermifuge : à associer aux coproscopies." },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Graines de courge", interet: "Graines contre les parasites intestinaux.", note: "Ne remplace pas une coproscopie ni un vermifuge prescrit." },
+        { nom: "ESC Laboratoire – Terre de diatomée", interet: "Parasites externes (poux, acariens), en poudrage.", note: "Usage externe ; éviter de la faire respirer (poussière)." }
       ],
       vigilance: [
         "Vermifuger raisonné : coproscopie (analyse de crottins / selles) avant, pour ne traiter que ce qui en a besoin et éviter les résistances.",
@@ -463,7 +554,18 @@ window.FICHES_CONSEILS = {
         { especes: 'chien, chat', nom: 'L-tryptophane, alpha-casozépine', interet: 'Compléments anti-stress pour chien et chat.', note: '' },
         { especes: 'chien, chat', nom: 'Phéromones apaisantes (diffuseur, collier)', interet: 'Chien et chat.', note: 'Pas un complément alimentaire, mais souvent utile.' },
         { nom: 'ESC Laboratoire – Equistressmix', interet: '10 plantes apaisantes (camomille, angélique, aubépine, eschscholtzia, houblon, mélisse, menthe poivrée…) avec magnésium et lithothamne.', note: 'Composition variable selon les revendeurs : lire l\'étiquette. Respecter le délai avant compétition.' },
-        { nom: 'ESC Laboratoire – Zenpulse', interet: 'Décontraction et concentration avant le travail ou le concours (liquide).', note: '' }
+        { nom: 'ESC Laboratoire – Zenpulse', interet: 'Décontraction et concentration avant le travail ou le concours (liquide).', note: '' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Tryptophane", interet: "Stress et comportement agressif.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Escholtzia", interet: "Plante seule contre le stress et la nervosité.", note: "Plante seule séchée. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Houblon", interet: "Plante seule contre le stress.", note: "Plante seule séchée. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Verveine", interet: "Stress et digestion.", note: "Plante seule séchée. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Camomille matricaire", interet: "Stress et digestion.", note: "Plante seule séchée. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Equistress Flash (seringue)", interet: "Stress ponctuel (transport, concours).", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Macérat de bourgeon de figuier", interet: "Gemmothérapie, régulation nerveuse.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Macérat de bourgeon de tilleul", interet: "Gemmothérapie, stress.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Shakemix", interet: "Mélange pour le cheval qui fait du head shaking.", note: "Head shaking : faire d'abord examiner par le vétérinaire. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Huile essentielle de lavande", interet: "Apaisement, en application externe.", note: "Huile essentielle : usage externe, toujours diluée, jamais près des yeux. Jamais chez le chat." }
       ],
       vigilance: ['Changement brutal de comportement (agressivité, prostration) : chercher d\'abord une douleur.']
     },
@@ -482,7 +584,12 @@ window.FICHES_CONSEILS = {
       complements: [
         { nom: 'Oméga-3 (huile de poisson)', interet: 'Peau souple, poil brillant.', note: '' },
         { nom: 'Levure de bière', interet: 'Vitamines B, biotine : qualité du poil.', note: '' },
-        { nom: 'Biotine, zinc, cuivre', interet: 'Nécessaires à la fabrication du poil (kératine).', note: 'Cuivre : un poil qui « rouille » (noir qui roussit) peut signaler un manque.' }
+        { nom: 'Biotine, zinc, cuivre', interet: 'Nécessaires à la fabrication du poil (kératine).', note: 'Cuivre : un poil qui « rouille » (noir qui roussit) peut signaler un manque.' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Huile de lin", interet: "État et brillance du poil.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Huile de chanvre vierge", interet: "Oméga-3 pour le poil et la peau.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Omega Boost", interet: "Reprise d'état et poil.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Actihair (crème)", interet: "Repousse du poil et des crins.", note: "Usage externe." }
       ],
       vigilance: ["Poil terne malgré une bonne ration : vermifugation, dents (cheval), foie, maladie hormonale : à vérifier avec le vétérinaire."]
     },
@@ -505,7 +612,24 @@ window.FICHES_CONSEILS = {
         { especes: 'cheval', nom: 'ESC Laboratoire – Equidermix', interet: '9 plantes (bardane, gaillet, ortie, pissenlit…), une algue et de la levure de bière : démangeaisons, allergies, dermite estivale.', note: '' },
         { especes: 'cheval', nom: 'ESC Laboratoire – Dermaphyt+ (ex-Hippo Dermite)', interet: 'Plantes, algues et minéraux contre la dermite estivale.', note: '' },
         { especes: 'cheval', nom: 'ESC Laboratoire – Galemix', interet: 'Présenté pour les irritations cutanées du cheval.', note: "Composition à lire sur l'étiquette." },
-        { especes: 'cheval', nom: 'ESC Laboratoire – Gaillet-gratteron (« Démangeaisons & allergies »)', interet: 'Plante seule.', note: '' }
+        { especes: 'cheval', nom: 'ESC Laboratoire – Gaillet-gratteron (« Démangeaisons & allergies »)', interet: 'Plante seule.', note: '' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Bardane", interet: "Plante seule contre les démangeaisons et les irritations.", note: "Plante seule séchée. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Plantain", interet: "Irritations cutanées (et respiration).", note: "Plante seule séchée. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Bacticade", interet: "Soin anti-démangeaison.", note: "Usage externe. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Bacticrin (lotion)", interet: "Lotion purifiante.", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Cutaphyt (baume)", interet: "Blessures externes et irritations cutanées.", note: "Usage externe. Plaie profonde : vétérinaire." },
+        { nom: "ESC Laboratoire – Hippoderm (baume ou spray)", interet: "Crevasses et irritations.", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Cicargile", interet: "Argile pour les irritations et petites plaies.", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Macérat huileux de calendula", interet: "Crevasses et irritations.", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Argile jaune", interet: "Affections du paturon (gale de boue).", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Huile de cade", interet: "Soin de la peau (démangeaisons, dermites).", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Huile de neem", interet: "Soin de la peau, éloigne les insectes.", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Huile de coco / Coco Protect", interet: "Problèmes de peau, protection.", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Beurre de karité", interet: "Soin de l'épiderme et des crevasses.", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Gel d'aloe vera", interet: "Hydratation de la peau.", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Hydrolat de camomille", interet: "Irritations.", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Huile essentielle de tea tree", interet: "Soin local de la peau.", note: "Huile essentielle : usage externe, toujours diluée, jamais près des yeux. Jamais chez le chat." }
       ],
       vigilance: [
         "Chien et chat : traiter d'abord les puces (animal ET maison), même si on n'en voit pas.",
@@ -552,7 +676,19 @@ window.FICHES_CONSEILS = {
         { nom: 'Probiotiques', interet: 'Une grande part de l\'immunité passe par l\'intestin.', note: '' },
         { nom: 'Vitamine C', interet: 'Cheval âgé, stressé, en convalescence ou en travail intense.', note: 'ESC Laboratoire en propose en complément seul.' },
         { nom: 'ESC Laboratoire – Equicomplément (CMV)', interet: 'Minéraux et vitamines naturels quand la ration est pauvre (foin seul).', note: 'Ne pas cumuler plusieurs CMV.' },
-        { especes: 'cheval, chien', nom: 'Huile de foie de morue', interet: 'Vitamines A et D, reprise d\'état.', note: 'Ne pas cumuler avec un autre apport de vitamines A et D.' }
+        { especes: 'cheval, chien', nom: 'Huile de foie de morue', interet: 'Vitamines A et D, reprise d\'état.', note: 'Ne pas cumuler avec un autre apport de vitamines A et D.' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Piromix", interet: "Mélange pour les défenses immunitaires.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Fortimix", interet: "Mélange pour les défenses immunitaires.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Échinacée", interet: "Plante seule pour les défenses immunitaires.", note: "En cures courtes. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Lapacho pur", interet: "Défenses immunitaires (et verrues).", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Propolis", interet: "Purification et immunité.", note: "Allergie aux produits de la ruche possible. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Pollen d'abeilles pur", interet: "Vitalité et défenses immunitaires.", note: "Allergie aux produits de la ruche possible." },
+        { nom: "ESC Laboratoire – Éleuthérocoque", interet: "Défenses immunitaires et récupération.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Réglisse", interet: "Inflammation et défenses immunitaires.", note: "Pas en cure longue ; prudence si problème cardiaque ou rénal. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Vitamine C+ / Cynorrhodon", interet: "Fatigue et changements de saison.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Vitamine E+", interet: "Immunité et résistance à l'effort.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Graines de chia", interet: "Défenses immunitaires, digestion et muscles.", note: "Composition et dose : voir l'étiquette." }
       ],
       vigilance: ['Convalescence après opération : suivre d\'abord les consignes du vétérinaire.']
     },
@@ -573,7 +709,16 @@ window.FICHES_CONSEILS = {
         { nom: 'Magnésium', interet: 'Fatigue nerveuse et musculaire.', note: '' },
         { especes: 'chien, chat, cheval, bovin', nom: 'Vitamine E + sélénium', interet: 'Antioxydants du muscle.', note: 'Ne pas cumuler plusieurs produits au sélénium.' },
         { especes: 'cheval', nom: 'ESC Laboratoire – Récupération & fatigue', interet: 'Liquide pour le cheval fatigué ou après un effort intense.', note: '' },
-        { especes: 'cheval', nom: 'ESC Laboratoire – Redpulse Booster', interet: "Présenté pour l'énergie avant l'effort.", note: "Lire la composition et le délai avant compétition." }
+        { especes: 'cheval', nom: 'ESC Laboratoire – Redpulse Booster', interet: "Présenté pour l'énergie avant l'effort.", note: "Lire la composition et le délai avant compétition." },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Top Mineral", interet: "Fatigue et soutien à l'effort.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Extrafer", interet: "Effort et récupération (fer).", note: "Le fer en excès est nocif : seulement si un manque est probable. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Algomax (avec spiruline)", interet: "Fatigue et forme.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Spiruline", interet: "Effort et organisme.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Algues marines", interet: "Forme et vitalité.", note: "Riches en iode : ne pas cumuler plusieurs produits aux algues." },
+        { nom: "ESC Laboratoire – Phytomash", interet: "Hydratation et récupération.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Electrosea (eau de mer)", interet: "Transpiration abondante.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Hippotrolyte Flash (seringue)", interet: "Réhydratation rapide après l'effort.", note: "Toujours avec de l'eau à volonté." }
       ],
       vigilance: [
         "Une fatigue qui dure plus de 2 à 3 semaines n'est pas « normale » : prise de sang chez le vétérinaire (anémie, infection, maladie de Lyme, piroplasmose…).",
@@ -596,7 +741,11 @@ window.FICHES_CONSEILS = {
         { nom: 'Levure de bière', interet: 'Appétit et vitamines B.', note: '' },
         { especes: 'cheval, chien, bovin', nom: 'Levure vivante', interet: 'Meilleure digestion des fibres : le cheval tire plus de son foin.', note: '' },
         { especes: 'cheval, chien', nom: 'Huile de foie de morue', interet: "Énergie et vitamines A et D pour la reprise d'état.", note: 'Ne pas cumuler avec un autre apport de vitamines A et D.' },
-        { especes: 'cheval', nom: 'ESC Laboratoire – Equicomplément (CMV)', interet: 'Minéraux et vitamines quand la ration est pauvre.', note: '' }
+        { especes: 'cheval', nom: 'ESC Laboratoire – Equicomplément (CMV)', interet: 'Minéraux et vitamines quand la ration est pauvre.', note: '' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Restormix", interet: "État général et prise de muscles.", note: "Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Huile de foie de morue", interet: "Reprise d'état.", note: "Riche en vitamines A et D : ne pas dépasser la dose." },
+        { nom: "ESC Laboratoire – Garlic Mix / Garlic Plus / ail semoule", interet: "Produits à l'ail présentés pour l'état général.", note: "À forte dose, l'ail abîme les globules rouges, chez le cheval aussi. JAMAIS chez le chien ni le chat." }
       ],
       vigilance: [
         'Cheval : contrôle des dents (dentiste équin) et coproscopie avant tout.',
@@ -621,7 +770,9 @@ window.FICHES_CONSEILS = {
         { nom: 'Glucosamine, chondroïtine', interet: 'Cartilage (voir la fiche Arthrose).', note: '' },
         { nom: 'Antioxydants (vitamine E, vitamine C)', interet: 'Ralentissent le vieillissement des cellules.', note: '' },
         { especes: 'chien, chat, cheval, bovin', nom: 'Probiotiques', interet: 'Digestion moins efficace avec l\'âge.', note: '' },
-        { especes: 'cheval', nom: 'ESC Laboratoire – Oldmix', interet: '« Vitalité et bien-être » du cheval âgé.', note: "Composition à lire sur l'étiquette." }
+        { especes: 'cheval', nom: 'ESC Laboratoire – Oldmix', interet: '« Vitalité et bien-être » du cheval âgé.', note: "Composition à lire sur l'étiquette." },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Aubépine", interet: "Renfort cardiaque.", note: "Cheval âgé avec souffle ou fatigue anormale : examen cardiaque d'abord. Composition et dose : voir l'étiquette." }
       ],
       vigilance: [
         "Vieux cheval : dents tous les ans, aliment « senior » en mash si les dents s'usent, et dépistage du Cushing (voir la fiche).",
@@ -641,7 +792,9 @@ window.FICHES_CONSEILS = {
       complements: [
         { especes: 'cheval, bovin', nom: 'CMV « croissance » (calcium, phosphore, cuivre, zinc)', interet: 'Équilibre minéral pour des os et des articulations solides.', note: 'Adapté à la ration de base (foin, herbe).' },
         { especes: 'chien, chat', nom: 'Aliment « croissance » adapté à la taille', interet: "Chiot de grande race : croquettes « grande race croissance », qui limitent l'énergie et le calcium.", note: "JAMAIS de calcium en plus d'une croquette complète : risque de problèmes d'os et d'articulations." },
-        { especes: 'cheval', nom: 'ESC Laboratoire – Galactomix', interet: "Pour la jument qui allaite (lait du poulain).", note: '' }
+        { especes: 'cheval', nom: 'ESC Laboratoire – Galactomix', interet: "Pour la jument qui allaite (lait du poulain).", note: '' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Top Foal", interet: "Minéraux et vitamines pour la croissance du poulain.", note: "Composition et dose : voir l'étiquette." }
       ],
       vigilance: [
         "Poulain : trop de céréales et de protéines = croissance trop rapide et ostéochondrose. Suivi des aplombs par le maréchal dès les premiers mois.",
@@ -664,7 +817,11 @@ window.FICHES_CONSEILS = {
       ],
       complements: [
         { nom: 'Magnésium', interet: 'Jument tendue, nerveuse.', note: '' },
-        { especes: 'cheval', nom: 'ESC Laboratoire – Gattilier « Ovaire et hormones jument »', interet: 'Gattilier en plante seule.', note: 'Mêmes précautions que le gattilier.' }
+        { especes: 'cheval', nom: 'ESC Laboratoire – Gattilier « Ovaire et hormones jument »', interet: 'Gattilier en plante seule.', note: 'Mêmes précautions que le gattilier.' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Oestropulse (liquide)", interet: "Équilibre hormonal de la jument ovarienne (gamme Propulse).", note: "Pas chez la jument gestante. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Achillée millefeuille", interet: "Troubles hormonaux et confort digestif.", note: "Pas chez la jument gestante. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Macérat de bourgeon de framboisier", interet: "Gemmothérapie, régulation hormonale.", note: "Pas chez la jument gestante sans avis vétérinaire." }
       ],
       vigilance: [
         "Comportement d'étalon, agressivité permanente, chaleurs qui ne s'arrêtent pas : échographie chez le vétérinaire (tumeur de l'ovaire possible).",
@@ -688,7 +845,9 @@ window.FICHES_CONSEILS = {
         { nom: 'Magnésium et chrome', interet: "Cités pour la sensibilité à l'insuline ; preuves faibles.", note: "Ne pas en attendre un effet sur le poids." },
         { nom: 'Antioxydants (vitamine E)', interet: "Le cheval Cushing a souvent un statut antioxydant bas.", note: '' },
         { especes: 'cheval', nom: 'ESC Laboratoire – Glucomix', interet: 'Algue, chardon-marie, cynorrhodon, fenugrec, pissenlit, bardane, myrtille, spiruline : cheval en surpoids ou à métabolisme difficile.', note: 'En plus du régime, jamais à la place.' },
-        { especes: 'cheval', nom: 'CMV « sans céréales »', interet: "Apporter les minéraux sans sucre ni amidon.", note: '' }
+        { especes: 'cheval', nom: 'CMV « sans céréales »', interet: "Apporter les minéraux sans sucre ni amidon.", note: '' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Cushmix", interet: "Mélange pour le système endocrinien du cheval atteint de Cushing.", note: "Ne remplace pas le traitement prescrit par le vétérinaire. Composition et dose : voir l'étiquette." }
       ],
       vigilance: [
         "Cheval qui se campe, a chaud aux pieds, pouls fort au paturon : FOURBURE, URGENCE vétérinaire.",
@@ -709,7 +868,10 @@ window.FICHES_CONSEILS = {
         { nom: 'Myrtille', interet: "Antioxydants (anthocyanes) pour la rétine.", especes: 'chien, cheval', precautions: '' }
       ],
       complements: [
-        { nom: 'Lutéine, oméga-3, vitamine E', interet: "Antioxydants de l'œil, intéressants chez l'animal âgé.", note: '' }
+        { nom: 'Lutéine, oméga-3, vitamine E', interet: "Antioxydants de l'œil, intéressants chez l'animal âgé.", note: '' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Uvemix", interet: "Inflammation et affections oculaires.", note: "Œil fermé, qui coule ou trouble : vétérinaire en urgence. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Blue Eye (soin des yeux)", interet: "Nettoyage du contour de l'œil.", note: "Usage externe." }
       ],
       vigilance: [
         "Œil fermé, qui pleure beaucoup, rouge, douloureux, voile blanc ou bleu : URGENCE vétérinaire (ulcère de la cornée, uvéite). Rien dans l'œil avant.",
@@ -730,7 +892,11 @@ window.FICHES_CONSEILS = {
       ],
       complements: [
         { nom: 'Zinc, levure de bière', interet: 'Soutien de la peau et des défenses.', note: '' },
-        { especes: 'cheval', nom: 'ESC Laboratoire – Sarcomix', interet: 'Mélange de plantes présenté pour les verrues et sarcoïdes.', note: 'Sarcoïde : diagnostic et suivi vétérinaires obligatoires.' }
+        { especes: 'cheval', nom: 'ESC Laboratoire – Sarcomix', interet: 'Mélange de plantes présenté pour les verrues et sarcoïdes.', note: 'Sarcoïde : diagnostic et suivi vétérinaires obligatoires.' },
+        // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
+        { nom: "ESC Laboratoire – Teinture de thuya", interet: "Verrues et sarcoïdes.", note: "Thuya toxique par voie orale à forte dose. Sarcoïde qui grossit ou saigne : vétérinaire. Composition et dose : voir l'étiquette." },
+        { nom: "ESC Laboratoire – Sarcopur", interet: "Soin externe des verrues.", note: "Usage externe." },
+        { nom: "ESC Laboratoire – Lapacho pur", interet: "Défenses immunitaires et verrues.", note: "Composition et dose : voir l'étiquette." }
       ],
       vigilance: [
         "Sarcoïde : NE JAMAIS gratter, couper, brûler ni mettre de produit irritant, elle peut grossir et se multiplier. Avis vétérinaire.",
