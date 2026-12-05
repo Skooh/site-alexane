@@ -97,6 +97,41 @@ window.FICHES_CONSEILS = {
       vigilance: ['Cheval raide, qui transpire et refuse d\'avancer après l\'effort (myosite, « coup de sang ») : arrêt immédiat et vétérinaire.', 'Échauffement long au pas et étirements après la séance.']
     },
 
+    {
+      id: 'sabots',
+      nom: 'Sabots : repousse et solidité',
+      type: 'locomoteur',
+      icone: '🐴',
+      resume: "Corne sèche, cassante ou qui s'effrite, fers qui ne tiennent pas, seimes, pousse lente. Un sabot pousse d'environ 1 cm par mois : il faut 9 à 12 mois pour qu'il se renouvelle en entier, donc les cures sont longues.",
+      plantes: [
+        { nom: 'Ortie', interet: 'Riche en minéraux et en silice : reminéralise et soutient la kératine.', especes: 'cheval', precautions: 'Plante séchée.' },
+        { nom: 'Bambou (silice)', interet: 'Silice pour la solidité de la corne.', especes: 'cheval', precautions: 'Préférer le bambou ou un produit formulé à la prêle sauvage, toxique dans le fourrage.' },
+        { nom: 'Spiruline', interet: 'Protéines et acides aminés soufrés, vitamines B : matière première de la corne.', especes: 'cheval', precautions: '' },
+        { nom: 'Fenugrec', interet: "Reprise d'état, appétit : utile si le cheval maigre a aussi de mauvais pieds.", especes: 'cheval', precautions: 'Pas chez la jument gestante.' },
+        { nom: 'Huile de laurier (onguent, usage externe)', interet: "Massée sur le bourrelet (la couronne), elle stimule la circulation et la pousse de la corne.", especes: 'cheval', precautions: "Usage externe. Sur le bourrelet seulement, peau saine. Peut irriter : tester d'abord sur une petite zone." },
+        { nom: 'Huile de ricin / goudron de Norvège (usage externe)', interet: 'Ricin : nourrit une corne sèche. Goudron de Norvège : assainit la fourchette et la sole (humidité, échauffement).', especes: 'cheval', precautions: "Usage externe. Ne pas graisser un pied déjà trop mou ou un pied qui vit dans la boue." }
+      ],
+      complements: [
+        { nom: 'Biotine (D-biotine)', interet: "Le complément sabot le mieux étudié : améliore la qualité et la dureté de la corne.", note: "Repère : 15 à 20 mg par jour pour un cheval de 500 kg, au moins 6 à 9 mois (effet visible quand la nouvelle corne arrive en bas du pied)." },
+        { nom: 'Méthionine (et lysine)', interet: 'Acides aminés soufrés qui forment la kératine de la corne.', note: 'Souvent associés à la biotine dans les formules.' },
+        { nom: 'Zinc et cuivre', interet: 'Indispensables à la kératinisation : une carence donne une corne fragile.', note: 'Vérifier ce qu\'apporte déjà le CMV ou les granulés, ne pas cumuler.' },
+        { nom: 'Calcium / phosphore équilibrés', interet: "Un déséquilibre (ration riche en son ou en céréales, pauvre en foin) fragilise la corne.", note: 'Un CMV adapté au foin est souvent la première chose à corriger.' },
+        { nom: 'MSM', interet: 'Soufre organique pour la kératine.', note: '' },
+        { nom: 'Oméga-3 (huile de lin)', interet: "Souplesse et qualité de la corne et de la peau du bourrelet.", note: '' },
+        { nom: 'ESC Laboratoire – Hippobiotine', interet: 'Biotine, vitamines, minéraux et oligo-éléments pour la corne (liquide, dans l\'eau de boisson).', note: 'Fabricant : 15 ml/j pour un cheval de 550 kg. Cure de plusieurs mois.' },
+        { nom: 'ESC Laboratoire – Hyper Sport Biotine 3000', interet: 'Biotine pour le cheval de sport.', note: 'Lire la dose sur l\'étiquette.' },
+        { nom: 'ESC Laboratoire – Equicomplément (CMV)', interet: 'Minéraux et vitamines pour équilibrer une ration au foin seul.', note: 'Ne pas cumuler avec un autre CMV.' },
+        { nom: 'ESC Laboratoire – Huile de ricin « Sabots & peau »', interet: 'Soin externe de la corne sèche.', note: 'Usage externe.' }
+      ],
+      vigilance: [
+        "Chaleur dans le pied, pouls digité marqué, cheval qui se campe ou refuse d'avancer sur sol dur : suspicion de FOURBURE, urgence vétérinaire.",
+        'Boiterie soudaine avec un pied chaud : abcès possible, maréchal ou vétérinaire.',
+        "Fourchette noire et malodorante (pourriture) : nettoyage quotidien, sol sec, et avis du maréchal.",
+        "Le parage régulier (toutes les 6 à 8 semaines) et un sol sain comptent autant que les compléments.",
+        "Cheval en surpoids ou à risque de fourbure : pas d'ajout de sucres (mélasse, céréales) dans la ration."
+      ]
+    },
+
     /* ======================= VISCÉRAL ======================= */
     {
       id: 'intestins',
@@ -236,23 +271,21 @@ window.FICHES_CONSEILS = {
     },
     {
       id: 'peau',
-      nom: 'Peau, pelage et sabots',
+      nom: 'Peau et pelage',
       type: 'autre',
       icone: '✨',
-      resume: 'Pelage terne, mue difficile, démangeaisons, dermite estivale, corne de sabot fragile.',
+      resume: 'Pelage terne, mue difficile, démangeaisons, dermite estivale. (Sabots : voir la fiche dédiée.)',
       plantes: [
         { nom: 'Bardane', interet: 'Draine la peau, problèmes cutanés.', especes: 'chien, cheval', precautions: '' },
         { nom: 'Ortie', interet: 'Reminéralisante, beauté du poil.', especes: 'chien, chat, cheval', precautions: '' },
         { nom: 'Huile de lin / de cameline', interet: 'Oméga-3 végétaux, brillance du poil.', especes: 'chien, cheval', precautions: 'Chez le chien et le chat, l\'huile de poisson est mieux utilisée.' },
-        { nom: 'Gaillet gratteron, pissenlit', interet: 'Drainage de la peau : démangeaisons, allergies, dermite estivale.', especes: 'cheval, chien', precautions: '' },
-        { nom: 'Huile de ricin (usage externe)', interet: 'Nourrit la corne et la peau sèche.', especes: 'cheval', precautions: 'Usage externe uniquement (toxique par voie orale à forte dose).' }
+        { nom: 'Gaillet gratteron, pissenlit', interet: 'Drainage de la peau : démangeaisons, allergies, dermite estivale.', especes: 'cheval, chien', precautions: '' }
       ],
       complements: [
         { nom: 'Oméga-3 (huile de poisson)', interet: 'Peau, démangeaisons, inflammation cutanée.', note: '' },
-        { nom: 'Levure de bière, biotine, zinc', interet: 'Qualité du poil et de la corne (sabots).', note: 'Biotine : utile aussi pour la corne du cheval (plusieurs mois).' },
+        { nom: 'Levure de bière, biotine, zinc', interet: 'Qualité du poil et de la peau.', note: '' },
         { nom: 'ESC Laboratoire – Equidermix', interet: '9 plantes (bardane, gaillet, ortie, pissenlit…), une algue et de la levure de bière : démangeaisons, allergies, dermite estivale.', note: '' },
         { nom: 'ESC Laboratoire – Dermaphyt+ (ex-Hippo Dermite)', interet: 'Plantes, algues et minéraux contre la dermite estivale.', note: '' },
-        { nom: 'ESC Laboratoire – Hippobiotine / Hyper Sport Biotine', interet: 'Biotine, vitamines et oligo-éléments pour la corne.', note: 'Fabricant : 15 ml/j (cheval de 550 kg). Résultat visible après plusieurs mois (pousse du sabot).' },
         { nom: 'ESC Laboratoire – Sarcomix', interet: 'Mélange de plantes présenté pour les verrues et sarcoïdes.', note: 'Sarcoïde : diagnostic et suivi vétérinaires.' }
       ],
       vigilance: ['Plaies, perte de poils par plaques, démangeaisons intenses : parasites, allergie ou champignon, à faire voir au vétérinaire.']
