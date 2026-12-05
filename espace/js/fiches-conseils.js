@@ -30,7 +30,7 @@ window.FICHES_CONSEILS = {
         { nom: 'Cassis (feuilles)', interet: "Anti-inflammatoire doux (« effet cortisone-like »), bien toléré au long cours.", especes: 'chien, chat, cheval', precautions: 'Bien toléré. Utiliser des extraits de feuilles, pas le fruit.' },
         { nom: 'Reine des prés', interet: 'Anti-inflammatoire et antalgique (dérivés salicylés naturels).', especes: 'chien, cheval', precautions: "INTERDITE chez le chat (salicylés). Pas avec un AINS. Positive au contrôle antidopage." },
         { nom: 'Ortie', interet: 'Reminéralisante, aide à éliminer les déchets inflammatoires.', especes: 'chien, chat, cheval', precautions: 'Plante séchée uniquement (fraîche, elle pique).' },
-        { nom: 'Bambou (silice) / prêle', interet: 'Silice pour le tissu conjonctif et le cartilage.', especes: 'chien, chat, cheval', precautions: "Prêle : jamais de prêle sauvage en fourrage pour le cheval (toxique). Préférer le bambou ou un produit formulé." },
+        { nom: 'Bambou (silice) / prêle', interet: 'Silice pour le tissu conjonctif et le cartilage.', especes: 'chien, chat, cheval', precautions: "Prêle sauvage dans le fourrage : toxique pour les chevaux. Préférer le bambou ou un produit formulé." },
         { nom: 'Boswellia (encens)', interet: 'Résine anti-inflammatoire, souvent associée au curcuma dans les formules articulaires.', especes: 'chien, cheval', precautions: 'Peu de recul chez le chat.' },
         { nom: 'Lithothamne (algue calcaire)', interet: "Calcium et magnésium d'origine marine, base minérale de nombreuses formules.", especes: 'chien, cheval', precautions: "Attention au cumul de calcium si la ration en apporte déjà." }
       ],
@@ -194,7 +194,7 @@ window.FICHES_CONSEILS = {
       icone: '🌬️',
       resume: 'Toux chronique du cheval (poussière, foin), petits rhumes, encombrement.',
       plantes: [
-        { nom: 'Thym', interet: 'Antiseptique et expectorant.', especes: 'chien, cheval', precautions: 'Plante séchée. Jamais d\'huile essentielle chez le chat.' },
+        { nom: 'Thym', interet: 'Antiseptique et expectorant.', especes: 'chien, cheval', precautions: 'Plante séchée. Chat : pas d\'huile essentielle.' },
         { nom: 'Plantain', interet: 'Adoucit les voies respiratoires irritées.', especes: 'chien, chat, cheval', precautions: '' },
         { nom: 'Eucalyptus (feuilles)', interet: 'Dégage les voies respiratoires.', especes: 'cheval', precautions: 'Toxique pour le chien et le chat par voie orale. Huile essentielle interdite chez le chat.' },
         { nom: 'Réglisse', interet: 'Adoucissante pour la toux.', especes: 'cheval', precautions: 'Voir la fiche Estomac (cures courtes).' },
