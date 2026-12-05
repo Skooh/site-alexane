@@ -4,6 +4,7 @@
 //
 // Pour ajouter un produit : copier une ligne { nom: ..., interet: ..., especes: ..., precautions: ... }
 // dans la bonne fiche. Espèces : 'chien', 'chat', 'cheval', 'bovin', 'nac'.
+// Un complément réservé à certains animaux : ajouter especes: 'cheval' (ou 'chien, chat'…). Sans especes = tous.
 window.FICHES_CONSEILS = {
   // Règles qui valent pour toutes les fiches, rappelées en bas de chacune.
   regles: [
@@ -89,7 +90,7 @@ window.FICHES_CONSEILS = {
         { nom: 'Magnésium', interet: 'Détente musculaire, animaux nerveux et contractés.', note: '' },
         { nom: 'Vitamine E + sélénium', interet: "Protègent le muscle de l'effort (antioxydants).", note: 'Sélénium : ne pas cumuler plusieurs produits qui en contiennent (toxique à forte dose).' },
         { nom: 'Spiruline', interet: 'Protéines et micronutriments, récupération et reprise.', note: '' },
-        { nom: 'Sel d\'Epsom (sulfate de magnésium) / chlorure de magnésium', interet: 'Décontraction et récupération musculaire.', note: 'ESC Laboratoire en propose en plante seule / minéral seul. Le sel d\'Epsom est laxatif à forte dose.' },
+        { especes: 'cheval', nom: 'Sel d\'Epsom (sulfate de magnésium) / chlorure de magnésium', interet: 'Décontraction et récupération musculaire.', note: 'ESC Laboratoire en propose en plante seule / minéral seul. Le sel d\'Epsom est laxatif à forte dose.' },
         { nom: 'ESC Laboratoire – Récupération & fatigue (liquide)', interet: 'Après un effort intense ou une compétition.', note: '' },
         { nom: 'ESC Laboratoire – Zenpulse', interet: 'Décontraction et concentration du cheval de sport (liquide).', note: 'Voir aussi la fiche Stress.' },
         { nom: 'ESC Laboratoire – Hippotrolyte (électrolytes)', interet: 'Réhydratation après transpiration.', note: 'Eau à volonté.' }
@@ -99,6 +100,7 @@ window.FICHES_CONSEILS = {
 
     {
       id: 'sabots',
+      especes: ['cheval'],
       nom: 'Sabots : repousse et solidité',
       type: 'locomoteur',
       icone: '🐴',
@@ -152,7 +154,7 @@ window.FICHES_CONSEILS = {
       complements: [
         { nom: 'Probiotiques (ferments lactiques, levures vivantes)', interet: 'Rééquilibrent la flore, notamment après antibiotiques.', note: 'Choisir une formule propre à l\'espèce.' },
         { nom: 'Prébiotiques (FOS, MOS, pulpe de betterave)', interet: 'Nourrissent la bonne flore.', note: '' },
-        { nom: 'Levure active (levure vivante, Saccharomyces cerevisiae)', interet: "Probiotique : aide le gros intestin du cheval à digérer les fibres, stabilise la flore (changement de ration, céréales, stress, après antibiotiques).", note: "À ne pas confondre avec la levure de bière, qui est inactivée (pas probiotique). Vérifier la souche et le nombre d'UFC sur l'étiquette." },
+        { especes: 'cheval, chien', nom: 'Levure active (levure vivante, Saccharomyces cerevisiae)', interet: "Probiotique : aide le gros intestin du cheval à digérer les fibres, stabilise la flore (changement de ration, céréales, stress, après antibiotiques).", note: "À ne pas confondre avec la levure de bière, qui est inactivée (pas probiotique). Vérifier la souche et le nombre d'UFC sur l'étiquette." },
         { nom: 'ESC Laboratoire – Levure active', interet: 'Levure vivante Saccharomyces cerevisiae CNCM I-4407 pour la digestion des fibres.', note: 'Fabricant : environ 25 g/j dans la ration du soir (cheval de 500 kg).' },
         { nom: 'ESC Laboratoire – Florepulse', interet: 'Probiotiques (levures), prébiotiques (chicorée) et plantes (fenugrec, guimauve, lin) pour la flore du cheval de sport.', note: '' },
         { nom: 'ESC Laboratoire – Gastromix', interet: 'Argile, camomille, chicorée, fenugrec : transit régulier, ballonnements, petits inconforts digestifs.', note: '' },
@@ -175,7 +177,7 @@ window.FICHES_CONSEILS = {
         { nom: 'Mélisse', interet: "Estomac sensible et acidité quand le stress est en cause.", especes: 'chien, chat, cheval', precautions: '' }
       ],
       complements: [
-        { nom: 'Pansements gastriques (pectine, lécithine, carbonate de calcium)', interet: 'Tamponnent l\'acidité.', note: 'Donnés avant le travail chez le cheval.' },
+        { especes: 'cheval, chien', nom: 'Pansements gastriques (pectine, lécithine, carbonate de calcium)', interet: 'Tamponnent l\'acidité.', note: 'Donnés avant le travail chez le cheval.' },
         { nom: 'Glutamine', interet: 'Carburant des cellules de la muqueuse digestive.', note: '' },
         { nom: 'ESC Laboratoire – Gastro Protect', interet: "Extraits de plantes, pectine et prébiotiques pour l'estomac du cheval sensible.", note: '' },
         { nom: 'ESC Laboratoire – Mélisse / Guimauve en plante seule', interet: '« Estomac sensible & acidité » (mélisse), « Respiration et estomac sensible » (guimauve).', note: '' }
@@ -217,8 +219,8 @@ window.FICHES_CONSEILS = {
         { nom: 'Orthosiphon / pissenlit', interet: 'Diurétiques, favorisent l\'élimination.', especes: 'chien, cheval', precautions: 'Pas chez l\'insuffisant rénal ou cardiaque sans avis vétérinaire.' }
       ],
       complements: [
-        { nom: 'D-mannose', interet: 'Même principe que la canneberge.', note: '' },
-        { nom: 'Glucosamine (forme vessie)', interet: 'Protège la paroi de la vessie (cystite idiopathique du chat).', note: '' }
+        { especes: 'chien, chat', nom: 'D-mannose', interet: 'Même principe que la canneberge.', note: '' },
+        { especes: 'chien, chat', nom: 'Glucosamine (forme vessie)', interet: 'Protège la paroi de la vessie (cystite idiopathique du chat).', note: '' }
       ],
       vigilance: ["Chat (surtout mâle) qui pousse sans uriner : URGENCE (vessie bouchée).", 'Sang dans les urines, animal qui urine partout : vétérinaire.', "Le chat boit peu : favoriser l'alimentation humide et les fontaines."]
     },
@@ -262,8 +264,8 @@ window.FICHES_CONSEILS = {
       ],
       complements: [
         { nom: 'Magnésium', interet: 'Animaux nerveux et contractés.', note: '' },
-        { nom: 'L-tryptophane, alpha-casozépine', interet: 'Compléments anti-stress pour chien et chat.', note: '' },
-        { nom: 'Phéromones apaisantes (diffuseur, collier)', interet: 'Chien et chat.', note: 'Pas un complément alimentaire, mais souvent utile.' },
+        { especes: 'chien, chat', nom: 'L-tryptophane, alpha-casozépine', interet: 'Compléments anti-stress pour chien et chat.', note: '' },
+        { especes: 'chien, chat', nom: 'Phéromones apaisantes (diffuseur, collier)', interet: 'Chien et chat.', note: 'Pas un complément alimentaire, mais souvent utile.' },
         { nom: 'ESC Laboratoire – Equistressmix', interet: '10 plantes apaisantes (camomille, angélique, aubépine, eschscholtzia, houblon, mélisse, menthe poivrée…) avec magnésium et lithothamne.', note: 'Composition variable selon les revendeurs : lire l\'étiquette. Respecter le délai avant compétition.' },
         { nom: 'ESC Laboratoire – Zenpulse', interet: 'Décontraction et concentration avant le travail ou le concours (liquide).', note: '' }
       ],
@@ -307,7 +309,7 @@ window.FICHES_CONSEILS = {
         { nom: 'Probiotiques', interet: 'Une grande part de l\'immunité passe par l\'intestin.', note: '' },
         { nom: 'Vitamine C', interet: 'Cheval âgé, stressé, en convalescence ou en travail intense.', note: 'ESC Laboratoire en propose en complément seul.' },
         { nom: 'ESC Laboratoire – Equicomplément (CMV)', interet: 'Minéraux et vitamines naturels quand la ration est pauvre (foin seul).', note: 'Ne pas cumuler plusieurs CMV.' },
-        { nom: 'Huile de foie de morue', interet: 'Vitamines A et D, reprise d\'état.', note: 'Ne pas cumuler avec un autre apport de vitamines A et D.' }
+        { especes: 'cheval, chien', nom: 'Huile de foie de morue', interet: 'Vitamines A et D, reprise d\'état.', note: 'Ne pas cumuler avec un autre apport de vitamines A et D.' }
       ],
       vigilance: ['Convalescence après opération : suivre d\'abord les consignes du vétérinaire.']
     }
