@@ -53,7 +53,7 @@ window.FICHES_CONSEILS = {
     },
     {
       id: 'tendons',
-      nom: 'Tendons, ligaments et entorses',
+      nom: 'Soutien des tendons (ligaments, entorses)',
       type: 'locomoteur',
       icone: '🦵',
       resume: 'Tendinites, desmites, entorses. Phase aiguë : froid et repos. Ensuite on soutient la cicatrisation et la qualité du tissu.',
@@ -63,22 +63,20 @@ window.FICHES_CONSEILS = {
         { nom: 'Consoude (usage externe)', interet: '« Réparatrice » des tissus, en pommade ou cataplasme.', especes: 'cheval, chien', precautions: 'Jamais par voie orale (toxique pour le foie). Pas sur une plaie ouverte.' },
         { nom: 'Bambou (silice) / prêle', interet: 'Silice pour la qualité du collagène et du tendon.', especes: 'chien, cheval', precautions: 'Pas de prêle sauvage en fourrage pour le cheval.' },
         { nom: 'Harpagophytum / curcuma', interet: 'Inflammation chronique du tendon.', especes: 'chien, cheval', precautions: 'Voir la fiche Arthrose (AINS, antidopage, ulcères).' },
-        { nom: 'Centella asiatica', interet: 'Cicatrisation et qualité du collagène des tendons et ligaments.', especes: 'cheval, chien', precautions: 'Cures de quelques semaines.' },
-        { nom: 'Plantes drainantes : mélilot, marron d\'Inde, ginkgo, gaillet gratteron', interet: 'Circulation veineuse et lymphatique : jambes engorgées, « molettes », œdème après effort ou au box.', especes: 'cheval', precautions: "Uniquement en produit formulé (le marron d'Inde brut est toxique). Mélilot : pas avec un anticoagulant. Pas pour la jument gestante ou allaitante ni le poulain." }
+        { nom: 'Centella asiatica', interet: 'Cicatrisation et qualité du collagène des tendons et ligaments.', especes: 'cheval, chien', precautions: 'Cures de quelques semaines.' }
       ],
       complements: [
         { nom: 'Collagène hydrolysé', interet: 'Acides aminés du tendon et du ligament.', note: '' },
         { nom: 'Vitamine C, cuivre, zinc', interet: 'Indispensables à la fabrication du collagène.', note: 'Le cheval fabrique sa vitamine C ; utile surtout en période de stress ou de convalescence.' },
         { nom: 'MSM', interet: 'Soufre organique pour les tissus conjonctifs.', note: '' },
         { nom: 'ESC Laboratoire – Collagène marin pur', interet: 'Soutien des tendons.', note: '' },
-        { nom: 'ESC Laboratoire – Centella asiatica', interet: 'Tendons et ligaments, en plante seule.', note: '' },
-        { nom: 'ESC Laboratoire – Lymphanmix', interet: "8 plantes drainantes (artichaut, pissenlit, chrysantellum, aubépine, gaillet, ginkgo, marron d'Inde, mélilot) contre l'engorgement des membres.", note: 'Fabricant : déconseillé à la jument gestante ou allaitante et au poulain.' }
+        { nom: 'ESC Laboratoire – Centella asiatica', interet: 'Tendons et ligaments, en plante seule.', note: '' }
       ],
       vigilance: ['Tendon chaud, gonflé, douloureux à la palpation : échographie vétérinaire avant toute reprise.', 'Rééducation progressive, au pas, sur sol régulier.']
     },
     {
       id: 'muscles',
-      nom: 'Muscles, dos et récupération',
+      nom: 'Récupération (muscles et dos)',
       type: 'locomoteur',
       icone: '💪',
       resume: "Contractures, courbatures après l'effort, dos tendu, animal sportif ou en reprise.",
@@ -135,11 +133,57 @@ window.FICHES_CONSEILS = {
         "Cheval en surpoids ou à risque de fourbure : pas d'ajout de sucres (mélasse, céréales) dans la ration."
       ]
     },
+    {
+      id: 'engorgement',
+      nom: 'Engorgement des membres',
+      type: 'locomoteur',
+      especes: ['cheval'],
+      icone: '🦵',
+      resume: "Jambes « gonflées » le matin au box, qui dégonflent en marchant : mauvaise circulation de retour (veines et lymphe). Fréquent chez le cheval âgé, lourd ou qui bouge peu.",
+      plantes: [
+        { nom: "Plantes drainantes : mélilot, marron d'Inde, ginkgo, vigne rouge", interet: 'Tonifient les veines et la circulation lymphatique.', especes: 'cheval', precautions: "Uniquement en produit formulé (le marron d'Inde brut est toxique). Mélilot : pas avec un anticoagulant. Pas pour la jument gestante ou allaitante ni le poulain." },
+        { nom: 'Pissenlit, gaillet gratteron, artichaut', interet: "Drainage général (foie, reins) qui aide à éliminer l'eau en trop.", especes: 'cheval', precautions: 'Diurétiques : eau à volonté.' },
+        { nom: 'Argile verte (cataplasme)', interet: 'Sur les membres engorgés après le travail : rafraîchit et dégonfle.', especes: 'cheval', precautions: "Pas sur une plaie. Rincer avant qu'elle ne sèche complètement." },
+        { nom: 'Hamamélis (usage externe)', interet: 'Astringent veineux, en gel ou lotion sur les membres.', especes: 'cheval', precautions: 'Usage externe.' }
+      ],
+      complements: [
+        { especes: 'cheval', nom: 'ESC Laboratoire – Lymphanmix', interet: "8 plantes drainantes (artichaut, pissenlit, chrysantellum, aubépine, gaillet, ginkgo, marron d'Inde, mélilot).", note: 'Fabricant : déconseillé à la jument gestante ou allaitante et au poulain.' }
+      ],
+      vigilance: [
+        "Un seul membre très gonflé, chaud, douloureux, avec fièvre ou boiterie (lymphangite, infection) : URGENCE vétérinaire.",
+        "Engorgement qui ne dégonfle pas au travail, ou sous le ventre et au fourreau : vétérinaire (cœur, reins, foie, Cushing).",
+        'Le premier remède : le mouvement (paddock, marcheur), la douche froide et les bandes de repos.'
+      ]
+    },
+    {
+      id: 'preparation',
+      nom: 'Préparation musculaire',
+      type: 'locomoteur',
+      icone: '🏇',
+      resume: 'Remise en forme, cheval ou chien de sport, animal qui manque de dos ou de fesse. Les muscles se construisent avec le travail : la ration et les compléments donnent seulement les matériaux.',
+      plantes: [
+        { nom: 'Luzerne', interet: 'Riche en protéines de qualité et en calcium : base pour construire le muscle.', especes: 'cheval, bovin', precautions: 'Riche en calcium : en tenir compte dans la ration.' },
+        { nom: 'Spiruline', interet: 'Protéines complètes, fer, vitamines B.', especes: 'chien, chat, cheval', precautions: 'Produit de qualité contrôlée (risque de contamination des spirulines bas de gamme).' },
+        { nom: 'Fenugrec', interet: "Appétit et prise d'état, chez l'animal qui n'arrive pas à prendre du muscle.", especes: 'chien, cheval', precautions: 'Pas chez la jument gestante.' },
+        { nom: 'Ortie', interet: 'Minéraux et fer.', especes: 'chien, chat, cheval', precautions: 'Séchée.' }
+      ],
+      complements: [
+        { nom: 'Acides aminés essentiels (lysine, méthionine, thréonine)', interet: 'Les « briques » du muscle, souvent ce qui manque dans une ration de foin seul.', note: 'Le plus souvent apportés par un complément protéique ou un aliment adapté.' },
+        { especes: 'chien, chat, cheval, bovin', nom: 'Vitamine E + sélénium', interet: "Protègent le muscle pendant l'effort.", note: "Sélénium : ne pas cumuler plusieurs produits (toxique à forte dose)." },
+        { nom: 'Magnésium', interet: 'Contraction et détente musculaire.', note: '' },
+        { nom: 'Oméga-3', interet: 'Récupération et inflammation après le travail.', note: '' }
+      ],
+      vigilance: [
+        "Cheval raide, qui transpire et refuse d'avancer pendant ou après l'effort (myosite) : arrêt immédiat et vétérinaire.",
+        "Augmenter le travail progressivement, et avoir une selle adaptée : un dos qui fait mal ne se muscle pas.",
+        "Une fonte musculaire rapide (dos, fesses) chez un animal âgé : chercher une maladie (Cushing, parasites, dents)."
+      ]
+    },
 
     /* ======================= VISCÉRAL ======================= */
     {
       id: 'intestins',
-      nom: 'Troubles intestinaux',
+      nom: 'Digestion et flore intestinale',
       type: 'visceral',
       icone: '🌿',
       resume: 'Diarrhée passagère, constipation, ballonnements, flore intestinale déséquilibrée (après antibiotiques, changement d\'alimentation, stress).',
@@ -166,7 +210,7 @@ window.FICHES_CONSEILS = {
     },
     {
       id: 'estomac',
-      nom: 'Estomac sensible et ulcères',
+      nom: 'Acidité gastrique et ulcères',
       type: 'visceral',
       icone: '🫄',
       resume: "Cheval qui grince, mange lentement, maigrit, est irritable au sanglage ; chien qui régurgite, mange de l'herbe, vomit de la bile le matin.",
@@ -228,7 +272,7 @@ window.FICHES_CONSEILS = {
     },
     {
       id: 'respiratoire',
-      nom: 'Voies respiratoires',
+      nom: 'Respiration (toux, encombrement)',
       type: 'visceral',
       icone: '🌬️',
       resume: 'Toux chronique du cheval (poussière, foin), petits rhumes, encombrement.',
@@ -300,6 +344,106 @@ window.FICHES_CONSEILS = {
       ]
     },
 
+    {
+      id: 'diarrhee',
+      nom: 'Diarrhée',
+      type: 'visceral',
+      icone: '💩',
+      resume: "Selles molles ou liquides, passagères (changement d'alimentation, stress, transport) ou qui durent. On protège l'intestin, on reconstruit la flore, et on surveille l'hydratation.",
+      plantes: [
+        { nom: 'Argile verte (voie orale)', interet: "Pansement intestinal : fixe l'eau et les toxines, raffermit les selles.", especes: 'chien, chat, cheval, bovin', precautions: 'À 2 h de distance des médicaments (elle les fixe aussi). Cure courte.' },
+        { nom: 'Myrtille (baies séchées)', interet: 'Riche en tanins : astringente, calme la diarrhée.', especes: 'chien, cheval', precautions: '' },
+        { nom: 'Camomille matricaire', interet: 'Calme les spasmes et le ventre irrité.', especes: 'chien, chat, cheval', precautions: '' },
+        { nom: 'Psyllium', interet: "Absorbe l'eau et régule le transit (il agit aussi contre la constipation).", especes: 'chien, chat, cheval', precautions: "Avec beaucoup d'eau." },
+        { nom: 'Carotte cuite, riz (chien, chat)', interet: 'Repas « doux » qui ralentit le transit (soupe de carottes).', especes: 'chien, chat', precautions: '' }
+      ],
+      complements: [
+        { especes: 'chien, chat, cheval, bovin', nom: 'Probiotiques (ferments lactiques, levures)', interet: 'Reconstruisent la flore.', note: 'Choisir une formule prévue pour l\'espèce.' },
+        { especes: 'chien, chat', nom: 'Saccharomyces boulardii', interet: 'Levure probiotique bien étudiée dans les diarrhées du chien.', note: '' },
+        { especes: 'cheval, chien, bovin', nom: 'Levure vivante (Saccharomyces cerevisiae)', interet: 'Stabilise la flore du gros intestin.', note: '' },
+        { especes: 'chien, chat, cheval, bovin', nom: 'Électrolytes (sels de réhydratation)', interet: "Compensent l'eau et les sels perdus.", note: 'Eau propre à volonté à côté.' }
+      ],
+      vigilance: [
+        'Sang dans les selles, vomissements, animal abattu, fièvre, ou qui ne boit plus : vétérinaire le jour même.',
+        'Chiot, chaton, poulain ou veau en diarrhée : ils se déshydratent très vite, vétérinaire rapidement.',
+        "Cheval : diarrhée profuse (« comme de l'eau ») = URGENCE vétérinaire (colite).",
+        'Diarrhée qui dure plus de 2 à 3 jours : coproscopie (parasites) et vétérinaire.'
+      ]
+    },
+    {
+      id: 'constipation',
+      nom: 'Constipation',
+      type: 'visceral',
+      icone: '🚽',
+      resume: "Selles rares, dures ou sèches, efforts pour déféquer. Souvent : pas assez d'eau, pas assez de fibres, pas assez de mouvement.",
+      plantes: [
+        { nom: 'Psyllium', interet: "Fibre qui gonfle avec l'eau et ramollit les selles.", especes: 'chien, chat, cheval', precautions: "TOUJOURS avec beaucoup d'eau, sinon il bouche." },
+        { nom: 'Graines de lin (trempées ou cuites)', interet: 'Mucilages lubrifiants.', especes: 'chien, cheval', precautions: 'Cheval : jamais crues et sèches en grande quantité. Toujours trempées ou cuites.' },
+        { nom: 'Guimauve (racine)', interet: 'Mucilages adoucissants.', especes: 'chien, chat, cheval', precautions: 'À distance des médicaments.' },
+        { nom: 'Courge, potiron cuits (chien, chat)', interet: 'Fibres douces, bien acceptées.', especes: 'chien, chat', precautions: 'Nature, sans sel ni sucre.' }
+      ],
+      complements: [
+        { especes: 'chat', nom: 'Pâte au malt', interet: 'Aide à évacuer les boules de poils (constipation du chat qui se lèche beaucoup).', note: 'Brosser pendant la mue.' },
+        { especes: 'chien, chat, cheval, bovin', nom: 'Probiotiques et prébiotiques', interet: 'Rééquilibrent la flore et le transit.', note: '' },
+        { nom: 'Eau, eau, eau', interet: 'Le premier « complément » : alimentation humide (chat), seau propre et non gelé, eau tiède en hiver (cheval).', note: '' }
+      ],
+      vigilance: [
+        "Cheval qui ne fait plus de crottins, gratte, se roule : COLIQUE, URGENCE vétérinaire. Ne rien donner par la bouche avant le vétérinaire.",
+        "Chat qui pousse dans la litière sans rien produire : vérifier qu'il urine (vessie bouchée = URGENCE).",
+        "Chien qui a mangé des os ou un objet, qui vomit ou a le ventre douloureux : vétérinaire.",
+        'Pas de laxatif (huile de paraffine…) sans avis vétérinaire.'
+      ]
+    },
+    {
+      id: 'emphyseme',
+      nom: 'Emphysème et allergies respiratoires',
+      type: 'visceral',
+      especes: ['cheval'],
+      icone: '🫁',
+      resume: "Asthme équin (ancien « emphysème », « pousse ») : toux chronique, souffle court, jetage, crises en écurie ou à la saison des pollens. On réduit d'abord la poussière, puis on soutient les bronches.",
+      plantes: [
+        { nom: 'Plantain', interet: 'Anti-allergique et adoucissant des bronches.', especes: 'cheval', precautions: '' },
+        { nom: 'Réglisse', interet: 'Anti-inflammatoire, apaise la toux.', especes: 'cheval', precautions: 'Cures courtes. Pas chez le cheval cardiaque ou hypertendu.' },
+        { nom: 'Thym, eucalyptus', interet: 'Dégagent et assainissent les voies respiratoires.', especes: 'cheval', precautions: "Plutôt pour l'encombrement que pour la crise." },
+        { nom: 'Guimauve', interet: 'Adoucit les bronches irritées.', especes: 'cheval', precautions: '' },
+        { nom: 'Spiruline', interet: 'Tradition anti-allergique ; peu étudiée chez le cheval.', especes: 'cheval', precautions: '' }
+      ],
+      complements: [
+        { especes: 'cheval', nom: 'Oméga-3 (DHA, huile de poisson ou algues)', interet: "Dans une étude (Nogradi, 2015), 1,5 à 3 g de DHA par jour pendant 2 mois ont amélioré les chevaux asthmatiques, en plus d'un environnement sans poussière.", note: "L'huile de lin n'apporte pas de DHA." },
+        { especes: 'cheval', nom: 'ESC Laboratoire – Bronchomix', interet: 'Mélange de plantes pour les voies respiratoires.', note: "Lire la composition sur l'étiquette." },
+        { especes: 'cheval', nom: 'ESC Laboratoire – Equipulm sirop', interet: 'Thym, tussilage, guimauve, réglisse, propolis : toux, milieu poussiéreux.', note: 'Fabricant : 50 ml/j pendant 5 jours (550 kg).' }
+      ],
+      vigilance: [
+        "Respiration difficile au repos, narines dilatées, « ligne de pousse » (sillon sur le flanc) : vétérinaire (corticoïdes, bronchodilatateurs).",
+        "Sans changement d'environnement, aucun complément ne suffit : foin trempé ou passé à la vapeur, litière sans poussière (copeaux dépoussiérés), un maximum de temps au pré.",
+        "Ne pas pailler ni distribuer le foin quand le cheval est dans le box."
+      ]
+    },
+    {
+      id: 'parasites',
+      nom: 'Parasites intestinaux',
+      type: 'visceral',
+      icone: '🪱',
+      resume: "Vers intestinaux. Aucune plante n'a fait la preuve qu'elle remplace un vermifuge. Les plantes servent à accompagner : soutenir l'intestin et le foie autour de la vermifugation.",
+      plantes: [
+        { nom: 'Chardon-marie, artichaut', interet: 'Soutiennent le foie après un vermifuge chimique.', especes: 'chien, chat, cheval, bovin', precautions: 'Artichaut : pas en cas de calculs biliaires.' },
+        { nom: 'Graines de courge (chien)', interet: 'Usage traditionnel contre les vers ; efficacité non prouvée.', especes: 'chien', precautions: 'Ne remplace pas un vermifuge.' },
+        { nom: 'Thym', interet: 'Plante traditionnelle « vermifuge » et antiseptique digestive.', especes: 'chien, cheval', precautions: "Plante séchée. Jamais d'huile essentielle chez le chat." },
+        { nom: 'Ail', interet: "Usage traditionnel, mais TOXIQUE (anémie) pour le chien et le chat, et pour le cheval à forte dose ou en cure longue.", especes: '', precautions: 'À éviter : jamais chez le chien et le chat. Cheval : pas en cure longue.' },
+        { nom: 'Absinthe, tanaisie, fougère', interet: 'Anciennes plantes « vermifuges ».', especes: '', precautions: 'TOXIQUES pour le chien, le chat, le cheval et le bovin : à ne pas utiliser.' }
+      ],
+      complements: [
+        { nom: 'Probiotiques', interet: 'Reconstruire la flore après le vermifuge.', note: '' },
+        { especes: 'cheval', nom: 'ESC Laboratoire – Vermix', interet: 'Plantes déshydratées présentées pour la « protection contre les parasites ».', note: "C'est un complément, pas un vermifuge : à associer aux coproscopies." }
+      ],
+      vigilance: [
+        "Vermifuger raisonné : coproscopie (analyse de crottins / selles) avant, pour ne traiter que ce qui en a besoin et éviter les résistances.",
+        "Cheval : ramasser les crottins au pré, ne pas surcharger les parcelles, faire pâturer d'autres espèces (vaches, moutons) en alternance.",
+        "Chiot, chaton, poulain : programme de vermifugation avec le vétérinaire.",
+        "Vers visibles, ventre gonflé, amaigrissement, poil terne, diarrhée, coliques à répétition : vétérinaire."
+      ]
+    },
+
     /* ======================= AUTRES ======================= */
     {
       id: 'stress',
@@ -324,25 +468,72 @@ window.FICHES_CONSEILS = {
       vigilance: ['Changement brutal de comportement (agressivité, prostration) : chercher d\'abord une douleur.']
     },
     {
-      id: 'peau',
-      nom: 'Peau et pelage',
+      id: 'poil',
+      nom: 'Beauté du poil',
       type: 'autre',
       icone: '✨',
-      resume: 'Pelage terne, mue difficile, démangeaisons, dermite estivale. (Sabots : voir la fiche dédiée.)',
+      resume: "Poil terne, sec, cassant, pellicules. Le poil est le reflet de l'alimentation, du foie et des parasites.",
       plantes: [
-        { nom: 'Bardane', interet: 'Draine la peau, problèmes cutanés.', especes: 'chien, cheval', precautions: '' },
-        { nom: 'Ortie', interet: 'Reminéralisante, beauté du poil.', especes: 'chien, chat, cheval, bovin', precautions: '' },
-        { nom: 'Huile de lin / de cameline', interet: 'Oméga-3 végétaux, brillance du poil.', especes: 'chien, cheval', precautions: 'Chez le chien et le chat, l\'huile de poisson est mieux utilisée.' },
-        { nom: 'Gaillet gratteron, pissenlit', interet: 'Drainage de la peau : démangeaisons, allergies, dermite estivale.', especes: 'cheval, chien', precautions: '' }
+        { nom: 'Ortie', interet: 'Minéraux et silice : brillance et solidité du poil.', especes: 'chien, chat, cheval, bovin', precautions: 'Séchée.' },
+        { nom: 'Huile de lin / de cameline', interet: 'Oméga-3 végétaux : poil brillant, peau souple.', especes: 'chien, cheval', precautions: "Introduire progressivement. Chez le chien et le chat, l'huile de poisson est mieux utilisée." },
+        { nom: 'Spiruline', interet: 'Protéines, acides aminés soufrés et vitamines.', especes: 'chien, chat, cheval', precautions: '' },
+        { nom: 'Bardane', interet: 'Draine la peau.', especes: 'chien, cheval', precautions: '' }
       ],
       complements: [
-        { nom: 'Oméga-3 (huile de poisson)', interet: 'Peau, démangeaisons, inflammation cutanée.', note: '' },
-        { nom: 'Levure de bière, biotine, zinc', interet: 'Qualité du poil et de la peau.', note: '' },
-        { nom: 'ESC Laboratoire – Equidermix', interet: '9 plantes (bardane, gaillet, ortie, pissenlit…), une algue et de la levure de bière : démangeaisons, allergies, dermite estivale.', note: '' },
-        { nom: 'ESC Laboratoire – Dermaphyt+ (ex-Hippo Dermite)', interet: 'Plantes, algues et minéraux contre la dermite estivale.', note: '' },
-        { nom: 'ESC Laboratoire – Sarcomix', interet: 'Mélange de plantes présenté pour les verrues et sarcoïdes.', note: 'Sarcoïde : diagnostic et suivi vétérinaires.' }
+        { nom: 'Oméga-3 (huile de poisson)', interet: 'Peau souple, poil brillant.', note: '' },
+        { nom: 'Levure de bière', interet: 'Vitamines B, biotine : qualité du poil.', note: '' },
+        { nom: 'Biotine, zinc, cuivre', interet: 'Nécessaires à la fabrication du poil (kératine).', note: 'Cuivre : un poil qui « rouille » (noir qui roussit) peut signaler un manque.' }
       ],
-      vigilance: ['Plaies, perte de poils par plaques, démangeaisons intenses : parasites, allergie ou champignon, à faire voir au vétérinaire.']
+      vigilance: ["Poil terne malgré une bonne ration : vermifugation, dents (cheval), foie, maladie hormonale : à vérifier avec le vétérinaire."]
+    },
+    {
+      id: 'demangeaisons',
+      nom: 'Démangeaisons et dermite',
+      type: 'autre',
+      icone: '🐝',
+      resume: "Animal qui se gratte, se frotte, se mordille. Dermite estivale du cheval (allergie aux piqûres de culicoïdes), allergies du chien et du chat. On cherche d'abord la cause : parasites, allergie, alimentation.",
+      plantes: [
+        { nom: 'Gaillet gratteron, pissenlit, bardane', interet: 'Drainage de la peau : démangeaisons, allergies, dermite estivale.', especes: 'cheval, chien', precautions: '' },
+        { nom: 'Ortie', interet: 'Anti-allergique traditionnelle.', especes: 'chien, chat, cheval', precautions: 'Séchée.' },
+        { nom: 'Plantain', interet: 'Anti-allergique.', especes: 'chien, chat, cheval', precautions: '' },
+        { nom: 'Calendula (usage externe)', interet: 'Apaise et aide la peau abîmée à cicatriser.', especes: 'chien, chat, cheval', precautions: 'Usage externe, sur peau propre.' },
+        { nom: 'Aloe vera (gel, usage externe)', interet: 'Apaise les zones irritées.', especes: 'chien, cheval', precautions: "Usage externe. Ne pas laisser lécher (le latex d'aloe est toxique)." }
+      ],
+      complements: [
+        { nom: 'Oméga-3 (huile de poisson)', interet: "Diminuent l'inflammation de la peau : c'est le complément le mieux documenté contre les démangeaisons du chien.", note: 'Effet après 1 à 2 mois.' },
+        { nom: 'Levure de bière, zinc', interet: 'Soutien de la barrière de la peau.', note: '' },
+        { especes: 'cheval', nom: 'ESC Laboratoire – Equidermix', interet: '9 plantes (bardane, gaillet, ortie, pissenlit…), une algue et de la levure de bière : démangeaisons, allergies, dermite estivale.', note: '' },
+        { especes: 'cheval', nom: 'ESC Laboratoire – Dermaphyt+ (ex-Hippo Dermite)', interet: 'Plantes, algues et minéraux contre la dermite estivale.', note: '' },
+        { especes: 'cheval', nom: 'ESC Laboratoire – Galemix', interet: 'Présenté pour les irritations cutanées du cheval.', note: "Composition à lire sur l'étiquette." },
+        { especes: 'cheval', nom: 'ESC Laboratoire – Gaillet-gratteron (« Démangeaisons & allergies »)', interet: 'Plante seule.', note: '' }
+      ],
+      vigilance: [
+        "Chien et chat : traiter d'abord les puces (animal ET maison), même si on n'en voit pas.",
+        "Cheval à dermite : couverture anti-insectes, rentrer à l'aube et au crépuscule (heures des culicoïdes), éviter les prés humides.",
+        "Plaies, croûtes, perte de poils par plaques, démangeaisons très fortes : vétérinaire (gale, teigne, allergie)."
+      ]
+    },
+    {
+      id: 'mue',
+      nom: 'Mue',
+      type: 'autre',
+      icone: '🍂',
+      resume: "Au printemps et à l'automne, l'animal renouvelle tout son poil : c'est un gros travail pour l'organisme (protéines, minéraux, foie). On soutient la pousse et on draine.",
+      plantes: [
+        { nom: 'Ortie', interet: 'Reminéralisante, soutient la pousse du nouveau poil.', especes: 'chien, chat, cheval, bovin', precautions: 'Séchée.' },
+        { nom: 'Chardon-marie, artichaut, pissenlit', interet: 'Cure de drainage du foie au changement de saison.', especes: 'chien, cheval', precautions: 'Artichaut : pas en cas de calculs biliaires.' },
+        { nom: 'Spiruline', interet: 'Protéines et acides aminés soufrés pour fabriquer le poil.', especes: 'chien, chat, cheval', precautions: '' },
+        { nom: 'Huile de lin', interet: 'Oméga-3 : poil neuf brillant.', especes: 'chien, cheval', precautions: '' }
+      ],
+      complements: [
+        { nom: 'Levure de bière, biotine, zinc, cuivre', interet: 'Matériaux du poil.', note: '' },
+        { nom: 'MSM (soufre organique)', interet: 'Soufre pour la kératine.', note: '' },
+        { especes: 'chat', nom: 'Pâte au malt', interet: "Évite les boules de poils pendant la mue.", note: 'Avec un brossage quotidien.' }
+      ],
+      vigilance: [
+        "Cheval qui ne perd pas son poil d'hiver, poil long et bouclé, qui transpire beaucoup : penser au Cushing (voir la fiche), vétérinaire.",
+        "Chien ou chat qui perd ses poils par plaques ou hors saison : vétérinaire (hormones, peau)."
+      ]
     },
     {
       id: 'immunite',
@@ -364,6 +555,188 @@ window.FICHES_CONSEILS = {
         { especes: 'cheval, chien', nom: 'Huile de foie de morue', interet: 'Vitamines A et D, reprise d\'état.', note: 'Ne pas cumuler avec un autre apport de vitamines A et D.' }
       ],
       vigilance: ['Convalescence après opération : suivre d\'abord les consignes du vétérinaire.']
+    },
+    {
+      id: 'fatigue',
+      nom: 'Fatigue',
+      type: 'autre',
+      icone: '😴',
+      resume: "Animal moins tonique, qui se fatigue vite au travail ou en promenade, après une maladie, une période chargée ou au changement de saison.",
+      plantes: [
+        { nom: 'Spiruline', interet: 'Fer, protéines, vitamines B : tonique général.', especes: 'chien, chat, cheval', precautions: '' },
+        { nom: 'Éleuthérocoque (ginseng sibérien)', interet: "Plante « adaptogène » : aide à mieux supporter l'effort et le stress.", especes: 'chien, cheval', precautions: "Cures de 3 semaines maximum. Cheval de compétition : vérifier le règlement antidopage." },
+        { nom: 'Ortie', interet: 'Reminéralisante, riche en fer.', especes: 'chien, chat, cheval, bovin', precautions: 'Séchée.' },
+        { nom: 'Églantier (cynorrhodon)', interet: 'Riche en vitamine C.', especes: 'chien, cheval', precautions: '' }
+      ],
+      complements: [
+        { nom: 'Vitamines B, levure de bière', interet: "Production d'énergie par le muscle.", note: '' },
+        { nom: 'Magnésium', interet: 'Fatigue nerveuse et musculaire.', note: '' },
+        { especes: 'chien, chat, cheval, bovin', nom: 'Vitamine E + sélénium', interet: 'Antioxydants du muscle.', note: 'Ne pas cumuler plusieurs produits au sélénium.' },
+        { especes: 'cheval', nom: 'ESC Laboratoire – Récupération & fatigue', interet: 'Liquide pour le cheval fatigué ou après un effort intense.', note: '' },
+        { especes: 'cheval', nom: 'ESC Laboratoire – Redpulse Booster', interet: "Présenté pour l'énergie avant l'effort.", note: "Lire la composition et le délai avant compétition." }
+      ],
+      vigilance: [
+        "Une fatigue qui dure plus de 2 à 3 semaines n'est pas « normale » : prise de sang chez le vétérinaire (anémie, infection, maladie de Lyme, piroplasmose…).",
+        'Chez le cheval, une baisse de forme cache souvent une douleur (dos, pieds) ou des ulcères.'
+      ]
+    },
+    {
+      id: 'etat',
+      nom: "Manque d'état",
+      type: 'autre',
+      icone: '⚖️',
+      resume: "Animal trop maigre, qui n'arrive pas à prendre du poids, côtes visibles. Avant les compléments : vérifier dents, parasites, ration et ulcères.",
+      plantes: [
+        { nom: 'Fenugrec', interet: "Plante de référence pour l'appétit et la prise d'état.", especes: 'chien, cheval, bovin', precautions: 'Pas chez la jument gestante.' },
+        { nom: 'Luzerne', interet: 'Énergie et protéines de qualité.', especes: 'cheval, bovin', precautions: 'Riche en calcium.' },
+        { nom: 'Huile (lin, colza, cameline)', interet: "Énergie concentrée sans sucre ni amidon.", especes: 'chien, cheval', precautions: 'Augmenter très progressivement sur 2 à 3 semaines.' },
+        { nom: 'Spiruline', interet: 'Protéines et micronutriments.', especes: 'chien, chat, cheval', precautions: '' }
+      ],
+      complements: [
+        { nom: 'Levure de bière', interet: 'Appétit et vitamines B.', note: '' },
+        { especes: 'cheval, chien, bovin', nom: 'Levure vivante', interet: 'Meilleure digestion des fibres : le cheval tire plus de son foin.', note: '' },
+        { especes: 'cheval, chien', nom: 'Huile de foie de morue', interet: "Énergie et vitamines A et D pour la reprise d'état.", note: 'Ne pas cumuler avec un autre apport de vitamines A et D.' },
+        { especes: 'cheval', nom: 'ESC Laboratoire – Equicomplément (CMV)', interet: 'Minéraux et vitamines quand la ration est pauvre.', note: '' }
+      ],
+      vigilance: [
+        'Cheval : contrôle des dents (dentiste équin) et coproscopie avant tout.',
+        'Amaigrissement malgré un bon appétit, ou perte de poids rapide : vétérinaire (parasites, ulcères, maladie chronique, Cushing chez le vieux cheval).',
+        'Chat qui maigrit : souvent reins, thyroïde ou diabète, vétérinaire.'
+      ]
+    },
+    {
+      id: 'senior',
+      nom: 'Senior',
+      type: 'autre',
+      icone: '👴',
+      resume: "Animal âgé (cheval de plus de 18-20 ans, chien de plus de 8 ans, chat de plus de 10 ans) : articulations, digestion, dents, défenses et état général à soutenir.",
+      plantes: [
+        { nom: 'Harpagophytum, cassis', interet: 'Confort articulaire (voir la fiche Arthrose).', especes: 'chien, cheval', precautions: 'Harpagophytum : pas avec un AINS, pas si ulcère.' },
+        { nom: 'Chardon-marie', interet: 'Soutien du foie, qui élimine moins bien avec l\'âge.', especes: 'chien, chat, cheval', precautions: '' },
+        { nom: 'Ginkgo', interet: 'Circulation et oxygénation du cerveau (vieux chien un peu « perdu »).', especes: 'chien, cheval', precautions: 'Pas avec un anticoagulant, ni avant une chirurgie.' },
+        { nom: 'Ortie, spiruline', interet: 'Minéraux, protéines, vitamines.', especes: 'chien, chat, cheval', precautions: '' }
+      ],
+      complements: [
+        { nom: 'Oméga-3 (huile de poisson)', interet: 'Articulations, cerveau, peau, reins.', note: '' },
+        { nom: 'Glucosamine, chondroïtine', interet: 'Cartilage (voir la fiche Arthrose).', note: '' },
+        { nom: 'Antioxydants (vitamine E, vitamine C)', interet: 'Ralentissent le vieillissement des cellules.', note: '' },
+        { especes: 'chien, chat, cheval, bovin', nom: 'Probiotiques', interet: 'Digestion moins efficace avec l\'âge.', note: '' },
+        { especes: 'cheval', nom: 'ESC Laboratoire – Oldmix', interet: '« Vitalité et bien-être » du cheval âgé.', note: "Composition à lire sur l'étiquette." }
+      ],
+      vigilance: [
+        "Vieux cheval : dents tous les ans, aliment « senior » en mash si les dents s'usent, et dépistage du Cushing (voir la fiche).",
+        'Vieux chat : bilan sanguin annuel (reins, thyroïde), il boit peu : alimentation humide.',
+        'Vieux chien : bilan annuel ; une raideur au lever est souvent de l\'arthrose, pas « juste l\'âge ».'
+      ]
+    },
+    {
+      id: 'croissance',
+      nom: 'Croissance',
+      type: 'autre',
+      icone: '🌱',
+      resume: "Poulain, chiot, chaton, veau. Les os et les articulations se construisent : l'équilibre compte plus que la quantité. Trop d'énergie ou de calcium fait autant de dégâts que pas assez.",
+      plantes: [
+        { nom: 'Ortie', interet: 'Minéraux naturels en douceur.', especes: 'chien, cheval, bovin', precautions: 'Petites doses chez le jeune.' }
+      ],
+      complements: [
+        { especes: 'cheval, bovin', nom: 'CMV « croissance » (calcium, phosphore, cuivre, zinc)', interet: 'Équilibre minéral pour des os et des articulations solides.', note: 'Adapté à la ration de base (foin, herbe).' },
+        { especes: 'chien, chat', nom: 'Aliment « croissance » adapté à la taille', interet: "Chiot de grande race : croquettes « grande race croissance », qui limitent l'énergie et le calcium.", note: "JAMAIS de calcium en plus d'une croquette complète : risque de problèmes d'os et d'articulations." },
+        { especes: 'cheval', nom: 'ESC Laboratoire – Galactomix', interet: "Pour la jument qui allaite (lait du poulain).", note: '' }
+      ],
+      vigilance: [
+        "Poulain : trop de céréales et de protéines = croissance trop rapide et ostéochondrose. Suivi des aplombs par le maréchal dès les premiers mois.",
+        "Jeune qui boite, articulation gonflée (« molette » chez le poulain), aplombs qui dévient : vétérinaire rapidement, c'est rattrapable seulement pendant la croissance.",
+        'Pas de travail forcé ni de longues séances de sport avant la fin de la croissance.'
+      ]
+    },
+    {
+      id: 'jument',
+      nom: 'Jument ovarienne / troubles hormonaux',
+      type: 'autre',
+      especes: ['cheval'],
+      icone: '♀️',
+      resume: "Jument « chaudière » : chaleurs marquées, irritable, couineuse, sensible au sanglage ou au flanc, comportement qui change avec les cycles.",
+      plantes: [
+        { nom: 'Gattilier (Vitex agnus-castus)', interet: "Plante de référence pour équilibrer le cycle et apaiser le comportement en chaleurs.", especes: 'cheval', precautions: "Pas chez la jument gestante ou allaitante. Pas avec le pergolide (traitement du Cushing). Cures de plusieurs semaines. Vérifier le règlement en compétition." },
+        { nom: 'Mélisse', interet: 'Apaisante, calme les spasmes (douleurs liées au cycle).', especes: 'cheval', precautions: '' },
+        { nom: 'Camomille', interet: 'Apaisante et anti-spasmodique.', especes: 'cheval', precautions: '' },
+        { nom: 'Framboisier (feuilles)', interet: "Plante traditionnelle de l'utérus.", especes: 'cheval', precautions: 'Pas chez la jument gestante sans avis vétérinaire.' }
+      ],
+      complements: [
+        { nom: 'Magnésium', interet: 'Jument tendue, nerveuse.', note: '' },
+        { especes: 'cheval', nom: 'ESC Laboratoire – Gattilier « Ovaire et hormones jument »', interet: 'Gattilier en plante seule.', note: 'Mêmes précautions que le gattilier.' }
+      ],
+      vigilance: [
+        "Comportement d'étalon, agressivité permanente, chaleurs qui ne s'arrêtent pas : échographie chez le vétérinaire (tumeur de l'ovaire possible).",
+        "Avant de mettre ça sur le compte des hormones : vérifier dos, selle, ulcères gastriques, qui donnent les mêmes signes (sensibilité au sanglage, irritabilité).",
+        "Souvent bien soulagée en ostéopathie : bassin, sacrum, zone lombaire."
+      ]
+    },
+    {
+      id: 'cushing',
+      nom: 'Cushing et syndrome métabolique (SME)',
+      type: 'autre',
+      especes: ['cheval'],
+      icone: '⚠️',
+      resume: "Cushing (PPID) : vieux cheval à poil long et bouclé, qui mue mal, transpire, fond du dos. SME : cheval « facile », gras, avec des dépôts de graisse (encolure, base de la queue). Les deux exposent à la FOURBURE.",
+      plantes: [
+        { nom: 'Gattilier', interet: "Très utilisé dans les produits « Cushing ». Les études ne montrent pas d'effet sur les hormones (ACTH), seulement parfois sur le confort (poil, sueur).", especes: 'cheval', precautions: "Ne remplace pas le pergolide, et peut le gêner : pas en même temps sans avis vétérinaire." },
+        { nom: 'Cannelle', interet: "Usage traditionnel pour la sensibilité à l'insuline ; peu de preuves chez le cheval.", especes: 'cheval', precautions: 'Petites doses.' },
+        { nom: 'Chardon-marie', interet: 'Soutien du foie, souvent surchargé chez le cheval gras.', especes: 'cheval', precautions: '' }
+      ],
+      complements: [
+        { nom: 'Magnésium et chrome', interet: "Cités pour la sensibilité à l'insuline ; preuves faibles.", note: "Ne pas en attendre un effet sur le poids." },
+        { nom: 'Antioxydants (vitamine E)', interet: "Le cheval Cushing a souvent un statut antioxydant bas.", note: '' },
+        { especes: 'cheval', nom: 'ESC Laboratoire – Glucomix', interet: 'Algue, chardon-marie, cynorrhodon, fenugrec, pissenlit, bardane, myrtille, spiruline : cheval en surpoids ou à métabolisme difficile.', note: 'En plus du régime, jamais à la place.' },
+        { especes: 'cheval', nom: 'CMV « sans céréales »', interet: "Apporter les minéraux sans sucre ni amidon.", note: '' }
+      ],
+      vigilance: [
+        "Cheval qui se campe, a chaud aux pieds, pouls fort au paturon : FOURBURE, URGENCE vétérinaire.",
+        "Diagnostic par prise de sang (ACTH pour le Cushing, insuline pour le SME). Le traitement du Cushing est un médicament (pergolide) prescrit par le vétérinaire.",
+        "La base du SME : ration pauvre en sucres et amidon (foin trempé, pas de céréales, pas de mélasse), accès limité à l'herbe riche (printemps, automne, matin de gel), et du travail tous les jours.",
+        'Tondre le cheval Cushing en été pour éviter qu\'il ait trop chaud.'
+      ]
+    },
+    {
+      id: 'yeux',
+      nom: 'Yeux',
+      type: 'autre',
+      icone: '👁️',
+      resume: "Yeux qui coulent, irrités par le vent, la poussière ou les mouches, petites conjonctivites. Les plantes servent à nettoyer et à soutenir ; un œil douloureux est toujours une urgence.",
+      plantes: [
+        { nom: 'Sérum physiologique', interet: "Le seul liquide à mettre dans un œil pour le rincer (dosettes stériles).", especes: 'chien, chat, cheval, bovin', precautions: 'Une dosette par œil, ne pas toucher l\'œil avec l\'embout.' },
+        { nom: 'Euphraise, bleuet, camomille (compresses)', interet: "Usage traditionnel pour nettoyer le TOUR des yeux irrités.", especes: 'chien, chat, cheval', precautions: "Autour de l'œil seulement, infusion fraîche et filtrée, jamais dans un œil blessé." },
+        { nom: 'Myrtille', interet: "Antioxydants (anthocyanes) pour la rétine.", especes: 'chien, cheval', precautions: '' }
+      ],
+      complements: [
+        { nom: 'Lutéine, oméga-3, vitamine E', interet: "Antioxydants de l'œil, intéressants chez l'animal âgé.", note: '' }
+      ],
+      vigilance: [
+        "Œil fermé, qui pleure beaucoup, rouge, douloureux, voile blanc ou bleu : URGENCE vétérinaire (ulcère de la cornée, uvéite). Rien dans l'œil avant.",
+        "Cheval qui refait des crises d'œil (uvéite récurrente, « fluxion périodique ») : suivi vétérinaire, risque de cécité.",
+        "Mouches au pré : masque anti-mouches pour le cheval."
+      ]
+    },
+    {
+      id: 'verrues',
+      nom: 'Verrues et sarcoïdes',
+      type: 'autre',
+      icone: '🔘',
+      resume: "Verrues (papillomes) du jeune cheval autour du nez et de la bouche, ou du jeune chien dans la gueule : elles partent seules en 1 à 3 mois. Les sarcoïdes du cheval sont différentes : ce sont des tumeurs de la peau, qu'il ne faut jamais irriter.",
+      plantes: [
+        { nom: 'Échinacée', interet: 'Soutien des défenses, qui font disparaître les papillomes.', especes: 'chien, cheval', precautions: 'Cures courtes. Pas en cas de maladie auto-immune.' },
+        { nom: 'Thuya', interet: 'Plante traditionnelle des verrues.', especes: '', precautions: 'Plante TOXIQUE pour le chien, le chat, le cheval et le bovin : seulement en homéopathie ou dans un produit formulé.' },
+        { nom: 'Chélidoine (usage externe)', interet: 'Usage traditionnel sur les verrues.', especes: '', precautions: "TOXIQUE pour le chien, le chat et le cheval par voie orale. Jamais sur une sarcoïde. À éviter là où l'animal se lèche." }
+      ],
+      complements: [
+        { nom: 'Zinc, levure de bière', interet: 'Soutien de la peau et des défenses.', note: '' },
+        { especes: 'cheval', nom: 'ESC Laboratoire – Sarcomix', interet: 'Mélange de plantes présenté pour les verrues et sarcoïdes.', note: 'Sarcoïde : diagnostic et suivi vétérinaires obligatoires.' }
+      ],
+      vigilance: [
+        "Sarcoïde : NE JAMAIS gratter, couper, brûler ni mettre de produit irritant, elle peut grossir et se multiplier. Avis vétérinaire.",
+        "Grosseur qui grandit, saigne, ou s'ulcère : vétérinaire.",
+        "Ostéopathie : ne pas manipuler directement une sarcoïde."
+      ]
     }
   ]
 };

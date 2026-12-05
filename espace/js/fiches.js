@@ -10,7 +10,7 @@
   const ESPECES = [['chien', 'Chien', '🐕'], ['chat', 'Chat', '🐈'], ['cheval', 'Cheval', '🐴'], ['bovin', 'Vache', '🐄']];
   const NOM = { chien: 'le chien', chat: 'le chat', cheval: 'le cheval', bovin: 'la vache' };
   // Mots qui désignent chaque animal dans les textes de conseils.
-  const MOTS = { chien: /\bchien/, chat: /\bchat/, cheval: /\b(cheval|chevaux|jument|poulain)/, bovin: /\b(bovin|vache|veau)/ };
+  const MOTS = { chien: /\b(chien|chiot)/, chat: /\bchat/, cheval: /\b(cheval|chevaux|jument|poulain)/, bovin: /\b(bovin|vache|veau)/ };
   const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const court = s => String(s).replace(/\s*\(.*?\)\s*/g, ' ').trim();
@@ -73,6 +73,8 @@
     ouverte = null;
     const q = norm(recherche.trim());
     const items = data.troubles.filter(t => (filtre === 'tous' || t.type === filtre) && troublePour(t, animal) && (!q || texteFiche(t).includes(q)));
+    const ordre = { locomoteur: 0, visceral: 1, autre: 2 };
+    items.sort((x, y) => ordre[x.type] - ordre[y.type] || x.nom.localeCompare(y.nom, 'fr'));
     root.innerHTML = `
       ${choixAnimal()}
       <div class="fc-bar">
