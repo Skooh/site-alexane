@@ -4,7 +4,8 @@
 //
 // Pour ajouter un produit : copier une ligne { nom: ..., interet: ..., especes: ..., precautions: ... }
 // dans la bonne fiche. Espèces : 'chien', 'chat', 'cheval', 'bovin', 'nac'.
-// Un complément réservé à certains animaux : ajouter especes: 'cheval' (ou 'chien, chat'…). Sans especes = tous.
+// Un complément réservé à certains animaux : ajouter especes: 'cheval' (ou 'chien, chat'…).
+// Sans especes = chien, chat et cheval. Pour la vache, il faut toujours écrire « bovin ».
 window.FICHES_CONSEILS = {
   // Règles qui valent pour toutes les fiches, rappelées en bas de chacune.
   regles: [
@@ -14,6 +15,7 @@ window.FICHES_CONSEILS = {
     "Un animal sous traitement (anti-inflammatoires, anticoagulants, sédatifs, cortisone…) : vérifier les interactions avec le vétérinaire avant d'ajouter une plante.",
     "Gestation, lactation, très jeune animal : la plupart des plantes n'ont pas été évaluées. Avis vétérinaire avant.",
     "Produits ESC Laboratoire : formulés pour le cheval. Ne pas les donner à un chien ou un chat sans avis vétérinaire. Compositions et doses relevées chez les revendeurs : toujours vérifier l'étiquette.",
+    "Vache (animal de rente) : uniquement des produits autorisés pour les animaux qui donnent du lait ou de la viande. Respecter les délais d'attente (lait, viande) et noter tout ce qui est donné dans le registre d'élevage. Huiles essentielles : seulement sur avis vétérinaire.",
     "Toujours commencer par une dose faible, une seule nouveauté à la fois, et observer 1 à 2 semaines."
   ],
 
@@ -30,10 +32,10 @@ window.FICHES_CONSEILS = {
         { nom: 'Curcuma', interet: 'Anti-inflammatoire et antioxydant. Souvent associé à l\'harpagophytum.', especes: 'chien, chat, cheval', precautions: "Mieux absorbé avec un peu de poivre noir et un corps gras. Prudence si anticoagulants ou calculs biliaires." },
         { nom: 'Cassis (feuilles)', interet: "Anti-inflammatoire doux (« effet cortisone-like »), bien toléré au long cours.", especes: 'chien, chat, cheval', precautions: 'Bien toléré. Utiliser des extraits de feuilles, pas le fruit.' },
         { nom: 'Reine des prés', interet: 'Anti-inflammatoire et antalgique (dérivés salicylés naturels).', especes: 'chien, cheval', precautions: "INTERDITE chez le chat (salicylés). Pas avec un AINS. Positive au contrôle antidopage." },
-        { nom: 'Ortie', interet: 'Reminéralisante, aide à éliminer les déchets inflammatoires.', especes: 'chien, chat, cheval', precautions: 'Plante séchée uniquement (fraîche, elle pique).' },
+        { nom: 'Ortie', interet: 'Reminéralisante, aide à éliminer les déchets inflammatoires.', especes: 'chien, chat, cheval, bovin', precautions: 'Plante séchée uniquement (fraîche, elle pique).' },
         { nom: 'Bambou (silice) / prêle', interet: 'Silice pour le tissu conjonctif et le cartilage.', especes: 'chien, chat, cheval', precautions: "Prêle sauvage dans le fourrage : toxique pour les chevaux. Préférer le bambou ou un produit formulé." },
         { nom: 'Boswellia (encens)', interet: 'Résine anti-inflammatoire, souvent associée au curcuma dans les formules articulaires.', especes: 'chien, cheval', precautions: 'Peu de recul chez le chat.' },
-        { nom: 'Lithothamne (algue calcaire)', interet: "Calcium et magnésium d'origine marine, base minérale de nombreuses formules.", especes: 'chien, cheval', precautions: "Attention au cumul de calcium si la ration en apporte déjà." }
+        { nom: 'Lithothamne (algue calcaire)', interet: "Calcium et magnésium d'origine marine, base minérale de nombreuses formules.", especes: 'chien, cheval, bovin', precautions: "Attention au cumul de calcium si la ration en apporte déjà." }
       ],
       complements: [
         { nom: 'Joint Max Plus', interet: 'Complément articulaire pour l\'arthrose des carnivores (chien, chat).', note: 'Produit utilisé par Alexane. Vérifier la composition et la dose sur l\'étiquette.' },
@@ -57,7 +59,7 @@ window.FICHES_CONSEILS = {
       resume: 'Tendinites, desmites, entorses. Phase aiguë : froid et repos. Ensuite on soutient la cicatrisation et la qualité du tissu.',
       plantes: [
         { nom: 'Argile verte (cataplasme)', interet: 'Usage externe : décongestionne et rafraîchit la zone.', especes: 'tous', precautions: "Cataplasme épais, à humidifier, retiré avant qu'il ne sèche complètement. Pas sur une plaie ouverte." },
-        { nom: 'Arnica (usage externe ou homéopathie)', interet: 'Coups, hématomes, contusions.', especes: 'chien, cheval', precautions: 'Usage externe uniquement, jamais sur une plaie. Ne pas laisser lécher (toxique par voie orale).' },
+        { nom: 'Arnica (usage externe ou homéopathie)', interet: 'Coups, hématomes, contusions.', especes: 'chien, cheval, bovin', precautions: 'Usage externe uniquement, jamais sur une plaie. Ne pas laisser lécher (toxique par voie orale).' },
         { nom: 'Consoude (usage externe)', interet: '« Réparatrice » des tissus, en pommade ou cataplasme.', especes: 'cheval, chien', precautions: 'Jamais par voie orale (toxique pour le foie). Pas sur une plaie ouverte.' },
         { nom: 'Bambou (silice) / prêle', interet: 'Silice pour la qualité du collagène et du tendon.', especes: 'chien, cheval', precautions: 'Pas de prêle sauvage en fourrage pour le cheval.' },
         { nom: 'Harpagophytum / curcuma', interet: 'Inflammation chronique du tendon.', especes: 'chien, cheval', precautions: 'Voir la fiche Arthrose (AINS, antidopage, ulcères).' },
@@ -88,7 +90,7 @@ window.FICHES_CONSEILS = {
       ],
       complements: [
         { nom: 'Magnésium', interet: 'Détente musculaire, animaux nerveux et contractés.', note: '' },
-        { nom: 'Vitamine E + sélénium', interet: "Protègent le muscle de l'effort (antioxydants).", note: 'Sélénium : ne pas cumuler plusieurs produits qui en contiennent (toxique à forte dose).' },
+        { especes: 'chien, chat, cheval, bovin', nom: 'Vitamine E + sélénium', interet: "Protègent le muscle de l'effort (antioxydants).", note: 'Sélénium : ne pas cumuler plusieurs produits qui en contiennent (toxique à forte dose).' },
         { nom: 'Spiruline', interet: 'Protéines et micronutriments, récupération et reprise.', note: '' },
         { especes: 'cheval', nom: 'Sel d\'Epsom (sulfate de magnésium) / chlorure de magnésium', interet: 'Décontraction et récupération musculaire.', note: 'ESC Laboratoire en propose en plante seule / minéral seul. Le sel d\'Epsom est laxatif à forte dose.' },
         { nom: 'ESC Laboratoire – Récupération & fatigue (liquide)', interet: 'Après un effort intense ou une compétition.', note: '' },
@@ -144,23 +146,23 @@ window.FICHES_CONSEILS = {
       plantes: [
         { nom: 'Curcuma', interet: 'Anti-inflammatoire digestif.', especes: 'chien, chat, cheval', precautions: 'Prudence si anticoagulants ou calculs biliaires.' },
         { nom: 'Gingembre', interet: 'Nausées, digestion lente, ballonnements.', especes: 'chien, cheval', precautions: 'Petites doses. Prudence en gestation ou avec des anticoagulants.' },
-        { nom: 'Ortie', interet: 'Reminéralisante, soutient la digestion et le transit.', especes: 'chien, chat, cheval', precautions: 'Séchée.' },
+        { nom: 'Ortie', interet: 'Reminéralisante, soutient la digestion et le transit.', especes: 'chien, chat, cheval, bovin', precautions: 'Séchée.' },
         { nom: 'Fenouil', interet: 'Ballonnements, gaz, spasmes digestifs.', especes: 'chien, chat, cheval', precautions: 'Petites doses chez le chat.' },
         { nom: 'Camomille matricaire', interet: 'Spasmes digestifs, apaisante (utile quand le stress touche le ventre).', especes: 'chien, chat, cheval', precautions: 'En tisane ou plante séchée. Allergie possible aux Astéracées.' },
-        { nom: 'Chicorée (racine) et fenugrec', interet: "Chicorée : prébiotique (inuline) qui nourrit la flore. Fenugrec : appétit, digestion, reprise d'état.", especes: 'cheval, chien', precautions: 'Fenugrec : pas chez la jument gestante.' },
+        { nom: 'Chicorée (racine) et fenugrec', interet: "Chicorée : prébiotique (inuline) qui nourrit la flore. Fenugrec : appétit, digestion, reprise d'état.", especes: 'cheval, chien, bovin', precautions: 'Fenugrec : pas chez la jument gestante.' },
         { nom: 'Guimauve (racine)', interet: 'Mucilages adoucissants pour un intestin irrité.', especes: 'chien, chat, cheval', precautions: 'À distance des médicaments.' },
-        { nom: 'Argile verte (voie orale) / psyllium', interet: "Argile : pansement digestif (diarrhée). Psyllium : régule le transit, utile aussi contre l'ingestion de sable chez le cheval.", especes: 'chien, chat, cheval', precautions: "Argile à distance des médicaments (elle les fixe). Psyllium avec beaucoup d'eau." }
+        { nom: 'Argile verte (voie orale) / psyllium', interet: "Argile : pansement digestif (diarrhée). Psyllium : régule le transit, utile aussi contre l'ingestion de sable chez le cheval.", especes: 'chien, chat, cheval, bovin', precautions: "Argile à distance des médicaments (elle les fixe). Psyllium avec beaucoup d'eau." }
       ],
       complements: [
-        { nom: 'Probiotiques (ferments lactiques, levures vivantes)', interet: 'Rééquilibrent la flore, notamment après antibiotiques.', note: 'Choisir une formule propre à l\'espèce.' },
+        { especes: 'chien, chat, cheval, bovin', nom: 'Probiotiques (ferments lactiques, levures vivantes)', interet: 'Rééquilibrent la flore, notamment après antibiotiques.', note: 'Choisir une formule propre à l\'espèce.' },
         { nom: 'Prébiotiques (FOS, MOS, pulpe de betterave)', interet: 'Nourrissent la bonne flore.', note: '' },
-        { especes: 'cheval, chien', nom: 'Levure active (levure vivante, Saccharomyces cerevisiae)', interet: "Probiotique : aide le gros intestin du cheval à digérer les fibres, stabilise la flore (changement de ration, céréales, stress, après antibiotiques).", note: "À ne pas confondre avec la levure de bière, qui est inactivée (pas probiotique). Vérifier la souche et le nombre d'UFC sur l'étiquette." },
+        { especes: 'cheval, chien, bovin', nom: 'Levure active (levure vivante, Saccharomyces cerevisiae)', interet: "Probiotique : aide le gros intestin du cheval à digérer les fibres, stabilise la flore (changement de ration, céréales, stress, après antibiotiques).", note: "À ne pas confondre avec la levure de bière, qui est inactivée (pas probiotique). Vérifier la souche et le nombre d'UFC sur l'étiquette." },
         { nom: 'ESC Laboratoire – Levure active', interet: 'Levure vivante Saccharomyces cerevisiae CNCM I-4407 pour la digestion des fibres.', note: 'Fabricant : environ 25 g/j dans la ration du soir (cheval de 500 kg).' },
         { nom: 'ESC Laboratoire – Florepulse', interet: 'Probiotiques (levures), prébiotiques (chicorée) et plantes (fenugrec, guimauve, lin) pour la flore du cheval de sport.', note: '' },
         { nom: 'ESC Laboratoire – Gastromix', interet: 'Argile, camomille, chicorée, fenugrec : transit régulier, ballonnements, petits inconforts digestifs.', note: '' },
         { nom: 'Levure de bière', interet: 'Vitamines B, soutien de la flore et du pelage.', note: '' }
       ],
-      vigilance: ["Cheval : toute colique (se roule, regarde ses flancs, ne mange plus) est une URGENCE vétérinaire, pas un trouble à traiter par les plantes.", 'Diarrhée avec sang, vomissements répétés, animal abattu ou qui ne boit plus : vétérinaire le jour même.', 'Changements d\'alimentation toujours progressifs (1 à 2 semaines).']
+      vigilance: ["Cheval : toute colique (se roule, regarde ses flancs, ne mange plus) est une URGENCE vétérinaire, pas un trouble à traiter par les plantes.", 'Diarrhée avec sang, vomissements répétés, animal abattu ou qui ne boit plus : vétérinaire le jour même.', 'Vache : flanc gauche gonflé (météorisation), vache qui ne rumine plus, veau qui a la diarrhée et ne tète plus : vétérinaire rapidement.', 'Changements d\'alimentation toujours progressifs (1 à 2 semaines).']
     },
     {
       id: 'estomac',
@@ -191,11 +193,11 @@ window.FICHES_CONSEILS = {
       icone: '🍃',
       resume: 'Après un traitement lourd (vermifuges, antibiotiques, anesthésie), changement de saison, pelage terne, digestion des graisses difficile.',
       plantes: [
-        { nom: 'Chardon-marie', interet: 'Protège et aide à régénérer le foie.', especes: 'chien, chat, cheval', precautions: 'Très bien toléré.' },
+        { nom: 'Chardon-marie', interet: 'Protège et aide à régénérer le foie.', especes: 'chien, chat, cheval, bovin', precautions: 'Très bien toléré.' },
         { nom: 'Desmodium', interet: 'Protecteur hépatique.', especes: 'chien, chat, cheval', precautions: '' },
-        { nom: 'Artichaut (feuilles)', interet: 'Stimule la production de bile, digestion des graisses.', especes: 'chien, cheval', precautions: 'Pas en cas de calculs ou d\'obstruction des voies biliaires.' },
-        { nom: 'Radis noir', interet: 'Drainage hépatobiliaire.', especes: 'chien, cheval', precautions: 'Mêmes précautions que l\'artichaut. Cure courte.' },
-        { nom: 'Pissenlit', interet: 'Draine foie et reins.', especes: 'chien, chat, cheval', precautions: 'Diurétique : eau à volonté.' },
+        { nom: 'Artichaut (feuilles)', interet: 'Stimule la production de bile, digestion des graisses.', especes: 'chien, cheval, bovin', precautions: 'Pas en cas de calculs ou d\'obstruction des voies biliaires.' },
+        { nom: 'Radis noir', interet: 'Drainage hépatobiliaire.', especes: 'chien, cheval, bovin', precautions: 'Mêmes précautions que l\'artichaut. Cure courte.' },
+        { nom: 'Pissenlit', interet: 'Draine foie et reins.', especes: 'chien, chat, cheval, bovin', precautions: 'Diurétique : eau à volonté.' },
         { nom: 'Chrysantellum americanum', interet: 'Protecteur hépatique et circulatoire, présent dans les mélanges détox.', especes: 'cheval', precautions: '' },
         { nom: 'Romarin (macérat de bourgeon)', interet: 'Protection du foie, détox.', especes: 'chien, cheval', precautions: 'Le macérat contient de l\'alcool : petites doses, pas chez le chat.' }
       ],
@@ -231,9 +233,9 @@ window.FICHES_CONSEILS = {
       icone: '🌬️',
       resume: 'Toux chronique du cheval (poussière, foin), petits rhumes, encombrement.',
       plantes: [
-        { nom: 'Thym', interet: 'Antiseptique et expectorant.', especes: 'chien, cheval', precautions: 'Plante séchée. Chat : pas d\'huile essentielle.' },
+        { nom: 'Thym', interet: 'Antiseptique et expectorant.', especes: 'chien, cheval, bovin', precautions: 'Plante séchée. Chat : pas d\'huile essentielle.' },
         { nom: 'Plantain', interet: 'Adoucit les voies respiratoires irritées.', especes: 'chien, chat, cheval', precautions: '' },
-        { nom: 'Eucalyptus (feuilles)', interet: 'Dégage les voies respiratoires.', especes: 'cheval', precautions: 'Toxique pour le chien et le chat par voie orale. Huile essentielle interdite chez le chat.' },
+        { nom: 'Eucalyptus (feuilles)', interet: 'Dégage les voies respiratoires.', especes: 'cheval, bovin', precautions: 'Toxique pour le chien et le chat par voie orale. Huile essentielle interdite chez le chat.' },
         { nom: 'Réglisse', interet: 'Adoucissante pour la toux.', especes: 'cheval', precautions: 'Voir la fiche Estomac (cures courtes).' },
         { nom: 'Échinacée', interet: 'Soutient les défenses en début d\'infection.', especes: 'chien, chat, cheval', precautions: 'Cures courtes. Pas chez l\'animal atteint de maladie auto-immune.' },
         { nom: 'Guimauve', interet: 'Adoucit la gorge et les bronches irritées.', especes: 'chien, chat, cheval', precautions: '' },
@@ -246,6 +248,56 @@ window.FICHES_CONSEILS = {
         { nom: 'ESC Laboratoire – Thym, Eucalyptus, Plantain, Guimauve, Desmodium en plante seule', interet: 'Coup de froid, environnement poussiéreux.', note: '' }
       ],
       vigilance: ['Fièvre, jetage épais, respiration rapide au repos : vétérinaire.', 'Cheval : foin trempé ou dépoussiéré, litière sans poussière, vie au pré.']
+    },
+
+    {
+      id: 'onglons',
+      nom: 'Onglons et boiteries (vache)',
+      type: 'locomoteur',
+      especes: ['bovin'],
+      icone: '🐄',
+      resume: "Vache qui boite, se couche beaucoup, marche sur des œufs : maladie de la ligne blanche, ulcère de sole, dermatite. La corne de l'onglon se renouvelle lentement : les cures se comptent en mois.",
+      plantes: [
+        { nom: 'Argile verte (cataplasme)', interet: "Usage externe : décongestionne un pied échauffé ou un membre contusionné.", especes: 'bovin, cheval', precautions: 'Pas sur une plaie ouverte ni sur une dermatite à vif.' },
+        { nom: 'Ortie', interet: 'Reminéralisante, soutient la qualité de la corne.', especes: 'bovin', precautions: 'Séchée (fraîche, elle pique et est refusée).' },
+        { nom: 'Arnica (usage externe)', interet: 'Coups et contusions après une glissade ou un vêlage difficile.', especes: 'bovin', precautions: 'Usage externe uniquement, jamais sur une plaie. Respecter les règles des animaux de rente.' }
+      ],
+      complements: [
+        { especes: 'bovin', nom: 'Biotine', interet: "Le complément onglons le mieux étudié chez la vache : à 20 mg par jour, environ 45 % de maladies de la ligne blanche en moins dans une étude.", note: 'Au moins 6 mois de suite pour voir un effet.' },
+        { especes: 'bovin', nom: 'Zinc, cuivre, sélénium (minéraux de la ration)', interet: 'Indispensables à la solidité de la corne.', note: "Vérifier ce qu'apporte déjà le minéral de l'élevage avant d'en rajouter." },
+        { especes: 'bovin', nom: 'Bicarbonate / ration riche en fibres', interet: "L'acidose du rumen favorise la fourbure et les ulcères de sole.", note: 'À voir avec le nutritionniste ou le vétérinaire de l\'élevage.' }
+      ],
+      vigilance: [
+        'Boiterie qui dure plus de 2 jours, pied gonflé, odeur ou plaie entre les onglons (dermatite, panaris) : vétérinaire ou pareur.',
+        'Parage préventif deux fois par an, pédiluve, couchage confortable et sols secs : la base de la prévention.',
+        "Une vache qui boite mange moins : surveiller l'état et la production."
+      ]
+    },
+    {
+      id: 'velage',
+      nom: 'Vêlage et post-partum (vache)',
+      type: 'visceral',
+      especes: ['bovin'],
+      icone: '🍼',
+      resume: "Les semaines autour du vêlage : fatigue, baisse d'appétit, foie surchargé (cétose), difficultés à se relever, récupération après un vêlage difficile.",
+      plantes: [
+        { nom: 'Chardon-marie, artichaut, curcuma', interet: "Soutien du foie en début de lactation, quand il travaille le plus (prévention de la cétose). Un essai avec un macérat de curcuma et d'artichaut a montré un foie plus actif et plus de lait.", especes: 'bovin', precautions: 'Produit autorisé pour vache laitière uniquement, délai d\'attente du fabricant.' },
+        { nom: 'Fenugrec', interet: "Relance l'appétit après le vêlage.", especes: 'bovin', precautions: '' },
+        { nom: 'Ortie', interet: 'Reminéralisante pour la récupération.', especes: 'bovin', precautions: 'Séchée.' }
+      ],
+      complements: [
+        { especes: 'bovin', nom: 'Buvée après vêlage', interet: 'Eau tiède (20 à 40 litres) avec énergie et minéraux, juste après le vêlage : réhydrate et relance le rumen.', note: 'Produits du commerce prévus pour ça.' },
+        { especes: 'bovin', nom: 'Propylène glycol', interet: "Énergie rapide : prévention et soutien de la cétose (vache grasse, qui mange peu après le vêlage).", note: "Sur conseil du vétérinaire de l'élevage. Ne remplace pas une bonne préparation au vêlage." },
+        { especes: 'bovin', nom: 'Calcium par voie orale (bolus)', interet: 'Prévention de la fièvre de lait chez les vaches à risque (âgées, fortes productrices).', note: 'Sur avis vétérinaire.' },
+        { especes: 'bovin', nom: 'Levure vivante', interet: 'Stabilise le rumen pendant le changement de ration du vêlage.', note: '' }
+      ],
+      vigilance: [
+        'Vache couchée qui ne se relève pas, froide, tête vers le flanc après le vêlage (fièvre de lait) : URGENCE vétérinaire.',
+        "Odeur d'acétone dans l'haleine ou le lait, chute d'appétit et de lait (cétose) : vétérinaire.",
+        "Délivrance non faite après 24 h, écoulement malodorant, fièvre (métrite) : vétérinaire.",
+        'Quartier chaud ou dur, lait anormal (mammite) : vétérinaire.',
+        "Après un vêlage difficile, une vache qui se relève mal ou traîne un membre peut avoir besoin de l'ostéopathe, une fois le vétérinaire passé."
+      ]
     },
 
     /* ======================= AUTRES ======================= */
@@ -279,7 +331,7 @@ window.FICHES_CONSEILS = {
       resume: 'Pelage terne, mue difficile, démangeaisons, dermite estivale. (Sabots : voir la fiche dédiée.)',
       plantes: [
         { nom: 'Bardane', interet: 'Draine la peau, problèmes cutanés.', especes: 'chien, cheval', precautions: '' },
-        { nom: 'Ortie', interet: 'Reminéralisante, beauté du poil.', especes: 'chien, chat, cheval', precautions: '' },
+        { nom: 'Ortie', interet: 'Reminéralisante, beauté du poil.', especes: 'chien, chat, cheval, bovin', precautions: '' },
         { nom: 'Huile de lin / de cameline', interet: 'Oméga-3 végétaux, brillance du poil.', especes: 'chien, cheval', precautions: 'Chez le chien et le chat, l\'huile de poisson est mieux utilisée.' },
         { nom: 'Gaillet gratteron, pissenlit', interet: 'Drainage de la peau : démangeaisons, allergies, dermite estivale.', especes: 'cheval, chien', precautions: '' }
       ],
@@ -300,7 +352,7 @@ window.FICHES_CONSEILS = {
       resume: 'Après une maladie ou une opération, animal âgé, changement de saison.',
       plantes: [
         { nom: 'Échinacée', interet: 'Stimule les défenses.', especes: 'chien, chat, cheval', precautions: 'Cures courtes (2 à 3 semaines). Pas en cas de maladie auto-immune.' },
-        { nom: 'Ortie', interet: 'Reminéralisante.', especes: 'chien, chat, cheval', precautions: '' },
+        { nom: 'Ortie', interet: 'Reminéralisante.', especes: 'chien, chat, cheval, bovin', precautions: '' },
         { nom: 'Églantier (cynorrhodon)', interet: 'Riche en vitamine C.', especes: 'chien, cheval', precautions: '' }
       ],
       complements: [

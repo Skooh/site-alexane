@@ -7,14 +7,16 @@
   if (!data || !root) return;
 
   const TYPES = { tous: 'Tous', locomoteur: 'Locomoteur', visceral: 'Viscéral', autre: 'Autres' };
-  const ESPECES = [['chien', 'Chien', '🐕'], ['chat', 'Chat', '🐈'], ['cheval', 'Cheval', '🐴']];
-  const NOM = { chien: 'le chien', chat: 'le chat', cheval: 'le cheval' };
+  const ESPECES = [['chien', 'Chien', '🐕'], ['chat', 'Chat', '🐈'], ['cheval', 'Cheval', '🐴'], ['bovin', 'Vache', '🐄']];
+  const NOM = { chien: 'le chien', chat: 'le chat', cheval: 'le cheval', bovin: 'la vache' };
+  // Mots qui désignent chaque animal dans les textes de conseils.
+  const MOTS = { chien: /\bchien/, chat: /\bchat/, cheval: /\b(cheval|chevaux|jument|poulain)/, bovin: /\b(bovin|vache|veau)/ };
   const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const court = s => String(s).replace(/\s*\(.*?\)\s*/g, ' ').trim();
   const lire = () => { try { return localStorage.getItem('fc-animal') || 'tous'; } catch (_) { return 'tous'; } };
   let filtre = 'tous', recherche = '', animal = lire(), ouverte = null;
-  if (!['tous', 'chien', 'chat', 'cheval'].includes(animal)) animal = 'tous';
+  if (!['tous', 'chien', 'chat', 'cheval', 'bovin'].includes(animal)) animal = 'tous';
 
   // Produits du commerce (marque) d'un côté, compléments génériques de l'autre.
   const estProduit = c => /^ESC Laboratoire/.test(c.nom) || /joint max/i.test(c.nom);
@@ -37,13 +39,13 @@
   const compPour = (c, a) => {
     if (a === 'tous') return true;
     if (estProduit(c)) return norm(produit(c).pour).includes(a);
-    return !c.especes || norm(c.especes).includes(a);
+    return c.especes ? norm(c.especes).includes(a) : a !== 'bovin'; // sans précision : chien, chat, cheval
   };
   // Un conseil qui commence par « Cheval : … » ou « Chat (surtout mâle) … : » ne concerne que cet animal.
   const textePour = (txt, a) => {
     if (a === 'tous') return true;
     const tete = norm(String(txt).split(':')[0]);
-    const cites = ESPECES.map(x => x[0]).filter(k => new RegExp(`\\b${k}`).test(tete));
+    const cites = ESPECES.map(x => x[0]).filter(k => MOTS[k].test(tete));
     return !cites.length || cites.includes(a);
   };
   const troublePour = (t, a) => a === 'tous' || (t.especes ? t.especes.includes(a) : (t.plantes.some(p => plantePour(p, a)) || t.complements.some(c => compPour(c, a))));
@@ -127,7 +129,7 @@
       <article class="fc-fiche">
         <header class="fc-head">
           <span class="fc-ico" aria-hidden="true">${t.icone}</span>
-          <div><span class="fc-tag fc-${t.type}">${TYPES[t.type]}</span><h2>${e(t.nom)}${tous ? '' : ` <span class="fc-pour">pour ${NOM[a]}</span>`}</h2></div>
+          <div><span class="fc-tag fc-${t.type}">${TYPES[t.type]}</span><h2>${e(t.nom)}${tous || (t.especes && t.especes.length === 1) ? '' : ` <span class="fc-pour">pour ${NOM[a]}</span>`}</h2></div>
         </header>
         <p class="fc-intro">${e(t.resume)}</p>
 
