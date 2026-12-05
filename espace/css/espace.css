@@ -344,3 +344,7 @@ td.fc-prec{font-size:13px;color:#7a4320;min-width:220px}
 .fc-vide{margin:16px 0;padding:12px 14px;background:var(--cream);border-radius:var(--radius-sm);font-weight:600}
 .fc-ani{white-space:nowrap}
 @media (max-width:700px){.fc-animal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px}.fc-animal-label{grid-column:1/-1}.fc-ani{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 2px;font-size:12.5px;border-radius:14px;min-height:54px}.fc-ani span{font-size:20px}}
+
+/* Fiches conseils : colonne Source des produits */
+.fc-source a{white-space:nowrap}
+.fc-a-verifier{color:var(--brown-mid);font-style:italic}

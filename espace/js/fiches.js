@@ -19,6 +19,14 @@
   if (!['tous', 'chien', 'chat', 'cheval', 'bovin'].includes(animal)) animal = 'tous';
 
   // Produits du commerce (marque) d'un côté, compléments génériques de l'autre.
+  // Lien vers la fiche du produit chez le revendeur où il a été relevé (https seulement)
+  const SITES = { 'www.decathlon.fr': 'Decathlon', 'www.lacompagniedesanimaux.com': 'La Compagnie des Animaux', 'ohlala-equestrian.com': 'Ohlala Equestrian' };
+  function sourceLien(c) {
+    if (!estProduit(c) || !/^ESC/.test(c.nom)) return '—';
+    let u; try { u = new URL(c.source || ''); } catch (_) { return '<span class="fc-a-verifier">à vérifier</span>'; }
+    if (u.protocol !== 'https:') return '<span class="fc-a-verifier">à vérifier</span>';
+    return `<a href="${e(u.href)}" target="_blank" rel="noopener noreferrer">${e(SITES[u.hostname] || u.hostname)}</a>`;
+  }
   const estProduit = c => /^ESC Laboratoire/.test(c.nom) || /joint max/i.test(c.nom);
   function produit(c) {
     if (/^ESC Laboratoire/.test(c.nom)) return { marque: 'ESC Laboratoire', nom: c.nom.replace(/^ESC Laboratoire\s*[–-]\s*/, ''), pour: 'Cheval' };
@@ -165,13 +173,14 @@
 
         ${prod.length ? `<h3>${++num}. Produits du commerce</h3>
         <div class="fc-tbl-wrap"><table class="fc-tbl">
-          <thead><tr><th>Produit</th><th>Marque</th>${tous ? '<th>Pour</th>' : ''}<th>Contenu et intérêt</th><th>Dose / remarque</th></tr></thead>
+          <thead><tr><th>Produit</th><th>Marque</th>${tous ? '<th>Pour</th>' : ''}<th>Contenu et intérêt</th><th>Dose / remarque</th><th>Source</th></tr></thead>
           <tbody>${prod.map(c => { const p = produit(c); return `<tr>
             <th scope="row" data-label="Produit">${e(p.nom)}</th>
             <td data-label="Marque">${e(p.marque) || '—'}</td>
             ${tous ? `<td data-label="Pour">${p.pour}</td>` : ''}
             <td data-label="Contenu">${e(c.interet)}</td>
             <td data-label="Dose / remarque">${c.note ? e(c.note) : '—'}</td>
+            <td data-label="Source" class="fc-source">${sourceLien(c)}</td>
           </tr>`; }).join('')}</tbody>
         </table></div>` : ''}
 
