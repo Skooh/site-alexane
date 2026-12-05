@@ -20,7 +20,7 @@
 
   // Produits du commerce (marque) d'un côté, compléments génériques de l'autre.
   // Lien vers la fiche du produit chez le revendeur où il a été relevé (https seulement)
-  const SITES = { 'www.decathlon.fr': 'Decathlon', 'www.lacompagniedesanimaux.com': 'La Compagnie des Animaux', 'ohlala-equestrian.com': 'Ohlala Equestrian' };
+  const SITES = { 'www.esclaboratoire.com': 'Site ESC', 'www.decathlon.fr': 'Decathlon', 'www.lacompagniedesanimaux.com': 'La Compagnie des Animaux', 'ohlala-equestrian.com': 'Ohlala Equestrian' };
   function sourceLien(c) {
     if (!estProduit(c) || !/^ESC/.test(c.nom)) return '—';
     let u; try { u = new URL(c.source || ''); } catch (_) { return '<span class="fc-a-verifier">à vérifier</span>'; }
