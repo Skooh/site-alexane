@@ -27,9 +27,10 @@
     if (u.protocol !== 'https:') return '<span class="fc-a-verifier">à vérifier</span>';
     return `<a href="${e(u.href)}" target="_blank" rel="noopener noreferrer">${e(SITES[u.hostname] || u.hostname)}</a>`;
   }
-  const estProduit = c => /^ESC Laboratoire/.test(c.nom) || /joint max/i.test(c.nom);
+  const estProduit = c => !!c.marque || /^ESC Laboratoire/.test(c.nom) || /joint max/i.test(c.nom);
   function produit(c) {
     if (/^ESC Laboratoire/.test(c.nom)) return { marque: 'ESC Laboratoire', nom: c.nom.replace(/^ESC Laboratoire\s*[–-]\s*/, ''), pour: 'Cheval' };
+    if (c.marque) return { marque: c.marque === '—' ? '' : c.marque, nom: c.nom, pour: c.pour || 'Chien, chat' };
     return { marque: '', nom: c.nom, pour: 'Chien, chat' };
   }
 

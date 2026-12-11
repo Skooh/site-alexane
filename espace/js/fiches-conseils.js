@@ -39,15 +39,17 @@ window.FICHES_CONSEILS = {
       ],
       complements: [
         { nom: 'Joint Max Plus', interet: 'Complément articulaire pour l\'arthrose des carnivores (chien, chat).', note: 'Produit utilisé par Alexane. Vérifier la composition et la dose sur l\'étiquette.' },
+        { marque: 'Vetoquinol', pour: 'Chien, chat', nom: 'Flexadin Advanced', interet: "Bouchées au collagène de type II non dénaturé (UC-II), avec oméga-3 et vitamine E : mobilité et confort articulaire.", note: "1 bouchée par jour, d'abord jusqu'à 3 mois. Formule variable selon les pays : lire l'étiquette." },
+        { marque: 'Virbac', pour: 'Chien', nom: 'Movoflex (S, M, L selon le poids)', interet: "Bouchées à la membrane de coquille d'œuf (collagène, élastine, glycosaminoglycanes), avec selon les versions acide hyaluronique, krill (oméga-3), boswellia ou harpagophytum : locomotion.", note: '1 bouchée par jour (boîte de 30 = 1 mois). Il existe une version chat.' },
         { nom: 'Glucosamine + chondroïtine', interet: 'Constituants du cartilage, base de la plupart des compléments articulaires.', note: 'Effet progressif : compter 4 à 8 semaines.' },
         { nom: 'MSM (méthylsulfonylméthane)', interet: 'Soufre organique, souvent associé à la glucosamine.', note: '' },
         { nom: 'Moule verte (Perna canaliculus)', interet: 'Riche en oméga-3 et glycosaminoglycanes.', note: 'À éviter si allergie aux fruits de mer.' },
-        { nom: 'Oméga-3 (huile de poisson, EPA/DHA)', interet: 'Anti-inflammatoires, parmi les mieux documentés chez le chien.', note: 'Huile de qualité, conservée au frais.' },
+        { nom: 'Oméga-3 (huile de poisson, EPA/DHA)', interet: "Anti-inflammatoires des articulations : un des compléments les mieux documentés dans l'arthrose du chien.", note: "Chien : huile de poisson ou de krill riche en EPA et DHA (pas l'huile de lin, qui en apporte peu). Effet après 1 à 2 mois. Conserver au frais." },
         { nom: 'Collagène non dénaturé (type II)', interet: 'Soutien du cartilage à petite dose.', note: '' },
         { nom: 'ESC Laboratoire – Chondro+ (cheval)', interet: 'Glucosamine, chondroïtine et MSM, avec boswellia, ortie, curcuma, lithothamne et vitamine C.', note: "Fabricant : 25 g/j pendant 7 à 10 jours puis 12,5 g/j au moins 6 semaines (cheval de 550 kg).", source: "https://www.esclaboratoire.com/boutique/plantes-pures-chevaux/performance-recuperation-plantes-cheval/tendons-articuations-plantes/chondro-renforcement-et-souplesse-articulaire-cheval/" },
         { nom: 'ESC Laboratoire – Arthropulse (cheval de sport)', interet: 'Granulés au curcuma, boswellia, ortie, algue et oméga-3 (lin).', note: 'Pour le cheval qui travaille.', source: "https://www.esclaboratoire.com/boutique/complements-alimentaires-enrichis-chevaux/elevage-chevaux/arthropulse-renforcement-articulations-cheval-de-sport/" },
         { nom: 'ESC Laboratoire – Harpago Protect (liquide)', interet: "Harpagophytum en teinture mère, avec jus d'aloe vera pour protéger l'estomac.", note: 'Seringue buccale. Mêmes précautions que l\'harpagophytum (antidopage).', source: "https://www.esclaboratoire.com/boutique/complement-locomotion-cheval/harpago-protect/" },
-        { nom: 'ESC Laboratoire – Arthromix / Harpagophytum en plante', interet: "Mélange de plantes articulaires, ou harpagophytum seul.", note: '', source: "https://www.esclaboratoire.com/boutique/plantes-pures-chevaux/forme-bien-etre-cheval-plantes/vieux-cheval-plantes/arthromix/" },
+        { nom: 'ESC Laboratoire – Arthromix', interet: "Mélange de plantes pour l'arthrose et les raideurs du cheval : boswellia, reine des prés, cassis, prêle, ortie, lithothamne (sans harpagophytum).", note: "Reine des prés : positive au contrôle antidopage, pas avec un anti-inflammatoire sans avis vétérinaire.", source: "https://www.esclaboratoire.com/boutique/plantes-pures-chevaux/forme-bien-etre-cheval-plantes/vieux-cheval-plantes/arthromix/" },
         // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
         { nom: "ESC Laboratoire – Glucosamine pure", interet: "Glucosamine seule, pour le cartilage.", note: "Composition et dose : voir l'étiquette.", source: "https://www.esclaboratoire.com/boutique/plantes-pures-chevaux/performance-recuperation-plantes-cheval/tendons-articuations-plantes/glucosamine-100-pure-protection-du-cartilage/" },
         { nom: "ESC Laboratoire – Chondroïtine pure", interet: "Chondroïtine seule, pour l'articulation et la locomotion.", note: "Composition et dose : voir l'étiquette.", source: "https://www.esclaboratoire.com/boutique/plantes-pures-chevaux/performance-recuperation-plantes-cheval/tendons-articuations-plantes/chondroitine-pure-fortification-des-articulations-et-locomotion/" },
@@ -145,6 +147,7 @@ window.FICHES_CONSEILS = {
         { nom: 'Biotine (D-biotine)', interet: "Le complément sabot le mieux étudié : améliore la qualité et la dureté de la corne.", note: "Repère : 15 à 20 mg par jour pour un cheval de 500 kg, au moins 6 à 9 mois (effet visible quand la nouvelle corne arrive en bas du pied)." },
         { nom: 'Méthionine (et lysine)', interet: 'Acides aminés soufrés qui forment la kératine de la corne.', note: 'Souvent associés à la biotine dans les formules.' },
         { nom: 'Zinc et cuivre', interet: 'Indispensables à la kératinisation : une carence donne une corne fragile.', note: 'Vérifier ce qu\'apporte déjà le CMV ou les granulés, ne pas cumuler.' },
+        { especes: 'cheval', nom: 'Rééquilibrage zinc et cuivre (excès de fer)', interet: "Trop de fer (eau ou sol ferrugineux, foin riche en fer, CMV qui en ajoute) bloque l'absorption du zinc et du cuivre : poil terne ou qui roussit, corne fragile, peau qui cicatrise mal.", note: "Apporter zinc et cuivre SANS fer ajouté, avec 3 à 4 fois plus de zinc que de cuivre. Vérifier l'étiquette du CMV (Equicomplément contient du fer). Analyse du foin ou de l'eau pour confirmer." },
         { nom: 'Calcium / phosphore équilibrés', interet: "Un déséquilibre (ration riche en son ou en céréales, pauvre en foin) fragilise la corne.", note: 'Un CMV adapté au foin est souvent la première chose à corriger.' },
         { nom: 'MSM', interet: 'Soufre organique pour la kératine.', note: '' },
         { nom: 'Oméga-3 (huile de lin)', interet: "Souplesse et qualité de la corne et de la peau du bourrelet.", note: '' },
@@ -253,6 +256,7 @@ window.FICHES_CONSEILS = {
         { nom: 'ESC Laboratoire – Levure active', interet: 'Levure vivante Saccharomyces cerevisiae CNCM I-4407 pour la digestion des fibres.', note: 'Fabricant : environ 25 g/j dans la ration du soir (cheval de 500 kg).', source: "https://www.esclaboratoire.com/boutique/extraits-vegetaux-chevaux/levures/levures-actives/levure-active/" },
         { nom: 'ESC Laboratoire – Florepulse', interet: 'Probiotiques (levures), prébiotiques (chicorée) et plantes (fenugrec, guimauve, lin) pour la flore du cheval de sport.', note: '', source: "https://www.esclaboratoire.com/boutique/complements-alimentaires-enrichis-chevaux/cheval-senior/amaigrissement-cheval/florepulse-flore-intestinale-etat-general-cheval-de-sport/" },
         { nom: 'ESC Laboratoire – Gastromix', interet: 'Argile, camomille, chicorée, fenugrec : transit régulier, ballonnements, petits inconforts digestifs.', note: '', source: "https://www.esclaboratoire.com/boutique/plantes-pures-chevaux/sante-convalescence-plantes-chevaux/digestion-plantes/gastromix-digestion/" },
+        { nom: 'ESC Laboratoire – Equicarbocel', interet: "Charbon végétal, levure, argile et plantes : diminue les gaz intestinaux et rééquilibre le transit (ballonnements, inconfort digestif).", note: 'Fabricant : 40 g/j pendant 3 à 4 jours (cheval de 550 kg). Cure courte. À distance des médicaments (le charbon les fixe).' },
         { nom: 'Levure de bière', interet: 'Vitamines B, soutien de la flore et du pelage.', note: '' },
         // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
         { nom: "ESC Laboratoire – Equidigest", interet: "Flore et transit.", note: "Composition et dose : voir l'étiquette.", source: "https://www.esclaboratoire.com/boutique/complements-alimentaires-enrichis-chevaux/digestion-chevaux/equidigest-flore/" },
@@ -585,6 +589,7 @@ window.FICHES_CONSEILS = {
         { nom: 'Oméga-3 (huile de poisson)', interet: 'Peau souple, poil brillant.', note: '' },
         { nom: 'Levure de bière', interet: 'Vitamines B, biotine : qualité du poil.', note: '' },
         { nom: 'Biotine, zinc, cuivre', interet: 'Nécessaires à la fabrication du poil (kératine).', note: 'Cuivre : un poil qui « rouille » (noir qui roussit) peut signaler un manque.' },
+        { especes: 'cheval', nom: 'Rééquilibrage zinc et cuivre (excès de fer)', interet: "Trop de fer (eau ou sol ferrugineux, foin riche en fer, CMV qui en ajoute) bloque l'absorption du zinc et du cuivre : poil terne ou qui roussit, corne fragile, peau qui cicatrise mal.", note: "Apporter zinc et cuivre SANS fer ajouté, avec 3 à 4 fois plus de zinc que de cuivre. Vérifier l'étiquette du CMV (Equicomplément contient du fer). Analyse du foin ou de l'eau pour confirmer." },
         // ESC Laboratoire : gamme complète (catalogue de la marque relevé chez Decathlon, déc. 2026)
         { nom: "ESC Laboratoire – Huile de lin", interet: "État et brillance du poil.", note: "Composition et dose : voir l'étiquette.", source: "https://www.esclaboratoire.com/boutique/complements-alimentaires-enrichis-chevaux/derme-epiderme-complements-alimentaires-enrichis-chevaux/brillance-du-poil/huile-de-lin/" },
         { nom: "ESC Laboratoire – Huile de chanvre vierge", interet: "Oméga-3 pour le poil et la peau.", note: "Composition et dose : voir l'étiquette.", source: "https://www.esclaboratoire.com/boutique/extraits-vegetaux-chevaux/huiles-vegetales-extraits-naturels-chevaux/huile-de-chanvre-vierge-stress-et-irritations-cutanees-cheval/" },
@@ -800,6 +805,28 @@ window.FICHES_CONSEILS = {
         "Poulain : trop de céréales et de protéines = croissance trop rapide et ostéochondrose. Suivi des aplombs par le maréchal dès les premiers mois.",
         "Jeune qui boite, articulation gonflée (« molette » chez le poulain), aplombs qui dévient : vétérinaire rapidement, c'est rattrapable seulement pendant la croissance.",
         'Pas de travail forcé ni de longues séances de sport avant la fin de la croissance.'
+      ]
+    },
+    {
+      id: 'vulve',
+      nom: 'Déchirures de la vulve (jument)',
+      type: 'visceral',
+      especes: ['cheval'],
+      icone: '🩹',
+      resume: "Petites déchirures de la vulve après un poulinage, une saillie ou un coup. La plupart cicatrisent bien si la zone reste propre ; on aide la cicatrisation et on surveille l'infection.",
+      plantes: [
+        { nom: 'Calendula (usage externe)', interet: 'Cicatrisant et apaisant, en crème ou en lotion sur la peau de la vulve.', especes: 'cheval', precautions: "Usage externe, sur la peau seulement, pas à l'intérieur du vagin. Zone propre." },
+        { nom: 'Aloe vera (gel, usage externe)', interet: 'Apaise et aide la peau à se refermer.', especes: 'cheval', precautions: 'Gel pur, sans alcool ni parfum.' }
+      ],
+      complements: [
+        { marque: '—', pour: 'Cheval', nom: 'Vagisant', interet: 'Aide à la cicatrisation des déchirures de la vulve.', note: "Produit utilisé par Alexane. Composition et mode d'emploi à vérifier sur l'étiquette." },
+        { especes: 'cheval', nom: 'Zinc, vitamine C', interet: 'Participent à la cicatrisation de la peau et des muqueuses.', note: '' }
+      ],
+      vigilance: [
+        "Déchirure profonde, qui saigne, ou qui touche l'anus ou le rectum (crottins qui sortent par la vulve) : URGENCE vétérinaire, chirurgie.",
+        "Gonflement important, écoulement malodorant, fièvre, jument abattue : infection, vétérinaire.",
+        "Garder la queue propre (bandage de queue) et la zone sans crottins. Vulve mal refermée : le vétérinaire peut proposer une suture de Caslick pour protéger l'utérus.",
+        "Après un poulinage difficile, une jument qui se déplace mal (bassin, sacrum) peut avoir besoin de l'ostéopathe, une fois le vétérinaire passé."
       ]
     },
     {
