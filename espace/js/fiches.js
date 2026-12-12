@@ -49,8 +49,8 @@
   function element(cle) {
     const [id, n] = cle.split(':'); const t = data.troubles.find(y => y.id === id);
     if (!t || !n) return null;
-    if (n[0] === 'p') { const p = t.plantes[+n.slice(1)]; return p ? { nom: p.nom, texte: lignePlante(p) } : null; }
-    const c = t.complements[+n]; return c ? { nom: estProduit(c) ? produit(c).nom : c.nom, texte: ligneFeuille(c) } : null;
+    if (n[0] === 'p') { const p = t.plantes[+n.slice(1)]; return p ? { nom: p.nom, texte: lignePlante(p), categorie: 'plante', trouble: t.nom } : null; }
+    const c = t.complements[+n]; return c ? { nom: estProduit(c) ? produit(c).nom : c.nom, texte: ligneFeuille(c), categorie: estProduit(c) ? 'produit' : 'complement', trouble: t.nom } : null;
   }
   // Sélection déjà enregistrée : on remet le texte au format actuel
   selection = selection.map(x => { const el = element(x.cle); return el ? { cle: x.cle, texte: el.texte } : x; }); garderSel();
@@ -135,11 +135,13 @@
       </details>
       <div class="fc-sel-actions">
         <button type="button" class="btn btn-primary btn-sm" data-act="copier">Copier pour la feuille</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-act="dossier">Ajouter au dossier d'un animal</button>
         <button type="button" class="btn btn-secondary btn-sm" data-act="vider">Vider</button>
         <span class="fc-sel-ok" role="status"></span>
       </div>`;
     z.querySelector('.fc-sel-det').ontoggle = ev => { selOuverte = ev.target.open; };
     z.querySelectorAll('.fc-sel-x').forEach(b => b.onclick = () => basculer(b.dataset.cle));
+    z.querySelector('[data-act=dossier]').onclick = ajouterAuDossier;
     z.querySelector('[data-act=vider]').onclick = () => { selection = []; garderSel(); panier(); fiche(ouverte); };
     z.querySelector('[data-act=copier]').onclick = async () => {
       const txt = selection.map(x => `- ${x.texte}`).join('\n');
@@ -150,6 +152,26 @@
       }
       z.querySelector('.fc-sel-ok').textContent = ok ? 'Copié : colle-le avec la photo de tes notes dans ton projet Claude.' : 'Copie impossible : sélectionne la liste à la main.';
     };
+  }
+  // Enregistre la sélection dans le dossier d'un animal : le client la voit dans « Mes conseils »
+  async function ajouterAuDossier() {
+    let clients, animaux;
+    try { [clients, animaux] = await Promise.all([API.clients(), API.animals()]); } catch (err) { toast(err.message); return; }
+    const groupes = clients.map((c) => [c, animaux.filter((a) => a.owner_id === c.id).sort((x, y) => x.name.localeCompare(y.name, 'fr'))]).filter(([, l]) => l.length);
+    if (!groupes.length) { toast('Aucun animal enregistré.'); return; }
+    openModal('Ajouter au dossier d\'un animal', `
+      <div class="field"><label for="fcA">Animal *</label><select class="inp" id="fcA" name="animal" required><option value="">Choisir…</option>
+        ${groupes.map(([c, l]) => `<optgroup label="${e(c.full_name || c.email)}">${l.map((a) => `<option value="${a.id}">${e(a.name)}</option>`).join('')}</optgroup>`).join('')}</select></div>
+      <p class="hint" style="margin:0">${selection.length} élément${selection.length > 1 ? 's' : ''} : le client les verra dans le dossier de son animal, rubrique « Mes conseils ».</p>`,
+    async (fd) => {
+      const a = animaux.find((x) => x.id === fd.get('animal'));
+      if (!a) throw new Error('Choisis un animal.');
+      const deja = new Set((await API.conseils(a.id)).map((c) => c.texte));
+      const rows = selection.map((x) => ({ x, el: element(x.cle) })).filter(({ el }) => el && !deja.has(el.texte))
+        .map(({ el }) => ({ animal_id: a.id, client_id: a.owner_id, categorie: el.categorie, texte: el.texte, trouble: el.trouble }));
+      if (rows.length) await API.addConseils(rows);
+      toast(rows.length ? `Ajouté au dossier de ${a.name}` : `Déjà dans le dossier de ${a.name}`);
+    }, 'Ajouter');
   }
   function basculer(cle) {
     const i = selection.findIndex(x => x.cle === cle);

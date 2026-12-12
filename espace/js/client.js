@@ -138,7 +138,13 @@
     if (!t) return;
     const d = t.dataset;
     if (d.openDoc) openDocument(docs.find((x) => x.id === d.openDoc));
-    else if (d.dossier) { const a = animals.find((x) => x.id === d.dossier); openModal('Dossier de ' + a.name, (photos[a.id] ? `<div class="dossier-head">${animalThumb(a, photos[a.id], 'emo photo-big')}</div>` : '') + dossierHtml(a, rdvs, docs), null); }
+    else if (d.dossier) {
+      const a = animals.find((x) => x.id === d.dossier);
+      API.conseils(a.id).catch(() => []).then((conseils) => {
+        const m = openModal('Dossier de ' + a.name, (photos[a.id] ? `<div class="dossier-head">${animalThumb(a, photos[a.id], 'emo photo-big')}</div>` : '') + dossierHtml(a, rdvs, docs, { conseils }), null);
+        m.form.classList.add('modal-dossier');
+      });
+    }
     else if (d.request !== undefined) requestModal(d.request || undefined);
     else if (d.addAnimal !== undefined) animalModal();
     else if (d.editAnimal) animalModal(animals.find((a) => a.id === d.editAnimal));

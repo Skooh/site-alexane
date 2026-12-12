@@ -390,3 +390,15 @@ td.fc-prec{font-size:13px;color:#7a4320;min-width:220px}
 .fc-sel-x:hover{color:var(--ko)}
 .fc-sel-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .fc-sel-ok{font-size:13px;color:var(--ok)}
+/* Dossier de l'animal : conseils à gauche, rendez-vous et documents à droite */
+.modal.modal-dossier{max-width:980px;width:92vw}
+.dossier-cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+.dossier-col{min-width:0;border:1px solid var(--sand);border-radius:var(--radius-md);padding:4px 16px 14px;background:#fff}
+.dossier-col .sub-title:first-child{margin-top:12px}
+.conseil-cat{margin:14px 0 4px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--terracotta)}
+.conseil{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid var(--sand)}
+.conseil .grow{flex:1;min-width:0}
+.conseil b{display:block;color:var(--brown-dark)}
+.conseil small{display:block;color:var(--brown-mid);font-size:12.5px;margin-top:2px}
+.conseil small.conseil-detail{color:var(--brown-dark);font-size:13px}
+@media (max-width:760px){.dossier-cols{grid-template-columns:1fr;gap:14px}.dossier-col{padding:2px 12px 12px}}

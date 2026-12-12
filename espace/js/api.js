@@ -104,6 +104,15 @@
         await sb.storage.from('documents').remove([doc.file_path]);
       },
 
+      // Conseils du dossier de l'animal (lecture : client propriétaire ou admin ; ajout/retrait : admin)
+      async conseils(animalId) {
+        let q = sb.from('animal_conseils').select('*').order('added_on', { ascending: false }).order('created_at');
+        if (animalId) q = q.eq('animal_id', animalId);
+        return ok(await q);
+      },
+      async addConseils(rows) { return ok(await sb.from('animal_conseils').insert(rows).select()); },
+      async deleteConseil(cid) { ok(await sb.from('animal_conseils').delete().eq('id', cid)); },
+
       // Admin
       // Fiche client créée à la main (sans compte) : reliée au compte de la personne quand elle
       // s'inscrit avec le même email et le confirme (voir supabase/schema-2-clients-sans-compte.sql).
@@ -352,6 +361,7 @@
     }
     const localDay = (iso) => { const d = new Date(iso); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
     syncFromImport();
+    if (!Array.isArray(db.conseils)) db.conseils = [];
     try { store.set(JSON.stringify(db)); } catch (e) {}
 
     async function sha256(text) {
@@ -385,7 +395,7 @@
         if (!p) throw new Error('Compte introuvable.');
         db.session = p.id; save(); return wait();
       },
-      reset() { db = seed(); applyAccounts(); syncFromImport(); save(); },
+      reset() { db = seed(); db.conseils = []; applyAccounts(); syncFromImport(); save(); },
       async session() { return wait(meRow() ? { user: { id: db.session } } : null); },
       onRecovery() {},
       async signUp({ email, password, full_name, first_name, last_name, phone }) {
@@ -431,6 +441,7 @@
         need();
         db.animals = db.animals.filter((a) => a.id !== aid);
         db.documents = db.documents.filter((d) => d.animal_id !== aid);
+        db.conseils = (db.conseils || []).filter((c) => c.animal_id !== aid);
         delete db.animal_records[aid];
         db.appointments.forEach((r) => { if (r.animal_id === aid) r.animal_id = null; });
         save();
@@ -493,6 +504,19 @@
         db.documents = db.documents.filter((d) => d.id !== doc.id); save();
         if (!doc.url) await idbDo('readwrite', (s) => s.delete(doc.id));
       },
+      async conseils(animalId) {
+        need();
+        let l = (db.conseils || []).filter((c) => isAdmin() || c.client_id === db.session);
+        if (animalId) l = l.filter((c) => c.animal_id === animalId);
+        return wait(l.slice().sort((a, b) => b.added_on.localeCompare(a.added_on) || a.created_at.localeCompare(b.created_at)));
+      },
+      async addConseils(rows) {
+        needAdmin();
+        const today = localDay(new Date().toISOString());
+        const n = rows.map((r) => ({ id: id(), added_on: today, created_at: new Date().toISOString(), trouble: null, ...r }));
+        db.conseils = (db.conseils || []).concat(n); save(); return wait(n);
+      },
+      async deleteConseil(cid) { needAdmin(); db.conseils = (db.conseils || []).filter((c) => c.id !== cid); save(); },
 
       // Client ajouté à la main par Alexane : fiche dans le navigateur + dossiers dans Consultation/ (serveur local)
       // c = { prenom, nom, email, telephone, adresse, code_postal, ville, notes, animaux: [{ nom, espece, race, sexe, naissance, age }] }
