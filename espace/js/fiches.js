@@ -101,9 +101,9 @@
     const zone = root.querySelector('#fcTouches');
     const groupes = ['locomoteur', 'visceral', 'autre'].map(type => [type, items.filter(t => t.type === type).sort((x, y) => x.nom.localeCompare(y.nom, 'fr'))]).filter(([, l]) => l.length);
     zone.innerHTML = groupes.length ? groupes.map(([type, l]) => `
-      <div class="fc-groupe">
-        <h3 class="fc-groupe-titre"><span class="fc-tag fc-${type}">${TYPES[type]}</span></h3>
-        <div class="fc-touches">${l.map(t => `<button type="button" class="fc-touche" data-id="${t.id}" aria-pressed="${t.id === ouverte}"><span aria-hidden="true">${t.icone}</span> ${e(t.nom)}</button>`).join('')}</div>
+      <div class="fc-groupe fc-g-${type}">
+        <h3 class="fc-groupe-titre">${TYPES[type]} <span class="fc-groupe-nb">${l.length} trouble${l.length > 1 ? 's' : ''}</span></h3>
+        <div class="fc-touches">${l.map(t => `<button type="button" class="fc-touche" data-id="${t.id}" aria-pressed="${t.id === ouverte}"><span class="fc-touche-ico" aria-hidden="true">${t.icone}</span><span class="fc-touche-nom">${e(t.nom)}</span></button>`).join('')}</div>
       </div>`).join('') : '<p class="empty">Aucun trouble ne correspond.</p>';
     zone.querySelectorAll('.fc-touche').forEach(b => b.onclick = () => {
       ouverte = b.dataset.id;
