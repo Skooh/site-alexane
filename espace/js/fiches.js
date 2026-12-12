@@ -38,11 +38,13 @@
     return { marque: '', nom: c.nom, pour: 'Chien, chat' };
   }
 
-  // Ligne copiée sur la feuille : nom (marque) : dose ou remarque
+  // Ligne copiée sur la feuille : nom (marque), sans la remarque (souvent une note pour moi)
   function ligneFeuille(c) {
     const p = estProduit(c) ? produit(c) : { nom: c.nom, marque: '' };
-    return `${p.nom}${p.marque ? ` (${p.marque})` : ''}${c.note ? ` : ${c.note}` : ''}`;
+    return `${p.nom}${p.marque ? ` (${p.marque})` : ''}`;
   }
+  // Sélection déjà enregistrée : on remet le texte au format actuel
+  selection = selection.map(x => { const [id, n] = x.cle.split(':'); const t = data.troubles.find(y => y.id === id); const c = t && t.complements[+n]; return c ? { cle: x.cle, texte: ligneFeuille(c) } : x; }); garderSel();
   const btnAjout = (t, c) => {
     const cle = `${t.id}:${t.complements.indexOf(c)}`, pris = selection.some(x => x.cle === cle);
     return `<button type="button" class="fc-ajout no-print" data-cle="${cle}" aria-pressed="${pris}" aria-label="${pris ? 'Retirer de' : 'Ajouter à'} la feuille : ${e(estProduit(c) ? produit(c).nom : c.nom)}">${pris ? '✓ Sur la feuille' : '+ Feuille'}</button>`;
