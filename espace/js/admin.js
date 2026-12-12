@@ -378,7 +378,6 @@
     const rec = await API.animalRecord(a.id);
     const owner = clients.find((c) => c.id === a.owner_id);
     const photo = (await API.photoUrls([a]).catch(() => ({})))[a.id];
-    const conseils = await API.conseils(a.id).catch(() => []);
     const area = (k, label, ph) => `<div class="field"><label for="ar-${k}">${label}</label><textarea class="inp" id="ar-${k}" name="${k}" rows="${Math.max(2, String(rec[k] || '').split('\n').length + 1)}" placeholder="${ph}">${esc(rec[k])}</textarea></div>`;
     const m = openModal(`${SPECIES[a.species]?.[1] || ''} ${a.name} · ${owner?.full_name || ''}`, `
       <div class="dossier-head">${photo ? animalThumb(a, photo, 'emo photo-big') : ''}<p style="margin:0;color:var(--brown-mid)">${esc([SPECIES[a.species]?.[0], a.breed, SEX[a.sex], animalAge(a)].filter(Boolean).join(' · '))}</p></div>
@@ -388,8 +387,7 @@
         ${area('entre_seances', 'Entre les séances', 'Une ligne datée par info')}
         ${area('notes', 'Notes', '')}
         <div class="form-actions"><button type="button" class="btn btn-secondary btn-sm" id="arSave">Enregistrer le dossier</button></div></div>
-      <div id="dossier">${dossierHtml(a, rdvs, docs, { admin: true, conseils })}</div>`, null);
-    m.form.classList.add('modal-dossier');
+      <div id="dossier">${dossierHtml(a, rdvs, docs, { admin: true })}</div>`, null);
     $('#arSave', m.form).onclick = async () => {
       const v = (k) => $('#ar-' + k, m.form).value.trim() || null;
       await API.saveAnimalRecord(a.id, { antecedents: v('antecedents'), vecu: v('vecu'), entre_seances: v('entre_seances'), notes: v('notes') });
@@ -417,15 +415,11 @@
   }
 
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-confirm],[data-refuse],[data-done],[data-new],[data-new-client],[data-afilter],[data-aview],[data-cmode],[data-cnav],[data-cmonth],[data-cev],[data-cday],[data-client],[data-animal-file],[data-add-doc],[data-del-doc],[data-open-doc],[data-del-conseil]');
+    const t = e.target.closest('[data-confirm],[data-refuse],[data-done],[data-new],[data-new-client],[data-afilter],[data-aview],[data-cmode],[data-cnav],[data-cmonth],[data-cev],[data-cday],[data-client],[data-animal-file],[data-add-doc],[data-del-doc],[data-open-doc]');
     if (!t) return;
     const d = t.dataset; const find = (id) => rdvs.find((r) => r.id === id);
     if (d.openDoc) return openDocument(docs.find((x) => x.id === d.openDoc));
     if (d.animalFile) return animalFileModal(animals.find((a) => a.id === d.animalFile));
-    if (d.delConseil) {
-      if (!confirm('Retirer ce conseil du dossier ? Le client ne le verra plus.')) return;
-      return API.deleteConseil(d.delConseil).then(() => { toast('Conseil retiré'); animalFileModal(animals.find((a) => a.id === d.animal)); }).catch((err) => toast(err.message));
-    }
     if (d.addDoc) return addDocModal(animals.find((a) => a.id === d.addDoc));
     if (d.delDoc) {
       const doc = docs.find((x) => x.id === d.delDoc);

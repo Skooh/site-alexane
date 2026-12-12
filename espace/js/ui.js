@@ -49,12 +49,13 @@ function dossierHtml(animal, rdvs, docs, opts = {}) {
   const conseilsHtml = `<h3 class="sub-title">${opts.admin ? 'Conseils' : 'Mes conseils'}</h3>
     ${cs.length ? CAT.map(([k, l]) => { const g = cs.filter((c) => c.categorie === k); return g.length ? `<p class="conseil-cat">${l}</p>${g.map(conseilLine).join('')}` : ''; }).join('')
       : `<p class="empty">${opts.admin ? 'Aucun conseil pour le moment. Ajoutez-en depuis l\'onglet Fiches conseils.' : 'Pas encore de conseils. Je les ajouterai ici après une séance.'}</p>`}`;
+  if (opts.admin) return dossierSuivi();
   return `<div class="dossier-cols"><section class="dossier-col">${conseilsHtml}</section><section class="dossier-col">${dossierSuivi()}</section></div>`;
 
   function dossierSuivi() { return `<h3 class="sub-title">Rendez-vous</h3>
     ${mine.length ? mine.map((r) => `<div class="item">${dateChip(r.starts_at)}<div class="grow"><b>${esc(r.reason || 'Consultation')}</b><small>${esc(rdvWhen(r))}</small>${r.admin_note ? `<small style="color:var(--brown-dark)">💬 ${esc(r.admin_note)}</small>` : ''}<div style="margin-top:4px">${statusBadge(r.status)}</div></div>
       ${ds.filter((d) => d.appointment_id === r.id).map((d) => `<div class="actions"><button type="button" class="btn btn-secondary btn-sm" data-open-doc="${d.id}">📄 Fiche</button></div>`).join('')}</div>`).join('') : '<p class="empty">Aucun rendez-vous.</p>'}
-    <h3 class="sub-title sub-title-row"><span>Comptes rendus et documents ${opts.admin ? `<button type="button" class="btn btn-primary btn-sm" data-add-doc="${animal.id}" style="margin-left:8px">Ajouter</button>` : ''}</span></h3>
+    <h3 class="sub-title sub-title-row"><span>${opts.admin ? 'Documents' : 'Comptes rendus et documents'} ${opts.admin ? `<button type="button" class="btn btn-primary btn-sm" data-add-doc="${animal.id}" style="margin-left:8px">Ajouter</button>` : ''}</span></h3>
     ${ds.length ? ds.map(docLine).join('') : '<p class="empty">Aucun document pour le moment.</p>'}`; }
 }
 
