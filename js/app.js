@@ -262,7 +262,7 @@ function initResourcesMenu() {
   });
 }
 
-// Page Photos : filtres par espèce et grande visionneuse (flèches, Échap, glisser sur téléphone)
+// Page Photos : grande visionneuse (flèches, Échap, glisser sur téléphone)
 function initPhotoGallery() {
   var gallery = document.querySelector('.photo-gallery');
   var box = document.getElementById('lightbox');
@@ -272,17 +272,8 @@ function initPhotoGallery() {
   var current = 0;
   var lastFocus = null;
 
-  document.querySelectorAll('.photo-filter').forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      var cat = chip.getAttribute('data-filter');
-      document.querySelectorAll('.photo-filter').forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
-      items.forEach(function (it) { it.hidden = cat !== 'tout' && it.getAttribute('data-cat') !== cat; });
-    });
-  });
-
-  function visibles() { return items.filter(function (it) { return !it.hidden; }); }
   function show(i) {
-    var list = visibles();
+    var list = items;
     current = (i + list.length) % list.length;
     var source = list[current].querySelector('img');
     img.src = source.src;
@@ -292,7 +283,7 @@ function initPhotoGallery() {
     lastFocus = document.activeElement;
     box.hidden = false;
     document.body.style.overflow = 'hidden';
-    show(visibles().indexOf(item));
+    show(items.indexOf(item));
     box.querySelector('.lightbox-close').focus();
   }
   function close() {

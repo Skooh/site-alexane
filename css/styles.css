@@ -2064,8 +2064,6 @@ textarea {
 .photos-page { padding-top: 40px; }
 .photos-intro p { color: var(--brown-mid); }
 .photos-intro { max-width: 720px; margin: 0 auto 32px; text-align: center; }
-.photos-intro .quicknav { justify-content: center; }
-.photo-filter[aria-pressed="true"] { background: var(--brown-dark); color: var(--white); border-color: var(--brown-dark); }
 .photo-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .photo-item[hidden] { display: none; }
 
