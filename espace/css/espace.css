@@ -375,3 +375,18 @@ td.fc-prec{font-size:13px;color:#7a4320;min-width:220px}
 .fc-choisir{font-size:14px}
 @media (max-width:700px){.fc-touches{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fc-touche{flex-direction:column;align-items:flex-start;justify-content:flex-start;font-size:13.5px;padding:10px;gap:6px;min-height:0}.fc-touche-ico{width:30px;height:30px;font-size:16px}.fc-touche-nom{min-width:0;overflow-wrap:break-word}.fc-touche[aria-pressed="true"]{padding:9.5px}}
 @media print{#fcFiche{margin-top:0;padding-top:0;border-top:0}}
+/* Fiches conseils : sélection pour la feuille de consultation */
+.fc-nom-ligne{display:block}
+.fc-ajout{display:inline-block;margin-top:6px;font:inherit;font-size:12.5px;font-weight:600;border:1.5px dashed var(--clay);background:#fff;color:var(--terracotta);border-radius:999px;padding:3px 10px;cursor:pointer;white-space:nowrap}
+.fc-ajout:hover{background:var(--cream)}
+.fc-ajout[aria-pressed="true"]{border-style:solid;background:var(--terracotta);border-color:var(--terracotta);color:#fff}
+.fc-ajout:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.fc-sel{position:sticky;bottom:10px;z-index:15;margin-top:18px;background:#fff;border:2px solid var(--terracotta);border-radius:var(--radius-md);padding:10px 12px;box-shadow:0 6px 22px rgba(60,40,25,.14)}
+.fc-sel-tete{color:var(--brown-dark);margin-bottom:4px;font-size:14px;cursor:pointer}
+.fc-sel-det:not([open]) .fc-sel-tete{margin-bottom:8px}.fc-sel-tete span{color:var(--brown-mid)}
+.fc-sel-liste{list-style:none;margin:0 0 8px;padding:0;max-height:18vh;overflow:auto;font-size:13px}
+.fc-sel-liste li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0;border-top:1px solid var(--sand)}
+.fc-sel-x{flex:none;border:0;background:none;font-size:20px;line-height:1;color:var(--brown-mid);cursor:pointer;padding:0 4px;min-width:28px;min-height:28px}
+.fc-sel-x:hover{color:var(--ko)}
+.fc-sel-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fc-sel-ok{font-size:13px;color:var(--ok)}

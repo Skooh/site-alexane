@@ -16,6 +16,10 @@
   const court = s => String(s).replace(/\s*\(.*?\)\s*/g, ' ').trim();
   const lire = () => { try { return localStorage.getItem('fc-animal') || 'tous'; } catch (_) { return 'tous'; } };
   let recherche = '', animal = lire(), ouverte = null;
+  // Sélection pour la feuille de consultation : [{ cle: 'trouble:index', texte }], gardée dans le navigateur.
+  let selection = (() => { try { const v = JSON.parse(localStorage.getItem('fc-selection') || '[]'); return Array.isArray(v) ? v.filter(x => x && x.cle && x.texte) : []; } catch (_) { return []; } })();
+  let selOuverte = window.innerWidth > 700; // liste dépliée sur ordinateur, repliée sur téléphone
+  const garderSel = () => { try { localStorage.setItem('fc-selection', JSON.stringify(selection)); } catch (_) {} };
   if (!['tous', 'chien', 'chat', 'cheval', 'bovin'].includes(animal)) animal = 'tous';
 
   // Produits du commerce (marque) d'un côté, compléments génériques de l'autre.
@@ -33,6 +37,16 @@
     if (c.marque) return { marque: c.marque === '—' ? '' : c.marque, nom: c.nom, pour: c.pour || 'Chien, chat' };
     return { marque: '', nom: c.nom, pour: 'Chien, chat' };
   }
+
+  // Ligne copiée sur la feuille : nom (marque) : dose ou remarque
+  function ligneFeuille(c) {
+    const p = estProduit(c) ? produit(c) : { nom: c.nom, marque: '' };
+    return `${p.nom}${p.marque ? ` (${p.marque})` : ''}${c.note ? ` : ${c.note}` : ''}`;
+  }
+  const btnAjout = (t, c) => {
+    const cle = `${t.id}:${t.complements.indexOf(c)}`, pris = selection.some(x => x.cle === cle);
+    return `<button type="button" class="fc-ajout no-print" data-cle="${cle}" aria-pressed="${pris}" aria-label="${pris ? 'Retirer de' : 'Ajouter à'} la feuille : ${e(estProduit(c) ? produit(c).nom : c.nom)}">${pris ? '✓ Sur la feuille' : '+ Feuille'}</button>`;
+  };
 
   // Case espèce : ✓ conseillé, « véto » seulement sur avis vétérinaire, ✗ à éviter, — non indiqué.
   function caseEspece(p, esp) {
@@ -81,7 +95,8 @@
         </div>
         <div id="fcTouches"></div>
       </div>
-      <div id="fcFiche"></div>`;
+      <div id="fcFiche"></div>
+      <div id="fcSel" class="fc-sel no-print" hidden></div>`;
     root.querySelectorAll('.fc-ani').forEach(b => b.onclick = () => {
       animal = b.dataset.a;
       try { localStorage.setItem('fc-animal', animal); } catch (_) {}
@@ -92,7 +107,47 @@
     });
     const s = root.querySelector('.fc-search');
     s.oninput = () => { recherche = s.value; touches(); };
-    touches(); fiche(ouverte);
+    touches(); fiche(ouverte); panier();
+  }
+
+  // Barre « Pour la feuille de consultation » en bas de l'écran
+  function panier() {
+    const z = root.querySelector('#fcSel');
+    z.hidden = !selection.length;
+    if (!selection.length) { z.innerHTML = ''; return; }
+    z.innerHTML = `
+      <details class="fc-sel-det"${selOuverte ? ' open' : ''}>
+        <summary class="fc-sel-tete"><strong>Pour la feuille de consultation</strong> <span>(${selection.length})</span></summary>
+        <ul class="fc-sel-liste">${selection.map(x => `<li><span>${e(x.texte)}</span><button type="button" class="fc-sel-x" data-cle="${e(x.cle)}" aria-label="Retirer : ${e(x.texte)}">×</button></li>`).join('')}</ul>
+      </details>
+      <div class="fc-sel-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-act="copier">Copier pour la feuille</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-act="vider">Vider</button>
+        <span class="fc-sel-ok" role="status"></span>
+      </div>`;
+    z.querySelector('.fc-sel-det').ontoggle = ev => { selOuverte = ev.target.open; };
+    z.querySelectorAll('.fc-sel-x').forEach(b => b.onclick = () => basculer(b.dataset.cle));
+    z.querySelector('[data-act=vider]').onclick = () => { selection = []; garderSel(); panier(); fiche(ouverte); };
+    z.querySelector('[data-act=copier]').onclick = async () => {
+      const txt = selection.map(x => `- ${x.texte}`).join('\n');
+      let ok = false;
+      try { await navigator.clipboard.writeText(txt); ok = true; } catch (_) {
+        const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); try { ok = document.execCommand('copy'); } catch (_) {} ta.remove();
+      }
+      z.querySelector('.fc-sel-ok').textContent = ok ? 'Copié : colle-le avec la photo de tes notes dans ton projet Claude.' : 'Copie impossible : sélectionne la liste à la main.';
+    };
+  }
+  function basculer(cle) {
+    const i = selection.findIndex(x => x.cle === cle);
+    if (i >= 0) selection.splice(i, 1);
+    else {
+      const [id, n] = cle.split(':'); const t = data.troubles.find(x => x.id === id); const c = t && t.complements[+n];
+      if (!c) return;
+      selection.push({ cle, texte: ligneFeuille(c) });
+    }
+    garderSel(); panier();
+    root.querySelectorAll(`.fc-ajout[data-cle="${cle}"]`).forEach(b => { const pris = i < 0; b.setAttribute('aria-pressed', String(pris)); b.textContent = pris ? '✓ Sur la feuille' : '+ Feuille'; b.setAttribute('aria-label', b.getAttribute('aria-label').replace(/^(Ajouter à|Retirer de)/, pris ? 'Retirer de' : 'Ajouter à')); });
   }
 
   function touches() {
@@ -161,7 +216,7 @@
         <div class="fc-tbl-wrap"><table class="fc-tbl">
           <thead><tr><th>Complément</th><th>À quoi ça sert</th><th>Conseil / remarque</th></tr></thead>
           <tbody>${comp.map(c => `<tr>
-            <th scope="row" data-label="Complément">${e(c.nom)}</th>
+            <th scope="row" data-label="Complément"><span class="fc-nom-ligne">${e(c.nom)}</span>${btnAjout(t, c)}</th>
             <td data-label="À quoi ça sert">${e(c.interet)}</td>
             <td data-label="Remarque">${c.note ? e(c.note) : '—'}</td>
           </tr>`).join('')}</tbody>
@@ -171,7 +226,7 @@
         <div class="fc-tbl-wrap"><table class="fc-tbl">
           <thead><tr><th>Produit</th><th>Marque</th>${tous ? '<th>Pour</th>' : ''}<th>Contenu et intérêt</th><th>Dose / remarque</th><th>Source</th></tr></thead>
           <tbody>${prod.map(c => { const p = produit(c); return `<tr>
-            <th scope="row" data-label="Produit">${e(p.nom)}</th>
+            <th scope="row" data-label="Produit"><span class="fc-nom-ligne">${e(p.nom)}</span>${btnAjout(t, c)}</th>
             <td data-label="Marque">${e(p.marque) || '—'}</td>
             ${tous ? `<td data-label="Pour">${p.pour}</td>` : ''}
             <td data-label="Contenu">${e(c.interet)}</td>
@@ -186,6 +241,7 @@
         <p class="fc-mention">Conseils de naturopathie à adapter à chaque animal. Doses : suivre le fabricant. Ne remplace pas un avis vétérinaire.</p>
       </article>`;
     zone.querySelector('[data-act=print]').onclick = () => { zone.querySelector('.fc-regles').open = true; window.print(); };
+    zone.querySelectorAll('.fc-ajout').forEach(b => b.onclick = () => basculer(b.dataset.cle));
   }
 
   page();
