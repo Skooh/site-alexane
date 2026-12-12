@@ -43,12 +43,23 @@
     const p = estProduit(c) ? produit(c) : { nom: c.nom, marque: '' };
     return `${p.nom}${p.marque ? ` (${p.marque})` : ''}`;
   }
+  // Plante : nom, puis ses précautions
+  const lignePlante = p => `${p.nom}${p.precautions ? ` : ${p.precautions}` : ''}`;
+  // Clé d'un élément : « trouble:3 » pour un complément ou produit, « trouble:p3 » pour une plante
+  function element(cle) {
+    const [id, n] = cle.split(':'); const t = data.troubles.find(y => y.id === id);
+    if (!t || !n) return null;
+    if (n[0] === 'p') { const p = t.plantes[+n.slice(1)]; return p ? { nom: p.nom, texte: lignePlante(p) } : null; }
+    const c = t.complements[+n]; return c ? { nom: estProduit(c) ? produit(c).nom : c.nom, texte: ligneFeuille(c) } : null;
+  }
   // Sélection déjà enregistrée : on remet le texte au format actuel
-  selection = selection.map(x => { const [id, n] = x.cle.split(':'); const t = data.troubles.find(y => y.id === id); const c = t && t.complements[+n]; return c ? { cle: x.cle, texte: ligneFeuille(c) } : x; }); garderSel();
-  const btnAjout = (t, c) => {
-    const cle = `${t.id}:${t.complements.indexOf(c)}`, pris = selection.some(x => x.cle === cle);
-    return `<button type="button" class="fc-ajout no-print" data-cle="${cle}" aria-pressed="${pris}" aria-label="${pris ? 'Retirer de' : 'Ajouter à'} la feuille : ${e(estProduit(c) ? produit(c).nom : c.nom)}">${pris ? '✓ Sur la feuille' : '+ Feuille'}</button>`;
+  selection = selection.map(x => { const el = element(x.cle); return el ? { cle: x.cle, texte: el.texte } : x; }); garderSel();
+  const btnCle = cle => {
+    const pris = selection.some(x => x.cle === cle), el = element(cle);
+    return `<button type="button" class="fc-ajout no-print" data-cle="${cle}" aria-pressed="${pris}" aria-label="${pris ? 'Retirer de' : 'Ajouter à'} la feuille : ${e(el ? el.nom : '')}">${pris ? '✓ Sur la feuille' : '+ Feuille'}</button>`;
   };
+  const btnAjout = (t, c) => btnCle(`${t.id}:${t.complements.indexOf(c)}`);
+  const btnPlante = (t, p) => btnCle(`${t.id}:p${t.plantes.indexOf(p)}`);
 
   // Case espèce : ✓ conseillé, « véto » seulement sur avis vétérinaire, ✗ à éviter, — non indiqué.
   function caseEspece(p, esp) {
@@ -144,9 +155,9 @@
     const i = selection.findIndex(x => x.cle === cle);
     if (i >= 0) selection.splice(i, 1);
     else {
-      const [id, n] = cle.split(':'); const t = data.troubles.find(x => x.id === id); const c = t && t.complements[+n];
-      if (!c) return;
-      selection.push({ cle, texte: ligneFeuille(c) });
+      const el = element(cle);
+      if (!el) return;
+      selection.push({ cle, texte: el.texte });
     }
     garderSel(); panier();
     root.querySelectorAll(`.fc-ajout[data-cle="${cle}"]`).forEach(b => { const pris = i < 0; b.setAttribute('aria-pressed', String(pris)); b.textContent = pris ? '✓ Sur la feuille' : '+ Feuille'; b.setAttribute('aria-label', b.getAttribute('aria-label').replace(/^(Ajouter à|Retirer de)/, pris ? 'Retirer de' : 'Ajouter à')); });
@@ -204,7 +215,7 @@
           <tbody>${plantes.map(p => {
             const veto = !tous && caseEspece(p, a)[0] === 'veto';
             return `<tr>
-            <th scope="row" data-label="Plante">${e(p.nom)}${veto ? ' <span class="fc-badge">avec accord du véto</span>' : ''}</th>
+            <th scope="row" data-label="Plante"><span class="fc-nom-ligne">${e(p.nom)}${veto ? ' <span class="fc-badge">avec accord du véto</span>' : ''}</span>${btnPlante(t, p)}</th>
             <td data-label="À quoi ça sert">${e(p.interet)}</td>
             ${tous ? ESPECES.map(([k, l]) => { const [c, v] = caseEspece(p, k); return `<td class="fc-esp fc-${c}" data-label="${l}">${v}</td>`; }).join('') : ''}
             <td data-label="Précautions" class="fc-prec">${p.precautions ? e(p.precautions) : '—'}</td>
