@@ -1,4 +1,4 @@
-// Onglet « Fiches conseils » : tableau récapitulatif des troubles, puis une fiche en tableaux par trouble.
+// Onglet « Fiches conseils » : une touche par trouble ; la fiche du trouble choisi (en tableaux) s'affiche dessous.
 // Le choix de l'animal (chien, chat, cheval) filtre tout : troubles, plantes, compléments, produits, conseils.
 // Données dans fiches-conseils.js (window.FICHES_CONSEILS).
 (function () {
@@ -15,7 +15,7 @@
   const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const court = s => String(s).replace(/\s*\(.*?\)\s*/g, ' ').trim();
   const lire = () => { try { return localStorage.getItem('fc-animal') || 'tous'; } catch (_) { return 'tous'; } };
-  let filtre = 'tous', recherche = '', animal = lire(), ouverte = null;
+  let recherche = '', animal = lire(), ouverte = null;
   if (!['tous', 'chien', 'chat', 'cheval', 'bovin'].includes(animal)) animal = 'tous';
 
   // Produits du commerce (marque) d'un côté, compléments génériques de l'autre.
@@ -47,7 +47,7 @@
   const plantePour = (p, a) => a === 'tous' || ['oui', 'veto'].includes(caseEspece(p, a)[0]);
   const compPour = (c, a) => {
     if (a === 'tous') return true;
-    if (estProduit(c)) return norm(produit(c).pour).includes(a);
+    if (estProduit(c)) { const pour = norm(produit(c).pour); return pour.includes(a) || MOTS[a].test(pour); } // « Vache » compte pour bovin
     return c.especes ? norm(c.especes).includes(a) : a !== 'bovin'; // sans précision : chien, chat, cheval
   };
   // Un conseil qui commence par « Cheval : … » ou « Chat (surtout mâle) … : » ne concerne que cet animal.
@@ -66,61 +66,58 @@
       <button type="button" class="fc-ani" data-a="tous" aria-pressed="${animal === 'tous'}">Tous</button>
     </div>`;
   }
-  function brancherAnimal() {
-    root.querySelectorAll('.fc-ani').forEach(b => b.onclick = () => {
-      animal = b.dataset.a;
-      try { localStorage.setItem('fc-animal', animal); } catch (_) {}
-      ouverte ? fiche(ouverte, true) : liste();
-    });
-  }
 
   function texteFiche(t) {
     return norm([t.nom, t.resume, ...t.plantes.map(p => p.nom + ' ' + p.interet), ...t.complements.map(c => c.nom + ' ' + c.interet)].join(' '));
   }
 
-  function liste() {
-    ouverte = null;
-    const q = norm(recherche.trim());
-    const items = data.troubles.filter(t => (filtre === 'tous' || t.type === filtre) && troublePour(t, animal) && (!q || texteFiche(t).includes(q)));
-    const ordre = { locomoteur: 0, visceral: 1, autre: 2 };
-    items.sort((x, y) => ordre[x.type] - ordre[y.type] || x.nom.localeCompare(y.nom, 'fr'));
+  // Page : choix de l'animal et recherche, une touche par trouble (rangées par type), la fiche ouverte dessous.
+  function page() {
     root.innerHTML = `
-      ${choixAnimal()}
-      <div class="fc-bar">
-        <div class="fc-filtres" role="group" aria-label="Type de trouble">
-          ${Object.entries(TYPES).map(([k, v]) => `<button type="button" class="chip fc-chip" data-f="${k}" aria-pressed="${k === filtre}">${v}</button>`).join('')}
+      <div class="no-print">
+        ${choixAnimal()}
+        <div class="fc-bar">
+          <input type="search" class="inp fc-search" placeholder="Rechercher (plante, trouble, ESC…)" value="${e(recherche)}" aria-label="Rechercher un trouble">
         </div>
-        <input type="search" class="inp fc-search" placeholder="Rechercher (plante, trouble, ESC…)" value="${e(recherche)}" aria-label="Rechercher">
+        <div id="fcTouches"></div>
       </div>
-      <p class="fc-aide">${animal === 'tous' ? 'Choisis un animal pour ne voir que ce qui lui convient. ' : `Seulement ce qui convient pour ${NOM[animal]}. `}Clique sur un trouble pour ouvrir sa fiche.</p>
-      ${items.length ? `<div class="fc-tbl-wrap"><table class="fc-tbl fc-recap">
-        <thead><tr><th>Trouble</th><th>Plantes</th><th>Compléments</th><th>Produits du commerce</th></tr></thead>
-        <tbody>${items.map(t => {
-          const comp = t.complements.filter(c => !estProduit(c) && compPour(c, animal)).map(c => court(c.nom));
-          const prod = t.complements.filter(c => estProduit(c) && compPour(c, animal)).map(c => court(produit(c).nom));
-          const pl = t.plantes.filter(p => plantePour(p, animal)).map(p => court(p.nom));
-          return `<tr class="fc-ligne" data-id="${t.id}" tabindex="0">
-            <td data-label="Trouble"><span class="fc-trouble"><span aria-hidden="true">${t.icone}</span> <strong>${e(t.nom)}</strong></span><span class="fc-tag fc-${t.type}">${TYPES[t.type]}</span></td>
-            <td data-label="Plantes">${pl.length ? e(pl.join(', ')) : '—'}</td>
-            <td data-label="Compléments">${comp.length ? e(comp.join(', ')) : '—'}</td>
-            <td data-label="Produits">${prod.length ? e(prod.join(', ')) : '—'}</td>
-          </tr>`;
-        }).join('')}</tbody></table></div>` : '<p class="empty">Aucune fiche ne correspond.</p>'}`;
-
-    brancherAnimal();
-    root.querySelectorAll('.fc-chip').forEach(b => b.onclick = () => { filtre = b.dataset.f; liste(); });
+      <div id="fcFiche"></div>`;
+    root.querySelectorAll('.fc-ani').forEach(b => b.onclick = () => {
+      animal = b.dataset.a;
+      try { localStorage.setItem('fc-animal', animal); } catch (_) {}
+      root.querySelectorAll('.fc-ani').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.a === animal)));
+      const t = data.troubles.find(x => x.id === ouverte);
+      if (t && !troublePour(t, animal)) ouverte = null; // trouble qui ne concerne pas cet animal : on referme
+      touches(); fiche(ouverte);
+    });
     const s = root.querySelector('.fc-search');
-    s.oninput = () => { recherche = s.value; const pos = s.selectionStart; liste(); const n = root.querySelector('.fc-search'); n.focus(); n.setSelectionRange(pos, pos); };
-    root.querySelectorAll('.fc-ligne').forEach(r => {
-      r.onclick = () => fiche(r.dataset.id);
-      r.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); fiche(r.dataset.id); } };
+    s.oninput = () => { recherche = s.value; touches(); };
+    touches(); fiche(ouverte);
+  }
+
+  function touches() {
+    const q = norm(recherche.trim());
+    const items = data.troubles.filter(t => troublePour(t, animal) && (!q || texteFiche(t).includes(q)));
+    const zone = root.querySelector('#fcTouches');
+    const groupes = ['locomoteur', 'visceral', 'autre'].map(type => [type, items.filter(t => t.type === type).sort((x, y) => x.nom.localeCompare(y.nom, 'fr'))]).filter(([, l]) => l.length);
+    zone.innerHTML = groupes.length ? groupes.map(([type, l]) => `
+      <div class="fc-groupe">
+        <h3 class="fc-groupe-titre"><span class="fc-tag fc-${type}">${TYPES[type]}</span></h3>
+        <div class="fc-touches">${l.map(t => `<button type="button" class="fc-touche" data-id="${t.id}" aria-pressed="${t.id === ouverte}"><span aria-hidden="true">${t.icone}</span> ${e(t.nom)}</button>`).join('')}</div>
+      </div>`).join('') : '<p class="empty">Aucun trouble ne correspond.</p>';
+    zone.querySelectorAll('.fc-touche').forEach(b => b.onclick = () => {
+      ouverte = b.dataset.id;
+      zone.querySelectorAll('.fc-touche').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.id === ouverte)));
+      fiche(ouverte);
+      const f = root.querySelector('#fcFiche');
+      if (f.getBoundingClientRect().top > window.innerHeight * 0.6) f.scrollIntoView({ block: 'start', behavior: 'smooth' });
     });
   }
 
-  function fiche(id, garderPosition) {
+  function fiche(id) {
+    const zone = root.querySelector('#fcFiche');
     const t = data.troubles.find(x => x.id === id);
-    if (!t) return liste();
-    ouverte = id;
+    if (!t) { zone.innerHTML = `<p class="fc-aide fc-choisir">${animal === 'tous' ? 'Choisis un animal pour ne voir que ce qui lui convient, puis ' : `Seulement ce qui convient pour ${NOM[animal]}. `}${animal === 'tous' ? 'clique' : 'Clique'} sur un trouble pour voir sa fiche.</p>`; return; }
     const a = animal, tous = a === 'tous';
     const plantes = t.plantes.filter(p => plantePour(p, a));
     const eviter = tous ? [] : t.plantes.filter(p => caseEspece(p, a)[0] === 'non');
@@ -131,12 +128,10 @@
     const pasPour = !troublePour(t, a);
     let num = 0;
 
-    root.innerHTML = `
+    zone.innerHTML = `
       <div class="fc-nav no-print">
-        <button type="button" class="btn btn-secondary btn-sm" data-act="retour">← Tous les troubles</button>
         <button type="button" class="btn btn-secondary btn-sm" data-act="print">Imprimer / PDF</button>
       </div>
-      <div class="no-print">${choixAnimal()}</div>
       <article class="fc-fiche">
         <header class="fc-head">
           <span class="fc-ico" aria-hidden="true">${t.icone}</span>
@@ -190,11 +185,8 @@
         <details class="fc-regles"><summary>Règles de sécurité${tous ? ' valables pour toutes les fiches' : ` pour ${NOM[a]}`}</summary><ul>${regles.map(r => `<li>${e(r)}</li>`).join('')}</ul></details>
         <p class="fc-mention">Conseils de naturopathie à adapter à chaque animal. Doses : suivre le fabricant. Ne remplace pas un avis vétérinaire.</p>
       </article>`;
-    brancherAnimal();
-    root.querySelector('[data-act=retour]').onclick = () => { liste(); root.scrollIntoView({ block: 'start' }); };
-    root.querySelector('[data-act=print]').onclick = () => { root.querySelector('.fc-regles').open = true; window.print(); };
-    if (!garderPosition) root.scrollIntoView({ block: 'start' });
+    zone.querySelector('[data-act=print]').onclick = () => { zone.querySelector('.fc-regles').open = true; window.print(); };
   }
 
-  liste();
+  page();
 })();

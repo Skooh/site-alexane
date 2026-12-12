@@ -809,24 +809,24 @@ window.FICHES_CONSEILS = {
     },
     {
       id: 'vulve',
-      nom: 'Déchirures de la vulve (jument)',
+      nom: 'Déchirures de la vulve (vache, jument)',
       type: 'visceral',
-      especes: ['cheval'],
+      especes: ['bovin', 'cheval'],
       icone: '🩹',
-      resume: "Petites déchirures de la vulve après un poulinage, une saillie ou un coup. La plupart cicatrisent bien si la zone reste propre ; on aide la cicatrisation et on surveille l'infection.",
+      resume: "Petites déchirures de la vulve après un vêlage, un poulinage, une saillie ou un coup. La plupart cicatrisent bien si la zone reste propre ; on aide la cicatrisation et on surveille l'infection.",
       plantes: [
-        { nom: 'Calendula (usage externe)', interet: 'Cicatrisant et apaisant, en crème ou en lotion sur la peau de la vulve.', especes: 'cheval', precautions: "Usage externe, sur la peau seulement, pas à l'intérieur du vagin. Zone propre." },
-        { nom: 'Aloe vera (gel, usage externe)', interet: 'Apaise et aide la peau à se refermer.', especes: 'cheval', precautions: 'Gel pur, sans alcool ni parfum.' }
+        { nom: 'Calendula (usage externe)', interet: 'Cicatrisant et apaisant, en crème ou en lotion sur la peau de la vulve.', especes: 'bovin, cheval', precautions: "Usage externe, sur la peau seulement, pas à l'intérieur du vagin. Zone propre." },
+        { nom: 'Aloe vera (gel, usage externe)', interet: 'Apaise et aide la peau à se refermer.', especes: 'bovin, cheval', precautions: 'Gel pur, sans alcool ni parfum.' }
       ],
       complements: [
-        { marque: '—', pour: 'Cheval', nom: 'Vagisant', interet: 'Aide à la cicatrisation des déchirures de la vulve.', note: "Produit utilisé par Alexane. Composition et mode d'emploi à vérifier sur l'étiquette." },
-        { especes: 'cheval', nom: 'Zinc, vitamine C', interet: 'Participent à la cicatrisation de la peau et des muqueuses.', note: '' }
+        { marque: '—', pour: 'Vache, cheval', nom: 'Vagisant', interet: 'Aide à la cicatrisation des déchirures de la vulve.', note: "Je l'utilise surtout chez la vache. Composition et mode d'emploi à vérifier sur l'étiquette." },
+        { especes: 'bovin, cheval', nom: 'Zinc, vitamine C', interet: 'Participent à la cicatrisation de la peau et des muqueuses.', note: '' }
       ],
       vigilance: [
-        "Déchirure profonde, qui saigne, ou qui touche l'anus ou le rectum (crottins qui sortent par la vulve) : URGENCE vétérinaire, chirurgie.",
-        "Gonflement important, écoulement malodorant, fièvre, jument abattue : infection, vétérinaire.",
+        "Déchirure profonde, qui saigne, ou qui touche l'anus ou le rectum (bouses ou crottins qui sortent par la vulve) : URGENCE vétérinaire, chirurgie.",
+        "Gonflement important, écoulement malodorant, fièvre, vache ou jument abattue : infection, vétérinaire.",
         "Garder la queue propre (bandage de queue) et la zone sans crottins. Vulve mal refermée : le vétérinaire peut proposer une suture de Caslick pour protéger l'utérus.",
-        "Après un poulinage difficile, une jument qui se déplace mal (bassin, sacrum) peut avoir besoin de l'ostéopathe, une fois le vétérinaire passé."
+        "Après un vêlage ou un poulinage difficile, une vache ou une jument qui se déplace mal (bassin, sacrum) peut avoir besoin de l'ostéopathe, une fois le vétérinaire passé."
       ]
     },
     {
