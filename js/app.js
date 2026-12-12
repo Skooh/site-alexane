@@ -269,7 +269,6 @@ function initPhotoGallery() {
   if (!gallery || !box) return;
   var items = Array.prototype.slice.call(gallery.querySelectorAll('.photo-item'));
   var img = box.querySelector('img');
-  var caption = box.querySelector('figcaption');
   var current = 0;
   var lastFocus = null;
 
@@ -288,7 +287,6 @@ function initPhotoGallery() {
     var source = list[current].querySelector('img');
     img.src = source.src;
     img.alt = source.alt;
-    caption.textContent = source.alt;
   }
   function open(item) {
     lastFocus = document.activeElement;
