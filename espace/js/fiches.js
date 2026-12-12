@@ -159,9 +159,12 @@
     try { [clients, animaux] = await Promise.all([API.clients(), API.animals()]); } catch (err) { toast(err.message); return; }
     const groupes = clients.map((c) => [c, animaux.filter((a) => a.owner_id === c.id).sort((x, y) => x.name.localeCompare(y.name, 'fr'))]).filter(([, l]) => l.length);
     if (!groupes.length) { toast('Aucun animal enregistré.'); return; }
-    openModal('Ajouter au dossier d\'un animal', `
-      <div class="field"><label for="fcA">Animal *</label><select class="inp" id="fcA" name="animal" required><option value="">Choisir…</option>
-        ${groupes.map(([c, l]) => `<optgroup label="${e(c.full_name || c.email)}">${l.map((a) => `<option value="${a.id}">${e(a.name)}</option>`).join('')}</optgroup>`).join('')}</select></div>
+    const sans = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const m = openModal('Ajouter au dossier d\'un animal', `
+      <div class="field"><label for="fcC">Client *</label>
+        <input class="inp" id="fcC" type="search" autocomplete="off" placeholder="Tape un nom, un email ou un téléphone" />
+        <div class="fc-cli-res" id="fcCRes" role="listbox"></div></div>
+      <div class="field"><label for="fcA">Animal *</label><select class="inp" id="fcA" name="animal" required disabled><option value="">Choisis d'abord le client</option></select></div>
       <p class="hint" style="margin:0">${selection.length} élément${selection.length > 1 ? 's' : ''} : le client les verra dans le dossier de son animal, rubrique « Mes conseils ».</p>`,
     async (fd) => {
       const a = animaux.find((x) => x.id === fd.get('animal'));
@@ -172,6 +175,24 @@
       if (rows.length) await API.addConseils(rows);
       toast(rows.length ? `Ajouté au dossier de ${a.name}` : `Déjà dans le dossier de ${a.name}`);
     }, 'Ajouter');
+    const champ = m.form.querySelector('#fcC'), res = m.form.querySelector('#fcCRes'), sel = m.form.querySelector('#fcA');
+    const choisir = (c, l) => {
+      champ.value = c.full_name || c.email; res.innerHTML = '';
+      sel.disabled = false;
+      sel.innerHTML = (l.length > 1 ? '<option value="">Choisir…</option>' : '') + l.map((a) => `<option value="${a.id}">${e(a.name)}</option>`).join('');
+      sel.focus();
+    };
+    champ.addEventListener('input', () => {
+      sel.disabled = true; sel.innerHTML = '<option value="">Choisis d\'abord le client</option>';
+      const q = sans(champ.value.trim()), qt = champ.value.replace(/\D/g, '');
+      if (q.length < 2) { res.innerHTML = ''; return; }
+      const trouves = groupes.filter(([c]) => sans(c.full_name).includes(q) || sans(c.email).includes(q) || (qt.length >= 3 && String(c.phone || '').replace(/\D/g, '').includes(qt))).slice(0, 8);
+      res.innerHTML = trouves.length ? trouves.map(([c, l], i) => `<button type="button" class="fc-cli" data-i="${i}"><b>${e(c.full_name || c.email)}</b><small>${e(l.map((a) => a.name).join(', '))}</small></button>`).join('')
+        : '<p class="hint" style="margin:6px 0 0">Aucun client trouvé.</p>';
+      res.querySelectorAll('.fc-cli').forEach((b) => b.onclick = () => choisir(...trouves[+b.dataset.i]));
+    });
+    champ.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); const b = res.querySelector('.fc-cli'); if (b) b.click(); } });
+    champ.focus();
   }
   function basculer(cle) {
     const i = selection.findIndex(x => x.cle === cle);

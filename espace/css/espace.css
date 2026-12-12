@@ -402,3 +402,8 @@ td.fc-prec{font-size:13px;color:#7a4320;min-width:220px}
 .conseil small{display:block;color:var(--brown-mid);font-size:12.5px;margin-top:2px}
 .conseil small.conseil-detail{color:var(--brown-dark);font-size:13px}
 @media (max-width:760px){.dossier-cols{grid-template-columns:1fr;gap:14px}.dossier-col{padding:2px 12px 12px}}
+/* Fiches conseils : recherche du client avant le choix de l'animal */
+.fc-cli-res{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.fc-cli{display:block;width:100%;text-align:left;padding:8px 12px;border:1px solid var(--sand);border-radius:var(--radius-md);background:#fff;cursor:pointer;font:inherit;color:var(--brown-dark)}
+.fc-cli:hover,.fc-cli:focus-visible{border-color:var(--terracotta);background:#fbf4ee}
+.fc-cli small{display:block;color:var(--brown-mid);font-size:12.5px}
