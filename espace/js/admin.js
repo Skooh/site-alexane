@@ -149,7 +149,7 @@
 
   // Confirmer une demande, ou modifier un RDV confirmé
   function confirmModal(r) {
-    openModal(r.status === 'requested' ? 'Confirmer la demande' : 'Modifier le rendez-vous', `
+    const m = openModal(r.status === 'requested' ? 'Confirmer la demande' : 'Modifier le rendez-vous', `
       <p style="margin-top:0"><b>${esc(clientName(r))}</b> · ${esc(r.animal?.name || '')}<br><small style="color:var(--brown-mid)">${esc(r.reason || '')}</small></p>
       ${r.client_note ? `<div class="msg info">📝 ${esc(r.client_note)}</div>` : ''}
       <div class="row2"><div class="field"><label for="c-d">Date</label><input class="inp" id="c-d" type="date" name="date" required value="${localDate(r.starts_at)}"></div>
@@ -161,6 +161,17 @@
       await API.updateAppointment(r.id, { starts_at: toIso(fd.get('date'), fd.get('time')), duration_min: +fd.get('duration_min'), location: fd.get('location').trim(), admin_note: fd.get('admin_note').trim() || null, status: 'confirmed' });
       toast('Rendez-vous confirmé'); await load();
     }, 'Confirmer');
+    if (r.status === 'requested') return;
+    // Annuler (le client le voit annulé) ou supprimer définitivement (créé par erreur)
+    const zone = document.createElement('div');
+    zone.className = 'rdv-suppr';
+    zone.innerHTML = '<button type="button" class="btn btn-danger btn-sm" data-act="annuler">Annuler le rendez-vous</button><button type="button" class="btn btn-danger btn-sm" data-act="supprimer">Supprimer définitivement</button>';
+    m.form.querySelector('.form-actions').prepend(zone);
+    zone.querySelector('[data-act=annuler]').onclick = () => { m.close(); refuseModal(r); };
+    zone.querySelector('[data-act=supprimer]').onclick = async () => {
+      if (!confirm(`Supprimer définitivement le rendez-vous de ${r.animal?.name || clientName(r)} du ${fmtFull(r.starts_at)} ? Il disparaîtra pour vous et pour le client, sans retour possible.`)) return;
+      try { await API.deleteAppointment(r.id); m.close(); toast('Rendez-vous supprimé'); await load(); } catch (err) { toast(err.message); }
+    };
   }
 
   function refuseModal(r) {

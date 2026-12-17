@@ -407,3 +407,5 @@ td.fc-prec{font-size:13px;color:#7a4320;min-width:220px}
 .fc-cli{display:block;width:100%;text-align:left;padding:8px 12px;border:1px solid var(--sand);border-radius:var(--radius-md);background:#fff;cursor:pointer;font:inherit;color:var(--brown-dark)}
 .fc-cli:hover,.fc-cli:focus-visible{border-color:var(--terracotta);background:#fbf4ee}
 .fc-cli small{display:block;color:var(--brown-mid);font-size:12.5px}
+/* Fenêtre « Modifier le rendez-vous » : annuler ou supprimer, à gauche */
+.rdv-suppr{display:flex;gap:8px;flex-wrap:wrap;width:100%;padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid var(--sand)}
