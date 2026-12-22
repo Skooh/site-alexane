@@ -31,34 +31,6 @@ function initZoneMap() {
   }
 
   const BASE = [43.6603, -1.3053]; // Saint-Vincent-de-Tyrosse
-  const towns = [
-    ['Saint-Vincent-de-Tyrosse', 43.6603, -1.3053],
-    ['Capbreton', 43.642, -1.434],
-    ['Hossegor', 43.664, -1.396],
-    ['Seignosse', 43.69, -1.374],
-    ['Soustons', 43.752, -1.328],
-    ['Léon', 43.877, -1.302],
-    ['Castets', 43.881, -1.146],
-    ['Labenne', 43.596, -1.427],
-    ['Tarnos', 43.541, -1.461],
-    ['Bayonne', 43.4933, -1.4748],
-    ['Anglet', 43.485, -1.514],
-    ['Biarritz', 43.4832, -1.5586],
-    ['Saint-Jean-de-Luz', 43.388, -1.6636],
-    ['Hendaye', 43.359, -1.7746],
-    ['Ustaritz', 43.396, -1.456],
-    ['Cambo-les-Bains', 43.36, -1.403],
-    ['Hasparren', 43.386, -1.305],
-    ['Saint-Palais', 43.329, -1.033],
-    ['Peyrehorade', 43.549, -1.115],
-    ['Salies-de-Béarn', 43.475, -0.925],
-    ['Orthez', 43.488, -0.772],
-    ['Dax', 43.71, -1.053],
-    ['Saint-Paul-lès-Dax', 43.726, -1.051],
-    ['Pouillon', 43.604, -1.002],
-    ['Tartas', 43.833, -0.807],
-    ['Morcenx', 44.035, -0.913]
-  ];
 
   // Set an initial view before adding any layers: Leaflet can only project
   // points once the map has a center/zoom, otherwise circle/marker layers
@@ -85,19 +57,6 @@ function initZoneMap() {
     fillColor: '#C9A079',
     fillOpacity: 0.1
   }).addTo(map);
-
-  // Each served commune, coloured in the brand dark.
-  towns.forEach(function (t) {
-    L.circleMarker([t[1], t[2]], {
-      radius: 6,
-      color: '#FFFFFF',
-      weight: 1.5,
-      fillColor: '#3A2A1A',
-      fillOpacity: 1
-    })
-      .addTo(map)
-      .bindTooltip(t[0], { direction: 'top', offset: [0, -4] });
-  });
 
   map.fitBounds(radius.getBounds(), { padding: [16, 16] });
 }
@@ -248,7 +207,6 @@ function initProcessScroller() {
 
   updateFromScroll();
 }
-
 
 // Menu « Ressources » : s'ouvre au survol (ordinateur) ou au toucher/clavier ; ferme en cliquant ailleurs ou avec Échap
 function initResourcesMenu() {
