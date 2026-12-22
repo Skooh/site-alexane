@@ -25,7 +25,7 @@
     { id: 'apres-midi', label: 'Après-midi', heure: '14:00' },
     { id: 'fin', label: 'Fin de journée', heure: '17:30' }
   ];
-  var ESPECES = [['cheval', 'Cheval / équidé'], ['bovin', 'Bovin'], ['chien', 'Chien'], ['chat', 'Chat'], ['nac', 'NAC'], ['autre', 'Autre']];
+  var ESPECES = [['cheval', 'Cheval / équin'], ['bovin', 'Bovin'], ['chien', 'Chien'], ['chat', 'Chat'], ['nac', 'NAC'], ['autre', 'Autre']];
   var HORIZON_JOURS = 90;
 
   var sb = (window.supabase && cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY)

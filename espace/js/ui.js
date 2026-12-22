@@ -3,7 +3,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const SPECIES = { cheval: ['Cheval / équidé', '🐴'], bovin: ['Bovin', '🐮'], chien: ['Chien', '🐶'], chat: ['Chat', '🐱'], nac: ['NAC', '🐰'], autre: ['Autre', '🐾'] };
+const SPECIES = { cheval: ['Cheval / équin', '🐴'], bovin: ['Bovin', '🐮'], chien: ['Chien', '🐶'], chat: ['Chat', '🐱'], nac: ['NAC', '🐰'], autre: ['Autre', '🐾'] };
 const SEX = { femelle: 'Femelle', male: 'Mâle', hongre: 'Hongre', castre: 'Mâle castré' };
 const STATUS = { requested: 'En attente de confirmation', confirmed: 'Confirmé', cancelled: 'Annulé', done: 'Effectué' };
 
