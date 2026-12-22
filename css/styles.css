@@ -2166,3 +2166,7 @@ textarea.rdv-input { min-height: 84px; resize: vertical; }
   .rdv-grid { gap: 4px; }
   .rdv-day { border-radius: 9px; font-size: 0.9rem; }
 }
+
+/* Carte de zone : noms des principales villes */
+#zone-map .leaflet-tooltip.zone-label{background:rgba(255,255,255,.88);border:0;box-shadow:0 1px 3px rgba(0,0,0,.2);color:#3A2A1A;font-weight:600;font-size:11px;padding:1px 5px;border-radius:4px}
+#zone-map .leaflet-tooltip.zone-label::before{display:none}

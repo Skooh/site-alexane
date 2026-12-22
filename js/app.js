@@ -87,6 +87,9 @@ function initZoneMap() {
     fillOpacity: 0.22
   }).addTo(map);
 
+  // Principales villes : nom toujours affiché pour se repérer.
+  const LABELS = ['Saint-Vincent-de-Tyrosse', 'Dax', 'Bayonne', 'Saint-Jean-de-Luz', 'Soustons', 'Peyrehorade', 'Orthez', 'Hasparren', 'Morcenx', 'Pau', 'Mont-de-Marsan', 'Oloron-Sainte-Marie', 'Saint-Jean-Pied-de-Port'];
+
   // Each served commune, coloured in the brand dark.
   towns.forEach(function (t) {
     L.circleMarker([t[1], t[2]], {
@@ -97,11 +100,15 @@ function initZoneMap() {
       fillOpacity: 1
     })
       .addTo(map)
-      .bindTooltip(t[0], { direction: 'top', offset: [0, -4] });
+      .bindTooltip(t[0], LABELS.indexOf(t[0]) >= 0
+        ? { permanent: true, direction: 'right', offset: [6, 0], className: 'zone-label' }
+        : { direction: 'top', offset: [0, -4] });
   });
 
 
-  map.fitBounds(radius.getBounds(), { padding: [16, 16] });
+  // Cadrage serré sur les communes desservies (côté français) pour qu'on
+  // reconnaisse les villes, plutôt que sur tout le cercle (océan, Espagne).
+  map.fitBounds(L.latLngBounds(towns.map(function (t) { return [t[1], t[2]]; })), { padding: [24, 24] });
 }
 
 function initBurgerMenu() {
