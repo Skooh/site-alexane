@@ -1014,6 +1014,35 @@ window.FICHES_CONSEILS = {
     ]
   });
 
+  F.troubles.push({
+    id: 'neuro',
+    nom: 'Troubles neuromusculaires (cheval)',
+    type: 'locomoteur',
+    especes: ['cheval'],
+    icone: '⚡',
+    resume: "Wobbler, shivering, harper : troubles de la coordination ou mouvements anormaux des membres. Toujours après un diagnostic vétérinaire. L'ostéopathie accompagne le confort et les compensations, les compléments soutiennent nerfs et muscles.",
+    plantes: garder([
+      reprendre('arthrose', 'plantes', 'Curcuma'),
+      reprendre('arthrose', 'plantes', 'Harpagophytum'),
+      reprendre('arthrose', 'plantes', 'Cassis')
+    ]),
+    complements: garder([
+      { especes: 'cheval', nom: 'Vitamine E naturelle', interet: "Antioxydant des nerfs et des muscles : base du soutien dans les troubles neurologiques (wobbler, shivering).", note: "Forme naturelle, à forte dose seulement sur conseil vétérinaire (dosage sanguin possible)." },
+      { especes: 'cheval', nom: 'Vitamines B (B1, B12)', interet: 'Soutien du système nerveux.', note: '' },
+      { especes: 'cheval', nom: 'Magnésium', interet: 'Détente musculaire, utile en cas de harper et de contractions anormales.', note: '' },
+      { especes: 'cheval', nom: 'Oméga-3', interet: 'Effet anti-inflammatoire de fond (encolure du wobbler).', note: '' },
+      { especes: 'cheval', nom: 'Huile végétale à la place des céréales', interet: "Certains chevaux shivering vont mieux avec une ration pauvre en amidon, comme pour la PSSM.", note: 'Introduire progressivement.' },
+      reprendre('immunite', 'complements', 'ESC Laboratoire – Vitamine E+'),
+      reprendre('muscles', 'complements', 'ESC Laboratoire – Mag Max')
+    ]),
+    vigilance: [
+      "Cheval : troubles de l'équilibre ou de la coordination apparus brutalement (titube, croise les membres, tombe) : vétérinaire en urgence (atteinte nerveuse, infection comme l'herpès).",
+      "Cheval wobbler : diagnostic par le vétérinaire (radio, myélographie). Cheval qui trébuche : dangereux à monter. Ostéopathie douce, jamais de manipulation forcée de l'encolure.",
+      "Cheval harper : le « harper australien » vient d'une plante du pré (porcelle enracinée, qui ressemble au pissenlit) : retirer le cheval de la pâture et prévenir le vétérinaire. Le plus souvent, il récupère en quelques mois.",
+      "Cheval shivering : maladie qui évolue lentement. Travail régulier tous les jours, sortie au pré, éviter les longues périodes au box. Ferrure avec patience (le maréchal doit être prévenu)."
+    ]
+  });
+
   // [nom de la pathologie, espèces, fiche]
   const P = [
     // Muscles
@@ -1082,10 +1111,19 @@ window.FICHES_CONSEILS = {
     // Boiteries et allures
     ['Boiterie de compensation', 'cheval, chien, chat, bovin', 'muscles'],
     ['Irrégularité d\'allure, cheval qui se désunit', 'cheval', 'dos'],
-    ['Baisse de performance sportive', 'cheval, chien', 'preparation']
+    ['Baisse de performance sportive', 'cheval, chien', 'preparation'],
+    // Neuromusculaire (cheval)
+    ['Wobbler (compression de la moelle épinière au niveau de l\'encolure, après diagnostic)', 'cheval', 'neuro', 'wobler wobbler syndrome'],
+    ['Ataxie, incoordination (après diagnostic vétérinaire)', 'cheval', 'neuro'],
+    ['Shivering (tremblements, membre postérieur relevé en reculant)', 'cheval', 'neuro', 'shiver chivering'],
+    ['Harper (éparvin sec, harper australien)', 'cheval', 'neuro', 'arper stringhalt'],
+    // Tendons et entorses du cheval
+    ['Tendinite des fléchisseurs (tendon fléchisseur superficiel ou profond)', 'cheval', 'tendons'],
+    ['Entorse du boulet', 'cheval', 'tendons']
   ];
-  P.forEach(([nom, esp, id]) => {
+  P.forEach(([nom, esp, id, alias]) => {
     const t = T(id); if (!t) return;
-    (t.pathologies = t.pathologies || []).push({ nom, especes: esp.split(',').map(s => s.trim()) });
+    // alias : autres orthographes trouvées par la recherche, non affichées
+    (t.pathologies = t.pathologies || []).push({ nom, alias: alias || '', especes: esp.split(',').map(s => s.trim()) });
   });
 })(window.FICHES_CONSEILS);

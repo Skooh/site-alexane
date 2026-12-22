@@ -100,10 +100,10 @@
   const mots = q => norm(q).split(/[\s,;'’-]+/).filter(w => w.length > 1).map(w => w.length > 3 ? w.replace(/(s|x)$/, '') : w);
   const correspond = (texte, m) => m.every(w => texte.includes(w));
   function texteFiche(t) {
-    return norm([t.nom, t.resume, ...pathosPour(t, animal).map(p => p.nom), ...t.plantes.map(p => p.nom + ' ' + p.interet), ...t.complements.map(c => c.nom + ' ' + c.interet)].join(' '));
+    return norm([t.nom, t.resume, ...pathosPour(t, animal).map(p => p.nom + ' ' + (p.alias || '')), ...t.plantes.map(p => p.nom + ' ' + p.interet), ...t.complements.map(c => c.nom + ' ' + c.interet)].join(' '));
   }
   // Pathologies trouvées par la recherche dans une fiche
-  const pathosTrouvees = (t, m) => m.length ? pathosPour(t, animal).filter(p => correspond(norm(p.nom), m)) : [];
+  const pathosTrouvees = (t, m) => m.length ? pathosPour(t, animal).filter(p => correspond(norm(p.nom + ' ' + (p.alias || '')), m)) : [];
 
   // Page : choix de l'animal et recherche, une touche par trouble (rangées par type), la fiche ouverte dessous.
   function page() {
