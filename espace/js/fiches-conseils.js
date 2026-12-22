@@ -933,3 +933,159 @@ window.FICHES_CONSEILS = {
     }
   ]
 };
+
+// ————————————————————————————————————————————————————————————————
+// Pathologies locomotrices et posturales prises en charge en ostéopathie,
+// rattachées à la fiche qui leur correspond : on les tape dans la recherche
+// (« myosite », « dysplasie », « kissing spine »…) et la bonne fiche s'affiche.
+// Exclues : ce qui relève seulement du vétérinaire ou du chirurgien
+// (fractures, luxations à réduire, ruptures complètes non opérées, infections, tumeurs…).
+// ————————————————————————————————————————————————————————————————
+(function (F) {
+  const T = id => F.troubles.find(t => t.id === id);
+  // Reprend un élément existant (même texte, même lien) d'une autre fiche
+  const reprendre = (id, liste, debut) => { const x = T(id)[liste].find(y => y.nom.startsWith(debut)); return x ? Object.assign({}, x) : null; };
+  const garder = l => l.filter(Boolean);
+
+  F.troubles.push({
+    id: 'myosite',
+    nom: 'Myosites et rhabdomyolyse',
+    type: 'locomoteur',
+    especes: ['cheval', 'chien', 'bovin'],
+    icone: '🔥',
+    resume: "Muscles douloureux, durs et raides, souvent pendant ou après l'effort : myosite, rhabdomyolyse d'effort (« coup de sang », « maladie du lundi »), PSSM. Les conseils visent la prévention des récidives et la récupération, une fois la crise passée et le vétérinaire consulté.",
+    plantes: garder([
+      reprendre('arthrose', 'plantes', 'Curcuma'),
+      reprendre('arthrose', 'plantes', 'Harpagophytum'),
+      reprendre('arthrose', 'plantes', 'Cassis'),
+      reprendre('arthrose', 'plantes', 'Ortie'),
+      { nom: 'Argile verte (externe)', interet: 'Cataplasme sur les masses musculaires douloureuses (fesses, dos), une fois la crise passée.', especes: 'tous', precautions: 'Sur peau saine. Retirer avant que l\'argile ne sèche complètement.' }
+    ]),
+    complements: garder([
+      { especes: 'chien, cheval, bovin', nom: 'Vitamine E naturelle (+ sélénium)', interet: "Base de la prévention : protège la membrane des cellules musculaires. Souvent en carence chez le cheval au box sans herbe fraîche.", note: "Préférer la vitamine E naturelle (mieux absorbée). Sélénium : le faire doser par le vétérinaire avant d'en donner, il est toxique à forte dose." },
+      { especes: 'cheval', nom: 'Huile végétale (colza, lin, soja)', interet: "Remplace une partie des céréales : de l'énergie sans amidon. Indispensable chez le cheval PSSM.", note: 'Introduire progressivement sur 2 à 3 semaines.' },
+      { especes: 'cheval', nom: 'Acides aminés (lysine, méthionine, thréonine)', interet: 'Aident à reconstruire et entretenir le muscle, surtout en cas de PSSM.', note: '' },
+      { especes: 'cheval, chien', nom: 'Électrolytes (sodium, potassium, chlorure)', interet: "Compensent les pertes de la transpiration, limitent les crampes et les récidives.", note: 'Toujours avec de l\'eau à volonté. Pierre à sel en libre-service.' },
+      { nom: 'Magnésium', interet: 'Détente musculaire, chevaux nerveux et contractés.', note: '' },
+      { especes: 'chien, cheval', nom: 'Oméga-3', interet: "Effet anti-inflammatoire de fond.", note: '' },
+      reprendre('muscles', 'complements', 'ESC Laboratoire – Mag Max'),
+      reprendre('muscles', 'complements', 'ESC Laboratoire – Hippotrolyte'),
+      reprendre('muscles', 'complements', 'ESC Laboratoire – Lysine'),
+      reprendre('muscles', 'complements', 'ESC Laboratoire – Récupération'),
+      reprendre('immunite', 'complements', 'ESC Laboratoire – Vitamine E+')
+    ]),
+    vigilance: [
+      "Cheval : crise (raide, transpire, refuse d'avancer, urine foncée) : arrêter tout de suite, ne pas le faire marcher, appeler le vétérinaire en urgence.",
+      "Cheval : ration pauvre en amidon et en sucres (moins de céréales, foin de qualité à volonté), travail régulier tous les jours, sortie au pré, pas de repos complet au box, échauffement long au pas.",
+      "Ostéopathie seulement à distance de la crise, quand le vétérinaire confirme que les enzymes musculaires sont revenues à la normale.",
+      "Veau : faiblesse, raideur ou difficulté à téter (maladie du muscle blanc, carence en vitamine E et sélénium) : vétérinaire.",
+      "Chien : douleurs musculaires et urine foncée après un gros effort (chasse, canicross, traîneau) : vétérinaire."
+    ]
+  });
+
+  F.troubles.push({
+    id: 'dos',
+    nom: 'Dos, encolure et bassin',
+    type: 'locomoteur',
+    icone: '🔙',
+    resume: "Dorsalgies, cervicalgies, lombalgies, bassin et sacro-iliaque, conflits des processus épineux (kissing spines), suivi de hernie discale ou de spondylose : en complément des séances d'ostéopathie.",
+    plantes: garder([
+      reprendre('arthrose', 'plantes', 'Harpagophytum'),
+      reprendre('arthrose', 'plantes', 'Curcuma'),
+      reprendre('arthrose', 'plantes', 'Reine des prés'),
+      reprendre('arthrose', 'plantes', 'Cassis'),
+      { nom: 'Arnica (gel ou huile, externe)', interet: 'Massage des muscles du dos et de l\'encolure, après un choc ou une séance.', especes: 'chien, cheval, bovin', precautions: "Usage externe seulement, sur peau saine, jamais par la bouche (sauf granules d'homéopathie). Chat : éviter, il se lèche." },
+      { nom: 'Argile verte (externe)', interet: 'Cataplasme sur les zones tendues (dos, reins, encolure).', especes: 'tous', precautions: 'Sur peau saine.' }
+    ]),
+    complements: garder([
+      { nom: 'Magnésium', interet: 'Détente des muscles du dos, animaux contractés ou nerveux.', note: '' },
+      { especes: 'chien, chat, cheval', nom: 'Oméga-3', interet: "Effet anti-inflammatoire de fond, utile dans les douleurs chroniques du dos.", note: '' },
+      { especes: 'chien, chat, cheval', nom: 'Vitamines B (B1, B6, B12)', interet: 'Soutien des nerfs quand la douleur irradie (sciatique, cervicalgie).', note: '' },
+      { especes: 'chien, chat, cheval', nom: 'MSM (soufre organique)', interet: 'Confort articulaire de la colonne (spondylose, arthrose vertébrale).', note: '' },
+      reprendre('arthrose', 'complements', 'ESC Laboratoire – Harpago Protect'),
+      reprendre('muscles', 'complements', 'ESC Laboratoire – Mag Max')
+    ]),
+    vigilance: [
+      "Chien, chat : douleur vive, cri au toucher, dos voûté, pattes qui traînent ou se croisent, paralysie : urgence vétérinaire (hernie discale grave).",
+      "Hernie discale : ostéopathie seulement après le diagnostic du vétérinaire, en dehors de la phase aiguë.",
+      "Après une chute ou un choc : radio chez le vétérinaire avant la séance, pour écarter une fracture.",
+      "Cheval : douleur de dos récente : faire vérifier la selle, les dents et les pieds (maréchal).",
+      "Chat : peau du dos qui ondule, se mord le dos ou la queue (hyperesthésie) : bilan vétérinaire."
+    ]
+  });
+
+  // [nom de la pathologie, espèces, fiche]
+  const P = [
+    // Muscles
+    ['Myosite', 'cheval, chien, bovin', 'myosite'],
+    ["Rhabdomyolyse d'effort (coup de sang, maladie du lundi, myoglobinurie)", 'cheval, chien', 'myosite'],
+    ['PSSM (myopathie à stockage de polysaccharides)', 'cheval', 'myosite'],
+    ['Myopathie (maladie du muscle blanc) du veau', 'bovin', 'myosite'],
+    ['Contractures musculaires', 'cheval, chien, chat, bovin', 'muscles'],
+    ['Crampes', 'cheval, chien, bovin', 'muscles'],
+    ['Courbatures après l\'effort', 'cheval, chien', 'muscles'],
+    ['Élongation, déchirure musculaire légère', 'cheval, chien, chat', 'muscles'],
+    ['Queue morte, queue froide (chien de sport)', 'chien', 'muscles'],
+    ['Amyotrophie, fonte musculaire', 'cheval, chien, chat', 'preparation'],
+    ['Accrochement de la rotule (fixation dorsale de la rotule)', 'cheval', 'preparation'],
+    ['Reprise du travail après un arrêt', 'cheval, chien', 'preparation'],
+    // Dos, encolure, bassin
+    ['Dorsalgie, mal de dos', 'cheval, chien, chat, bovin', 'dos'],
+    ['Cervicalgie, raideur de l\'encolure, torticolis', 'cheval, chien, chat, bovin', 'dos'],
+    ['Lombalgie, douleur des reins', 'cheval, chien, chat, bovin', 'dos'],
+    ['Douleur sacro-iliaque, bassin bloqué', 'cheval, chien, chat, bovin', 'dos'],
+    ['Kissing spines (conflit des processus épineux)', 'cheval', 'dos'],
+    ['Douleur de garrot, problème de selle', 'cheval', 'dos'],
+    ['Dysfonction de l\'ATM (mâchoire)', 'cheval, chien, chat', 'dos'],
+    ['Hernie discale (après diagnostic vétérinaire, hors phase aiguë)', 'chien, chat', 'dos'],
+    ['Suivi après opération de hernie discale', 'chien, chat', 'dos'],
+    ['Spondylose, arthrose vertébrale', 'chien, chat, cheval', 'dos'],
+    ['Syndrome de la queue de cheval (lombo-sacré)', 'chien', 'dos'],
+    ['Sciatique, névralgie', 'chien, cheval', 'dos'],
+    ['Hyperesthésie féline (après bilan vétérinaire)', 'chat', 'dos'],
+    ['Suites de chute ou de choc (après radio)', 'cheval, chien, chat, bovin', 'dos'],
+    ['Compensations après amputation', 'chien, chat', 'dos'],
+    ['Asymétrie, latéralité marquée, déséquilibre postural', 'cheval, chien', 'dos'],
+    // Articulations
+    ['Arthrose', 'cheval, chien, chat, bovin', 'arthrose'],
+    ['Raideur au lever, boiterie à froid', 'cheval, chien, chat, bovin', 'arthrose'],
+    ['Dysplasie de la hanche (prise en charge médicale ou après opération)', 'chien, chat', 'arthrose'],
+    ['Dysplasie du coude', 'chien', 'arthrose'],
+    ['Éparvin (arthrose du jarret)', 'cheval', 'arthrose'],
+    ['Forme (arthrose du paturon ou de la couronne)', 'cheval', 'arthrose'],
+    ['Arthrose du boulet', 'cheval', 'arthrose'],
+    ['Syndrome naviculaire, podotrochléose', 'cheval', 'arthrose'],
+    ['Arthrite chronique (hors infection)', 'cheval, chien, chat, bovin', 'arthrose'],
+    ['Ostéochondrose, OCD (forme non opérée ou après opération)', 'cheval, chien', 'croissance'],
+    ['Défauts d\'aplombs du jeune', 'cheval, chien, bovin', 'croissance'],
+    ['Suites de mise bas difficile chez le jeune (poulain, veau, chiot)', 'cheval, bovin, chien', 'croissance'],
+    ['Raideurs de l\'animal âgé', 'cheval, chien, chat, bovin', 'senior'],
+    // Tendons, ligaments
+    ['Tendinite', 'cheval, chien, bovin', 'tendons'],
+    ['Desmite (ligament suspenseur du boulet)', 'cheval', 'tendons'],
+    ['Entorse, foulure', 'cheval, chien, chat, bovin', 'tendons'],
+    ['Tendinite du biceps, douleur d\'épaule', 'chien', 'tendons'],
+    ['Suivi après opération du ligament croisé', 'chien, chat', 'tendons'],
+    ['Rupture partielle du ligament croisé (prise en charge médicale)', 'chien', 'tendons'],
+    ['Luxation de la rotule (grade léger, ou après opération)', 'chien, chat', 'tendons'],
+    ['Molettes, vessigons (distensions synoviales)', 'cheval', 'engorgement'],
+    ['Œdème des membres, jambes engorgées', 'cheval', 'engorgement'],
+    // Pieds
+    ['Fourbure chronique (suivi, avec vétérinaire et maréchal)', 'cheval', 'sabots'],
+    ['Boiterie d\'origine du pied (après bilan)', 'cheval', 'sabots'],
+    ['Seimes, corne fragile', 'cheval', 'sabots'],
+    ['Boiteries de la vache (non infectieuses)', 'bovin', 'onglons'],
+    ['Fourbure de la vache, ulcère de sole (suivi)', 'bovin', 'onglons'],
+    ['Paralysie du nerf obturateur après vêlage (suivi)', 'bovin', 'velage'],
+    ['Difficulté à se relever après vêlage (après bilan vétérinaire)', 'bovin', 'velage'],
+    ['Bassin douloureux après vêlage', 'bovin', 'velage'],
+    // Boiteries et allures
+    ['Boiterie de compensation', 'cheval, chien, chat, bovin', 'muscles'],
+    ['Irrégularité d\'allure, cheval qui se désunit', 'cheval', 'dos'],
+    ['Baisse de performance sportive', 'cheval, chien', 'preparation']
+  ];
+  P.forEach(([nom, esp, id]) => {
+    const t = T(id); if (!t) return;
+    (t.pathologies = t.pathologies || []).push({ nom, especes: esp.split(',').map(s => s.trim()) });
+  });
+})(window.FICHES_CONSEILS);

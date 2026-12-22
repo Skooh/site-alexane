@@ -409,3 +409,12 @@ td.fc-prec{font-size:13px;color:#7a4320;min-width:220px}
 .fc-cli small{display:block;color:var(--brown-mid);font-size:12.5px}
 /* Fenêtre « Modifier le rendez-vous » : annuler ou supprimer, à gauche */
 .rdv-suppr{display:flex;gap:8px;flex-wrap:wrap;width:100%;padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid var(--sand)}
+/* Fiches conseils : pathologies (recherche) */
+.fc-touche-patho{display:block;font-size:12px;font-weight:600;color:var(--terracotta,#A9633B);margin-top:2px}
+.fc-pathos{margin:4px 0 18px}
+.fc-pathos h3{font-size:15px;margin:0 0 8px}
+.fc-pathos ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.fc-pathos li{background:#fff;border:1px solid #e3d6c6;border-radius:999px;padding:4px 10px;font-size:13px}
+.fc-pathos li.fc-patho-trouvee{background:#3A2A1A;border-color:#3A2A1A;color:#fff;font-weight:600}
+.fc-patho-esp{font-size:12px;margin-left:2px}
+@media print{.fc-pathos li{border-color:#999}.fc-pathos li.fc-patho-trouvee{background:#fff;color:#000}}

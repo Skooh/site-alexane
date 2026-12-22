@@ -94,9 +94,16 @@
     </div>`;
   }
 
+  // Pathologies de la fiche, limitées à l'animal choisi
+  const pathosPour = (t, a) => (t.pathologies || []).filter(p => a === 'tous' || p.especes.includes(a));
+  // Recherche : chaque mot doit apparaître (pluriel accepté : « myosites » trouve « myosite »)
+  const mots = q => norm(q).split(/[\s,;'’-]+/).filter(w => w.length > 1).map(w => w.length > 3 ? w.replace(/(s|x)$/, '') : w);
+  const correspond = (texte, m) => m.every(w => texte.includes(w));
   function texteFiche(t) {
-    return norm([t.nom, t.resume, ...t.plantes.map(p => p.nom + ' ' + p.interet), ...t.complements.map(c => c.nom + ' ' + c.interet)].join(' '));
+    return norm([t.nom, t.resume, ...pathosPour(t, animal).map(p => p.nom), ...t.plantes.map(p => p.nom + ' ' + p.interet), ...t.complements.map(c => c.nom + ' ' + c.interet)].join(' '));
   }
+  // Pathologies trouvées par la recherche dans une fiche
+  const pathosTrouvees = (t, m) => m.length ? pathosPour(t, animal).filter(p => correspond(norm(p.nom), m)) : [];
 
   // Page : choix de l'animal et recherche, une touche par trouble (rangées par type), la fiche ouverte dessous.
   function page() {
@@ -104,7 +111,7 @@
       <div class="no-print">
         ${choixAnimal()}
         <div class="fc-bar">
-          <input type="search" class="inp fc-search" placeholder="Rechercher (plante, trouble, ESC…)" value="${e(recherche)}" aria-label="Rechercher un trouble">
+          <input type="search" class="inp fc-search" placeholder="Rechercher une pathologie, un trouble, une plante… (ex. myosite)" value="${e(recherche)}" aria-label="Rechercher une pathologie, un trouble ou une plante">
         </div>
         <div id="fcTouches"></div>
       </div>
@@ -207,14 +214,14 @@
   }
 
   function touches() {
-    const q = norm(recherche.trim());
-    const items = data.troubles.filter(t => troublePour(t, animal) && (!q || texteFiche(t).includes(q)));
+    const m = mots(recherche);
+    const items = data.troubles.filter(t => troublePour(t, animal) && (!m.length || correspond(texteFiche(t), m)));
     const zone = root.querySelector('#fcTouches');
     const groupes = ['locomoteur', 'visceral', 'autre'].map(type => [type, items.filter(t => t.type === type).sort((x, y) => x.nom.localeCompare(y.nom, 'fr'))]).filter(([, l]) => l.length);
     zone.innerHTML = groupes.length ? groupes.map(([type, l]) => `
       <div class="fc-groupe fc-g-${type}">
         <h3 class="fc-groupe-titre">${TYPES[type]} <span class="fc-groupe-nb">${l.length} trouble${l.length > 1 ? 's' : ''}</span></h3>
-        <div class="fc-touches">${l.map(t => `<button type="button" class="fc-touche" data-id="${t.id}" aria-pressed="${t.id === ouverte}"><span class="fc-touche-ico" aria-hidden="true">${t.icone}</span><span class="fc-touche-nom">${e(t.nom)}</span></button>`).join('')}</div>
+        <div class="fc-touches">${l.map(t => `<button type="button" class="fc-touche" data-id="${t.id}" aria-pressed="${t.id === ouverte}"><span class="fc-touche-ico" aria-hidden="true">${t.icone}</span><span class="fc-touche-nom">${e(t.nom)}${pathosTrouvees(t, m).slice(0, 3).map(p => `<span class="fc-touche-patho">→ ${e(court(p.nom))}</span>`).join('')}</span></button>`).join('')}</div>
       </div>`).join('') : '<p class="empty">Aucun trouble ne correspond.</p>';
     zone.querySelectorAll('.fc-touche').forEach(b => b.onclick = () => {
       ouverte = b.dataset.id;
@@ -237,6 +244,7 @@
     const vigilance = t.vigilance.filter(v => textePour(v, a));
     const regles = data.regles.filter(r => textePour(r, a));
     const pasPour = !troublePour(t, a);
+    const pathos = pathosPour(t, a), trouvees = pathosTrouvees(t, mots(recherche));
     let num = 0;
 
     zone.innerHTML = `
@@ -249,6 +257,7 @@
           <div><span class="fc-tag fc-${t.type}">${TYPES[t.type]}</span><h2>${e(t.nom)}${tous || (t.especes && t.especes.length === 1) ? '' : ` <span class="fc-pour">pour ${NOM[a]}</span>`}</h2></div>
         </header>
         <p class="fc-intro">${e(t.resume)}</p>
+        ${pathos.length ? `<div class="fc-pathos"><h3>Pathologies concernées</h3><ul>${pathos.map(p => `<li class="${trouvees.includes(p) ? 'fc-patho-trouvee' : ''}">${e(p.nom)}${tous ? ` <span class="fc-patho-esp">${p.especes.map(k => ESPECES.find(x => x[0] === k)[2]).join(' ')}</span>` : ''}</li>`).join('')}</ul></div>` : ''}
 
         ${pasPour ? `<p class="fc-vide">Cette fiche ne concerne pas ${NOM[a]}.</p>` : ''}
 
