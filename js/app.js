@@ -30,25 +30,34 @@ function initZoneMap() {
     return;
   }
 
-  const BAYONNE = [43.4933, -1.4748];
+  const BASE = [43.6603, -1.3053]; // Saint-Vincent-de-Tyrosse
   const towns = [
+    ['Saint-Vincent-de-Tyrosse', 43.6603, -1.3053],
+    ['Capbreton', 43.642, -1.434],
+    ['Hossegor', 43.664, -1.396],
+    ['Seignosse', 43.69, -1.374],
+    ['Soustons', 43.752, -1.328],
+    ['Léon', 43.877, -1.302],
+    ['Castets', 43.881, -1.146],
+    ['Labenne', 43.596, -1.427],
+    ['Tarnos', 43.541, -1.461],
     ['Bayonne', 43.4933, -1.4748],
-    ['Biarritz', 43.4832, -1.5586],
     ['Anglet', 43.485, -1.514],
-    ['Boucau', 43.5279, -1.4869],
-    ['Bidart', 43.4386, -1.5911],
+    ['Biarritz', 43.4832, -1.5586],
     ['Saint-Jean-de-Luz', 43.388, -1.6636],
     ['Hendaye', 43.359, -1.7746],
     ['Ustaritz', 43.396, -1.456],
     ['Cambo-les-Bains', 43.36, -1.403],
     ['Hasparren', 43.386, -1.305],
-    ['Saint-Pée-sur-Nivelle', 43.356, -1.548],
-    ['La Bastide-Clairence', 43.436, -1.236],
-    ['Tarnos', 43.541, -1.461],
-    ['Capbreton', 43.642, -1.434],
-    ['Hossegor', 43.664, -1.396],
-    ['Saint-Vincent-de-Tyrosse', 43.662, -1.306],
-    ['Peyrehorade', 43.549, -1.115]
+    ['Saint-Palais', 43.329, -1.033],
+    ['Peyrehorade', 43.549, -1.115],
+    ['Salies-de-Béarn', 43.475, -0.925],
+    ['Orthez', 43.488, -0.772],
+    ['Dax', 43.71, -1.053],
+    ['Saint-Paul-lès-Dax', 43.726, -1.051],
+    ['Pouillon', 43.604, -1.002],
+    ['Tartas', 43.833, -0.807],
+    ['Morcenx', 44.035, -0.913]
   ];
 
   // Set an initial view before adding any layers: Leaflet can only project
@@ -59,7 +68,7 @@ function initZoneMap() {
     // On touch devices a one-finger drag would trap the page scroll, so pan
     // is disabled there; the +/- controls still allow zooming.
     dragging: !L.Browser.mobile
-  }).setView(BAYONNE, 9);
+  }).setView(BASE, 9);
 
   // Fond de carte OpenStreetMap (gratuit, sans clé). Les couleurs sont adoucies en CSS
   // (#zone-map .leaflet-tile-pane) pour rester dans les tons du site.
@@ -68,9 +77,9 @@ function initZoneMap() {
     maxZoom: 18
   }).addTo(map);
 
-  // 50 km coverage radius around Bayonne.
-  const radius = L.circle(BAYONNE, {
-    radius: 50000,
+  // 70 km coverage radius around Saint-Vincent-de-Tyrosse.
+  const radius = L.circle(BASE, {
+    radius: 70000,
     color: '#A9633B',
     weight: 1.5,
     fillColor: '#C9A079',
