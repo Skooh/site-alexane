@@ -52,10 +52,10 @@ function initZoneMap() {
   // 70 km coverage radius around Saint-Vincent-de-Tyrosse.
   const radius = L.circle(BASE, {
     radius: 70000,
-    color: '#A9633B',
-    weight: 1.5,
-    fillColor: '#C9A079',
-    fillOpacity: 0.1
+    color: '#5A3A22',
+    weight: 3,
+    fillColor: '#8B5A2B',
+    fillOpacity: 0.22
   }).addTo(map);
 
   map.fitBounds(radius.getBounds(), { padding: [16, 16] });
